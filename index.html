@@ -4,20 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arquitectos del Futuro</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cielo:#cfe6f5;--menta:#d5efe1;--terra:#e8b9a0;--mant:#fbf0b8;--lav:#e1d9f3;--tinta:#33415c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Trebuchet MS",sans-serif;font-size:1.1rem;color:var(--tinta);background:#e9f7e4}
+h1,h2,h3,b{font-family:"Baloo 2",Nunito,sans-serif}
+.hero{position:relative;min-height:92vh;overflow:hidden;background:linear-gradient(180deg,#8fd0f5 0%,#cfe9fb 45%,#fff3c4 100%);text-align:center;padding:2rem 1rem 0;display:flex;flex-direction:column;align-items:center}
+.sol{position:absolute;top:24px;right:8%;width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff6a8,#ffd84d);box-shadow:0 0 0 14px rgba(255,216,77,.35),0 0 0 30px rgba(255,216,77,.2);animation:pulso 4s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(1.1)}}
+.nube{position:absolute;left:-220px;width:140px;height:44px;background:#fff;border-radius:99px;opacity:.92;animation:nube 50s linear infinite}
+.nube::before,.nube::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.nube::before{width:60px;height:60px;top:-28px;left:22px}
+.nube::after{width:80px;height:80px;top:-40px;left:62px}
+.n1{top:16%}.n2{top:32%;animation-duration:75s;animation-delay:-35s;transform:scale(.7)}.n3{top:8%;animation-duration:100s;animation-delay:-60s;transform:scale(1.2)}
+@keyframes nube{to{translate:calc(100vw + 450px) 0}}
+.ave{position:absolute;left:-60px;font-size:1.6rem;animation:vuela 20s linear infinite}
+.a1{top:22%}.a2{top:40%;animation-delay:-9s;animation-duration:26s}
+@keyframes vuela{50%{translate:55vw -30px}to{translate:115vw 10px}}
+.globo{position:absolute;bottom:-70px;font-size:2.4rem;animation:sube 16s linear infinite}
+.g1{left:6%}.g2{left:82%;animation-delay:-7s;animation-duration:20s}.g3{left:45%;animation-delay:-12s;animation-duration:24s}
+@keyframes sube{to{translate:30px -110vh}}
+h1{position:relative;z-index:2;margin:1.2rem 0 .3rem;font-size:clamp(2.6rem,9vw,5.2rem);line-height:1}
+h1 span{display:inline-block;animation:bota 2.4s ease-in-out infinite;text-shadow:3px 4px 0 #fff}
+@keyframes bota{50%{translate:0 -10px}}
+.lema{position:relative;z-index:2;max-width:46ch;font-weight:700;font-size:1.25rem;margin:.5rem 0 0}
+.escena{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:center;align-items:flex-end;gap:clamp(.5rem,5vw,3.5rem);padding-bottom:34px;width:100%}
+.pj{text-align:center;position:relative;cursor:pointer;width:clamp(95px,28vw,190px)}
+.cara{font-size:clamp(4rem,15vw,7.2rem);line-height:1;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 0 rgba(0,0,0,.08))}
+.pj:nth-child(2) .cara{animation-delay:-.9s;font-size:clamp(3.4rem,12vw,5.8rem)}
+.pj:nth-child(3) .cara{animation-delay:-1.7s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-3deg)}}
+.pj.salta .cara{animation:salta .6s}
+@keyframes salta{40%{transform:translateY(-70px) scale(1.2) rotate(8deg)}}
+.pj b{display:inline-block;background:#fff;border-radius:99px;padding:.1rem .9rem;box-shadow:0 3px 0 var(--lav)}
+.dicho{position:absolute;bottom:108%;left:50%;transform:translateX(-50%) scale(0);transform-origin:bottom;width:max-content;max-width:min(200px,42vw);background:#fff;border-radius:1.2rem;padding:.5rem .8rem;font-size:.92rem;font-weight:800;box-shadow:0 4px 0 var(--lav);transition:transform .3s}
+.dicho.on{transform:translateX(-50%) scale(1)}
+.dicho::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
+.colina{position:absolute;bottom:-60px;border-radius:50%}
+.c1{left:-10%;width:70%;height:210px;background:#a8dd9f;z-index:1}
+.c2{right:-15%;width:80%;height:240px;background:#8fd19e;z-index:1}
+.c3{left:5%;width:95%;height:120px;background:#6fc17f;z-index:3}
+.pradera{background:linear-gradient(#6fc17f,#e9f7e4 140px)}
+.portal{max-width:1000px;margin:0 auto;padding:1.5rem 1rem 3rem;text-align:center}
+.portal h2{margin:0;font-size:clamp(1.8rem,5vw,2.6rem);color:#fff;text-shadow:2px 3px 0 rgba(51,65,92,.35)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:1.5rem}
+.tarjeta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:1.6rem 1.2rem;border-radius:2rem;text-decoration:none;color:var(--tinta);box-shadow:0 8px 0 rgba(51,65,92,.18);animation:flota 4s ease-in-out infinite;transition:transform .25s}
+.tarjeta:nth-child(2){animation-delay:-1.3s}.tarjeta:nth-child(3){animation-delay:-2.6s}
+@keyframes flota{50%{translate:0 -9px}}
+.tarjeta:hover,.tarjeta:focus-visible{transform:rotate(-2deg) scale(1.05)}
+.tarjeta::before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.35);top:-65px;right:-55px}
+.t1{background:linear-gradient(160deg,#f8d9c9,#e8b9a0)}
+.t2{background:linear-gradient(160deg,#dff6e9,#aee3c4)}
+.t3{background:linear-gradient(160deg,#ede7fb,#c9bdee)}
+.ico{position:relative;font-size:4rem;line-height:1;background:#fff;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.08);animation:bob 3s ease-in-out infinite}
+.tarjeta h3{margin:.3rem 0 0;font-size:1.7rem}
+.tarjeta p{margin:0;font-weight:700}
+.ir{margin-top:.5rem;background:#fff;border-radius:99px;padding:.5rem 1.5rem;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.pasos{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:2rem 0 0;padding:0;list-style:none}
+.pasos li{background:#fff;border-radius:99px;padding:.5rem 1.2rem;font-weight:800;box-shadow:0 4px 0 var(--lav)}
+footer{text-align:center;padding:1rem 1rem 2rem;font-size:.95rem}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<header class="hero">
-  <h1>Arquitectos del Futuro</h1>
-  <p>Una ruta para aprender explorando: escucha historias, mira videos, juega y construye comunidades que cuidan a las personas y al planeta.</p>
-</header>
-<section class="cards" aria-label="Ruta de aprendizaje">
-  <a class="card" href="podcast/index.html"><h2>Historias sonoras</h2><p>Podcast infantil con Luna y Mateo.</p></a>
-  <a class="card" href="videojuego/index.html"><h2>Videojuego online</h2><p>Explora, recolecta y construye un refugio.</p></a>
-  <a class="card" href="youtube/index.html"><h2>Pequeñas cámaras</h2><p>Canal de YouTube con microcine.</p></a>
-  <a class="card" href="guion-multimedia/index.html"><h2>Guión multimedia</h2><p>Cómo se conectan todos los medios.</p></a>
+<section class="hero">
+  <div class="sol" aria-hidden="true"></div>
+  <div class="nube n1" aria-hidden="true"></div><div class="nube n2" aria-hidden="true"></div><div class="nube n3" aria-hidden="true"></div>
+  <div class="ave a1" aria-hidden="true">🕊️</div><div class="ave a2" aria-hidden="true">🦋</div>
+  <div class="globo g1" aria-hidden="true">🎈</div><div class="globo g2" aria-hidden="true">🎈</div><div class="globo g3" aria-hidden="true">🎈</div>
+  <h1 id="titulo"></h1>
+  <p class="lema">Una ruta para aprender explorando: escucha historias, juega y construye con tus manos lugares que cuidan a las personas y al planeta.</p>
+  <div class="escena">
+    <div class="pj"><div class="dicho"></div><div class="cara" role="img" aria-label="Luna, la zorra">🦊</div><b>Luna</b></div>
+    <div class="pj"><div class="dicho"></div><div class="cara" role="img" aria-label="Doña Luz">👵</div><b>Doña Luz</b></div>
+    <div class="pj"><div class="dicho"></div><div class="cara" role="img" aria-label="Mateo, el oso">🐻</div><b>Mateo</b></div>
+  </div>
+  <div class="colina c1" aria-hidden="true"></div><div class="colina c2" aria-hidden="true"></div><div class="colina c3" aria-hidden="true"></div>
 </section>
-<footer><p>Propuesta pedagógica de Darcy Quiza y Nikol Espinosa · Juego y Tecnología</p></footer>
+
+<div class="pradera">
+  <main class="portal">
+    <h2>Elige tu aventura 🌈</h2>
+    <nav class="cards" aria-label="Aventuras">
+      <a class="tarjeta t1" href="podcast/index.html"><div class="ico">🎧</div><h3>Historias sonoras</h3><p>Escucha a Luna y a Mateo y descubre cómo cuidar tu barrio.</p><span class="ir">Escuchar</span></a>
+      <a class="tarjeta t2" href="videojuego/index.html"><div class="ico">🎮</div><h3>Videojuego</h3><p>Salva la plaza, descubre la luz y construye un refugio.</p><span class="ir">Jugar</span></a>
+      <a class="tarjeta t3" href="guion-multimedia/index.html"><div class="ico">🎬</div><h3>Guión multimedia</h3><p>Mira cómo se conectan todos los medios de la ruta.</p><span class="ir">Ver el guión</span></a>
+    </nav>
+    <ul class="pasos"><li>🎧 Escucha</li><li>🎮 Juega</li><li>📦 Construye tu maqueta</li><li>🏆 Recibe tu diploma</li></ul>
+  </main>
+  <footer>Propuesta pedagógica de Darcy Quiza y Nikol Espinosa · Juego y Tecnología</footer>
+</div>
+
+<script>
+const T = 'Arquitectos del Futuro', COL = ['#33415c', '#d9825f', '#3f9d6f', '#7a63c9'];
+const h = document.getElementById('titulo'); h.setAttribute('aria-label', T);
+[...T].forEach((c, i) => {
+  const s = document.createElement('span');
+  s.textContent = c; s.setAttribute('aria-hidden', 'true');
+  s.style.animationDelay = (i * .08) + 's'; s.style.color = COL[i % 4]; s.style.whiteSpace = 'pre';
+  h.appendChild(s);
+});
+const ps = [...document.querySelectorAll('.pj')];
+const FR = ['¡Vamos a escuchar una historia!', 'Necesito un techo que me cuide de la lluvia', '¿Construimos una maqueta?'];
+ps.forEach((p, i) => {
+  p.querySelector('.dicho').textContent = FR[i];
+  p.onclick = () => { p.classList.add('salta'); setTimeout(() => p.classList.remove('salta'), 650); };
+});
+let k = 0;
+function hablar() { ps.forEach((p, i) => p.querySelector('.dicho').classList.toggle('on', i === k)); k = (k + 1) % ps.length; }
+hablar(); setInterval(hablar, 3200);
+</script>
 </body>
 </html>
