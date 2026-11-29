@@ -1,29 +1,81 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guión multimedia · Arquitectos del Futuro</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cielo:#cfe6f5;--menta:#d5efe1;--terra:#e8b9a0;--mant:#fbf0b8;--lav:#e1d9f3;--tinta:#33415c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,"Trebuchet MS",sans-serif;font-size:1.05rem;color:var(--tinta);background:linear-gradient(180deg,#bfe3f7 0,var(--mant) 420px,var(--menta) 100%);min-height:100vh}
+h1,h2,b{font-family:"Baloo 2",Nunito,sans-serif}
+.hero{position:relative;overflow:hidden;text-align:center;padding:2rem 1rem 1.2rem}
+.sol{position:absolute;top:18px;right:7%;width:70px;height:70px;border-radius:50%;background:radial-gradient(#fff6a8,#ffd84d);box-shadow:0 0 0 12px rgba(255,216,77,.35);animation:pulso 4s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(1.1)}}
+.nube{position:absolute;left:-220px;width:120px;height:38px;background:#fff;border-radius:99px;opacity:.9;animation:nube 55s linear infinite}
+.nube::before,.nube::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.nube::before{width:52px;height:52px;top:-24px;left:18px}
+.nube::after{width:68px;height:68px;top:-34px;left:52px}
+.n1{top:20%}.n2{top:55%;animation-delay:-28s;animation-duration:80s}
+@keyframes nube{to{translate:calc(100vw + 400px) 0}}
+h1{position:relative;margin:.3rem 0;font-size:clamp(2.2rem,8vw,3.8rem);text-shadow:3px 3px 0 #fff}
+.hero p{position:relative;max-width:55ch;margin:.4rem auto;font-weight:700}
+.volver{display:inline-block;margin:.2rem 1rem;font-weight:800;color:var(--tinta)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.8rem 0 0;padding:0;list-style:none;position:relative}
+.chips li{background:#fff;border-radius:99px;padding:.3rem 1rem;font-weight:800;box-shadow:0 3px 0 var(--lav)}
+main{max-width:860px;margin:1rem auto 3rem;padding:0 1rem}
+.esc{display:flex;gap:1rem;margin-bottom:1.2rem}
+.num{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 1.5rem "Baloo 2",sans-serif;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.1);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -6px}}
+.caja{flex:1;border-radius:1.6rem;padding:1rem 1.2rem;box-shadow:0 6px 0 rgba(51,65,92,.15)}
+.caja h2{margin:0 0 .5rem;font-size:1.5rem}
+.campo{background:rgba(255,255,255,.72);border-radius:1rem;padding:.5rem .8rem;margin:.4rem 0}
+.campo b{display:block;font-size:.95rem}
+.campo span{font-weight:600}
+.esc:nth-child(1) .caja{background:#f8d9c9}
+.esc:nth-child(2) .caja{background:#dff6e9}
+.esc:nth-child(3) .caja{background:#fbf0b8}
+.esc:nth-child(4) .caja{background:#d6ebfa}
+.esc:nth-child(5) .caja{background:#ede7fb}
+.btn{border:0;border-radius:999px;padding:.7rem 1.5rem;font:800 1.1rem Nunito,sans-serif;background:var(--terra);color:var(--tinta);box-shadow:0 4px 0 #c98f73;cursor:pointer}
+.btn:active{transform:translateY(3px)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+@media print{.volver,.btn{display:none}body{background:#fff}.nube,.sol{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 </head>
 <body>
-<header class="hero"><h1>Guión multimedia</h1><p>Cinco mediaciones conectadas en una misma ruta.</p></header>
-<a class="back" href="../index.html">Volver al inicio</a>
-<main class="wrap">
-<div class="tabla-wrap">
-<table>
-<thead><tr><th>Escena</th><th>Medios</th><th>Interacción</th><th>Descripción</th></tr></thead>
-<tbody>
-<tr><td>1. Historias sonoras</td><td>Podcast (grabación en Audacity o Cakewalk; alojado en esta web o en Spotify for Podcasts)</td><td>El niño pulsa Play, escucha a Luna y Mateo y responde una pregunta para avanzar.</td><td>Gancho: la plaza del barrio se inundó. Presenta el rol de Arquitecto del Futuro.</td></tr>
-<tr><td>2. Laboratorio de datos</td><td>Infografía interactiva (HTML o Genially)</td><td>Mueve la barra de luz y observa cómo cambia la planta.</td><td>El entorno cambia según las condiciones; prepara la idea de diseñar para cuidar la vida.</td></tr>
-<tr><td>3. Taller de ensamblaje</td><td>Videojuego online (HTML + JavaScript)</td><td>Elige hasta 3 materiales y construye el refugio de Doña Luz. Puede reintentar sin castigo.</td><td>Diálogo social: entender necesidades de otra persona (lluvia, calor, reciclaje).</td></tr>
-<tr><td>4. Pequeñas cámaras</td><td>Canal de YouTube (videos no listados)</td><td>Graba su refugio con el celular y comparte el enlace.</td><td>Los niños muestran y explican su diseño al grupo.</td></tr>
-<tr><td>5. Diario de a bordo</td><td>Diario digital o en papel</td><td>Escribe o dibuja lo descubierto.</td><td>Evaluación continua del proceso creativo, crítico y colaborativo.</td></tr>
-</tbody>
-</table>
-</div>
-<p><button class="btn" onclick="window.print()">Imprimir o guardar como PDF</button></p>
+<header class="hero">
+  <div class="sol" aria-hidden="true"></div><div class="nube n1" aria-hidden="true"></div><div class="nube n2" aria-hidden="true"></div>
+  <h1>🎬 Guión multimedia</h1>
+  <p>Cinco mediaciones diferentes que se conectan en una misma ruta: Arquitectos del Futuro.</p>
+  <ul class="chips"><li>🎧 Podcast</li><li>📊 Infografía interactiva</li><li>📦 Maqueta física</li><li>🎮 Videojuego online</li><li>🏆 Diploma y diario</li></ul>
+</header>
+<a class="volver" href="../index.html">← Volver al inicio</a>
+<main>
+  <section class="esc"><div class="num">1</div><div class="caja"><h2>Historias sonoras</h2>
+    <div class="campo"><b>Medios</b><span>Podcast infantil con las voces de Luna y Mateo (página web).</span></div>
+    <div class="campo"><b>Interacción</b><span>El niño escucha el episodio y decide cómo diseñar una plaza donde el agua no se quede.</span></div>
+    <div class="campo"><b>Descripción</b><span>Gancho de la ruta: la plaza del barrio se inundó. Presenta el rol de Arquitecto del Futuro y despierta la curiosidad.</span></div></div></section>
+  <section class="esc"><div class="num">2</div><div class="caja"><h2>Laboratorio de la luz</h2>
+    <div class="campo"><b>Medios</b><span>Infografía interactiva (animación en la página web).</span></div>
+    <div class="campo"><b>Interacción</b><span>Mueve la barra de luz y observa cómo cambia la planta con poca y con mucha luz.</span></div>
+    <div class="campo"><b>Descripción</b><span>El entorno cambia según las condiciones. Prepara la idea de diseñar espacios pensando en la vida que habita en ellos.</span></div></div></section>
+  <section class="esc"><div class="num">3</div><div class="caja"><h2>Misión maqueta</h2>
+    <div class="campo"><b>Medios</b><span>Maqueta física con materiales reciclados, guía imprimible, temporizador y foto.</span></div>
+    <div class="campo"><b>Interacción</b><span>Construye con las manos una plaza con zona verde, camino del agua y refugio para Doña Luz; marca sus pasos y registra una foto en el juego.</span></div>
+    <div class="campo"><b>Descripción</b><span>Conecta lo digital con lo táctil. El niño prueba sus ideas en un modelo real antes de decidir.</span></div></div></section>
+  <section class="esc"><div class="num">4</div><div class="caja"><h2>Taller de ensamblaje</h2>
+    <div class="campo"><b>Medios</b><span>Videojuego online (página web con animaciones y estrellas).</span></div>
+    <div class="campo"><b>Interacción</b><span>Elige hasta 3 materiales para el refugio de Doña Luz y observa cómo se arma. Puede cambiar y volver a intentar sin castigo.</span></div>
+    <div class="campo"><b>Descripción</b><span>Diálogo social: entender lo que necesita otra persona (lluvia, calor y reciclaje) y ofrecer una solución creativa.</span></div></div></section>
+  <section class="esc"><div class="num">5</div><div class="caja"><h2>Diploma y diario de a bordo</h2>
+    <div class="campo"><b>Medios</b><span>Diploma digital imprimible y diario ilustrado en papel o digital.</span></div>
+    <div class="campo"><b>Interacción</b><span>Recibe su diploma de Arquitecto del Futuro y dibuja o escribe lo que descubrió, lo que fue difícil y lo que cambiaría.</span></div>
+    <div class="campo"><b>Descripción</b><span>Cierre de la ruta con evaluación continua del proceso creativo, crítico y colaborativo.</span></div></div></section>
+  <p style="text-align:center"><button class="btn" onclick="window.print()">🖨️ Imprimir o guardar como PDF</button></p>
 </main>
 </body>
 </html>
