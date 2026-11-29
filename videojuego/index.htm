@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectos del Futuro · Videojuego</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>Arquitectos del Futuro</h1>
+  <p>Viaja por mundos de colores, escucha historias, descubre cómo cambia una planta y construye un refugio para una comunidad.</p>
+  <p class="stars" aria-live="polite">Estrellas: <strong id="stars">0</strong></p>
+  <nav id="nav" aria-label="Escenas"></nav>
+</header>
+
+<main>
+  <!-- Escena 1: Historias sonoras -->
+  <section class="scene" data-title="1. Historias sonoras">
+    <h2>Historias sonoras</h2>
+    <p>Escucha a Luna y a Mateo. Ellos se preguntan cómo cuidar el lugar donde viven.</p>
+    <audio controls src="../podcast/audio/ep1.mp3">Tu navegador no reproduce audio.</audio>
+    <details><summary>Leer la historia</summary>
+      <p><b>Luna:</b> Mateo, ¿por qué se inundó la plaza del barrio?</p>
+      <p><b>Mateo:</b> Porque no hay donde se absorba el agua. Alguien tiene que pensar el espacio para que todos estemos bien.</p>
+      <p><b>Luna:</b> ¡Entonces un arquitecto cuida a las personas y al planeta!</p>
+    </details>
+    <fieldset class="quiz" data-ok="b" data-scene="0">
+      <legend>¿Qué hace un Arquitecto del Futuro?</legend>
+      <label><input type="radio" name="q1" value="a"> Construye lo más grande posible</label>
+      <label><input type="radio" name="q1" value="b"> Piensa el espacio para cuidar a las personas y al planeta</label>
+      <label><input type="radio" name="q1" value="c"> Solo dibuja casas bonitas</label>
+      <button class="btn" type="button">Comprobar</button>
+      <p class="fb" role="status"></p>
+    </fieldset>
+  </section>
+
+  <!-- Escena 2: Laboratorio visual -->
+  <section class="scene" data-title="2. Laboratorio de datos">
+    <h2>Laboratorio de datos</h2>
+    <p>Mueve la barra de luz. Prueba con muy poca luz y con mucha luz.</p>
+    <div class="lab">
+      <div id="plant" aria-hidden="true">🌱</div>
+      <input id="luz" type="range" min="0" max="100" value="50" aria-label="Cantidad de luz">
+      <p id="lab-txt">Luz: 50%</p>
+    </div>
+  </section>
+
+  <!-- Escena 3: Taller de ensamblaje -->
+  <section class="scene" data-title="3. Taller de ensamblaje">
+    <h2>Taller de ensamblaje</h2>
+    <p>Doña Luz necesita un refugio que la proteja de la <b>lluvia</b> y del <b>calor</b>, y que use materiales <b>reciclados</b>. Elige hasta 3 materiales.</p>
+    <div id="mats" class="mats"></div>
+    <button id="build" class="btn" type="button">Construir refugio</button>
+    <p id="build-fb" class="fb" role="status"></p>
+  </section>
+
+  <!-- Escena 4: Microcine -->
+  <section class="scene" data-title="4. Pequeñas cámaras">
+    <h2>Pequeñas cámaras</h2>
+    <p>Graba un video corto de tu refugio, súbelo a YouTube como "no listado" y pega el enlace.</p>
+    <input id="yt" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="Enlace de YouTube">
+    <button id="yt-btn" class="btn" type="button">Mostrar mi video</button>
+    <div id="yt-box"></div>
+    <button id="yt-skip" class="btn alt" type="button">Aún no tengo video, seguir</button>
+  </section>
+
+  <!-- Escena 5: Diario de a bordo -->
+  <section class="scene" data-title="5. Diario de a bordo">
+    <h2>Diario de a bordo</h2>
+    <p>¿Qué descubriste? ¿Qué fue difícil? ¿Qué cambiarías de tu refugio?</p>
+    <textarea id="diario" rows="6" placeholder="Escribe aquí tu aventura..."></textarea>
+    <button id="guardar" class="btn" type="button">Guardar diario</button>
+    <p id="fin" class="fb" role="status"></p>
+  </section>
+</main>
+
+<footer><p><a href="../index.html">Volver al inicio</a><br>Propuesta pedagógica de Darcy Quiza y Nikol Espinosa · Juego y Tecnología</p></footer>
+<script src="game.js"></script>
+</body>
+</html>
