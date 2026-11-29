@@ -1,182 +1,1093 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Historias sonoras · Arquitectos del Futuro</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--cielo:#cfe6f5;--menta:#d5efe1;--terra:#e8b9a0;--mant:#fbf0b8;--lav:#e1d9f3;--tinta:#33415c}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Nunito,"Trebuchet MS",sans-serif;font-size:1.1rem;color:var(--tinta);background:linear-gradient(180deg,#bfe3f7 0%,var(--mant) 55%,var(--menta) 100%)}
-h1,h2{font-family:"Baloo 2",Nunito,sans-serif;margin:0}
-header{text-align:center;padding:1.5rem 1rem .5rem}
-h1{font-size:clamp(2rem,7vw,3.2rem);text-shadow:3px 3px 0 #fff}
-header p{max-width:55ch;margin:.5rem auto}
-.volver{display:inline-block;margin:0 1rem;font-weight:800;color:var(--tinta)}
-main{max-width:760px;margin:1rem auto 3rem;background:rgba(255,255,255,.92);border-radius:2rem;padding:1.5rem;box-shadow:0 8px 0 var(--lav)}
-.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
-.tab,.btn{border:0;border-radius:999px;padding:.6rem 1.2rem;font:inherit;font-weight:800;background:var(--lav);color:var(--tinta);cursor:pointer;box-shadow:0 4px 0 #c3b8e0;transition:transform .15s}
-.tab[aria-pressed=true]{background:var(--terra);box-shadow:0 4px 0 #c98f73}
-.btn{background:var(--cielo);box-shadow:0 4px 0 #9cc4de;font-size:1.15rem}
-.tab:hover,.btn:hover{transform:scale(1.05)}
-.btn:active{transform:translateY(3px)}
-.escena{display:flex;justify-content:space-around;margin:1.2rem 0 .5rem}
-.av{text-align:center;width:130px}
-.av .cara{width:100px;height:100px;margin:0 auto .3rem;border-radius:50%;display:grid;place-items:center;font-size:3.2rem;box-shadow:0 5px 0 rgba(0,0,0,.08)}
-.av.L .cara{background:var(--terra)}
-.av.M .cara{background:var(--cielo)}
-.av.hab .cara{animation:late .6s ease-in-out infinite;outline:8px solid rgba(251,240,184,.9)}
-@keyframes late{50%{transform:scale(1.12)}}
-.av b{font-family:"Baloo 2",sans-serif}
-.ondas{display:flex;gap:4px;height:28px;align-items:center;justify-content:center}
-.ondas i{width:5px;height:6px;background:var(--tinta);border-radius:3px}
-.hab .ondas i{animation:onda .5s ease-in-out infinite alternate}
-.ondas i:nth-child(2){animation-delay:.1s}.ondas i:nth-child(3){animation-delay:.2s}.ondas i:nth-child(4){animation-delay:.3s}
-@keyframes onda{to{height:26px}}
-.ctl{text-align:center;margin:.8rem 0}
-.lin{padding:.6rem .9rem;border-radius:1rem;margin:.35rem 0;background:#fff;border-left:8px solid var(--cielo);opacity:.65;cursor:pointer;transition:all .25s}
-.lin.L{border-left-color:var(--terra)}
-.lin.on{opacity:1;background:var(--mant);transform:scale(1.02)}
-#aviso{background:var(--terra);border-radius:1rem;padding:.6rem 1rem;font-weight:800}
-.nota{font-size:.95rem;text-align:center}
-:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Historias Sonoras | Podcast Infantil - Arquitecturas de la Emancipación</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --jungle-deep: #091c16;
+            --jungle-mid: #12352a;
+            --jungle-emerald: #1b5e43;
+            --cyan-glow: #00f0ff;
+            --amber-warm: #ffb703;
+            --mint-soft: #95d5b2;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #184e3b 0%, #0b241c 55%, #05120e 100%);
+            color: #f1faee;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .jungle-panel {
+            background: linear-gradient(145deg, rgba(18, 53, 42, 0.88), rgba(9, 28, 22, 0.94));
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(149, 213, 178, 0.28);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+        }
+
+        .btn-jungle {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 rgba(4, 15, 11, 0.7), 0 0 18px rgba(0, 240, 255, 0.18);
+            border-radius: 9999px;
+        }
+
+        .btn-jungle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 rgba(4, 15, 11, 0.7), 0 0 25px rgba(0, 240, 255, 0.35);
+        }
+
+        .btn-jungle:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(4, 15, 11, 0.7);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.8s ease-in-out infinite;
+        }
+
+        /* Barras ecualizadoras animadas */
+        @keyframes wavePulse {
+            0%, 100% { height: 22%; }
+            50% { height: 95%; }
+        }
+
+        .eq-bar {
+            width: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #0096c7, #00f0ff);
+            height: 22%;
+            transition: height 0.2s ease;
+        }
+
+        .eq-playing .eq-bar {
+            animation: wavePulse 0.9s ease-in-out infinite;
+        }
+
+        .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+        .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+        .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+        .eq-playing .eq-bar:nth-child(5) { animation-delay: 0.2s; }
+        .eq-playing .eq-bar:nth-child(6) { animation-delay: 0.35s; }
+        .eq-playing .eq-bar:nth-child(7) { animation-delay: 0.1s; }
+
+        /* Partículas flotantes de luciérnagas en CSS */
+        @keyframes fireflyDrift {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+            50% { transform: translate(18px, -24px) scale(1.3); opacity: 0.95; }
+        }
+
+        .firefly {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #00f0ff;
+            box-shadow: 0 0 12px #00f0ff, 0 0 20px #95d5b2;
+            pointer-events: none;
+            z-index: 0;
+            animation: fireflyDrift 6s ease-in-out infinite;
+        }
+
+        /* Destello activo cuando habla un personaje */
+        @keyframes speakerPulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(0, 240, 255, 0.35); transform: scale(1); }
+            50% { box-shadow: 0 0 32px rgba(0, 240, 255, 0.75); transform: scale(1.04); }
+        }
+        .speaker-active {
+            animation: speakerPulse 1.4s ease-in-out infinite;
+            border-color: #00f0ff !important;
+        }
+    </style>
 </head>
-<body>
-<header>
-  <h1>🎧 Historias sonoras</h1>
-  <p>Cuentos para escuchar en clase o en casa. Luna y Mateo se hacen preguntas sobre el planeta, la empatía y la amistad.</p>
-</header>
-<a class="volver" href="../index.html">← Volver al inicio</a>
-<main>
-  <div class="tabs" id="tabs"></div>
-  <h2 id="tit" style="margin-top:1rem"></h2>
-  <div class="escena">
-    <div class="av L" id="aL"><div class="cara">🦊</div><b>Luna</b><div class="ondas"><i></i><i></i><i></i><i></i></div></div>
-    <div class="av M" id="aM"><div class="cara">🐻</div><b>Mateo</b><div class="ondas"><i></i><i></i><i></i><i></i></div></div>
-  </div>
-  <div class="ctl">
-    <button class="btn" id="pb">▶️ Escuchar</button>
-    <button class="btn" id="rb">⏮️ Desde el inicio</button>
-  </div>
-  <p id="aviso" hidden>Tu navegador no tiene voces. Prueba con Chrome o Edge.</p>
-  <div id="lin"></div>
-  <p class="nota">Toca cualquier línea para escucharla desde ahí.</p>
-</main>
-<script>
-const EP = [
-  { t: "Episodio 1 · La plaza que se inundó", l: [
-    ["L","¡Hola, exploradores! Hoy el barrio amaneció raro. La plaza está llena de agua."],
-    ["M","Sí, Luna, la vi. Los niños no pudieron jugar y los vecinos no podían pasar."],
-    ["L","¿Por qué se inundó si solo llovió un ratico?"],
-    ["M","Porque todo el piso es cemento. El agua no tiene por dónde entrar a la tierra."],
-    ["L","¿O sea que el agua también necesita un camino?"],
-    ["M","Exacto. Si en la plaza hubiera jardines y tierra, las plantas se tomarían el agua."],
-    ["L","¿Y quién piensa en todo eso cuando se construye un lugar?"],
-    ["M","Los arquitectos. Un Arquitecto del Futuro piensa en las personas y en el planeta al mismo tiempo."],
-    ["L","Entonces tú y yo podemos serlo. ¿Qué construirías para que la plaza no se inunde?"],
-    ["M","Primero les preguntaría a los vecinos qué necesitan. Y tú, explorador, ¿qué harías? Escucha, juega y cuéntanos."]
-  ]},
-  { t: "Episodio 2 · La planta y la luz", l: [
-    ["L","Mateo, ¿por qué tienes tu maceta escondida debajo de la cama?"],
-    ["M","Para que no se la lleve el viento, Luna."],
-    ["L","Pero ahí no le llega la luz. Mira cómo se puso amarilla."],
-    ["M","¿Las plantas necesitan luz como nosotros necesitamos comer?"],
-    ["L","Casi. Con la luz fabrican su alimento. Eso se llama fotosíntesis."],
-    ["M","Entonces la sacaré a la ventana."],
-    ["L","Pero con cuidado. Si recibe demasiado sol y no tiene agua, también sufre."],
-    ["M","Qué delicado. Un arquitecto también debe pensar por dónde entra la luz."],
-    ["L","Claro. Las casas y las plazas necesitan sol y sombra. Explorador, ¿ya probaste el laboratorio de la luz?"]
-  ]},
-  { t: "Episodio 3 · Las manos que construyen", l: [
-    ["M","Luna, Doña Luz vive en un rancho con goteras."],
-    ["L","¡Qué pena! ¿Y qué necesita?"],
-    ["M","Un techo que no deje pasar la lluvia, pero que tampoco sea una estufa cuando hace calor."],
-    ["L","Y lo más importante es que ella lo quiera y se sienta bien ahí."],
-    ["M","Podemos usar bambú y cartón reciclado."],
-    ["L","¡Así cuidamos el planeta y gastamos poquito!"],
-    ["M","Primero hagamos una maqueta, un modelo pequeño, para probar nuestras ideas."],
-    ["L","Perfecto. Explorador, ahora te toca a ti: construye con tus manos la maqueta de la plaza y cuéntanos cómo te fue."]
-  ]}
-];
-const $ = s => document.querySelector(s);
-let ep = 0, i = 0, play = false, tk = 0, voz = {};
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 relative">
 
-function cargarVoces() {
-  const v = speechSynthesis.getVoices().filter(x => x.lang.toLowerCase().startsWith('es'));
-  voz.L = v[0]; voz.M = v[1] || v[0];
-}
-if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = cargarVoces; cargarVoces(); }
+    <!-- CANVAS DE FONDO ANIMADO (SELVA PROFUNDA, LUCIÉRNAGAS Y ONDAS DE SONIDO) -->
+    <canvas id="bgPodcastCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-80"></canvas>
 
-function gota() {
-  try {
-    const c = new (window.AudioContext || window.webkitAudioContext)();
-    const o = c.createOscillator(), g = c.createGain();
-    o.frequency.setValueAtTime(900, c.currentTime);
-    o.frequency.exponentialRampToValueAtTime(300, c.currentTime + .25);
-    g.gain.setValueAtTime(.2, c.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .3);
-    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .3);
-  } catch (e) {}
-}
-function hab(q) { $('#aL').classList.toggle('hab', q === 'L'); $('#aM').classList.toggle('hab', q === 'M'); }
-function lineas() {
-  const c = $('#lin'); c.innerHTML = '';
-  EP[ep].l.forEach((x, k) => {
-    const d = document.createElement('div');
-    d.className = 'lin ' + x[0];
-    d.textContent = (x[0] === 'L' ? 'Luna: ' : 'Mateo: ') + x[1];
-    d.onclick = () => { i = k; play = true; $('#pb').textContent = '⏸️ Pausa'; hablar(); };
-    c.appendChild(d);
-  });
-  $('#tit').textContent = EP[ep].t;
-}
-function marcar() {
-  document.querySelectorAll('.lin').forEach((d, k) => d.classList.toggle('on', k === i));
-  const d = document.querySelectorAll('.lin')[i];
-  if (d) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-}
-function parar(fin) {
-  play = false; tk++; speechSynthesis.cancel(); hab(null);
-  $('#pb').textContent = fin ? '🔁 Escuchar otra vez' : '▶️ Escuchar';
-  if (fin) i = 0;
-}
-function hablar() {
-  const mi = ++tk; speechSynthesis.cancel();
-  if (i >= EP[ep].l.length) { parar(true); return; }
-  marcar();
-  const [q, t] = EP[ep].l[i];
-  hab(q);
-  const u = new SpeechSynthesisUtterance(t);
-  u.lang = 'es-ES'; u.rate = .95;
-  u.voice = voz[q] || null;
-  u.pitch = q === 'L' ? 1.5 : .7;
-  u.onend = () => { if (mi !== tk) return; i++; setTimeout(() => { if (mi === tk && play) hablar(); }, 350); };
-  setTimeout(() => { if (mi === tk) speechSynthesis.speak(u); }, 60);
-}
-$('#pb').onclick = () => {
-  if (!('speechSynthesis' in window)) { $('#aviso').hidden = false; return; }
-  if (play) { parar(); return; }
-  play = true; $('#pb').textContent = '⏸️ Pausa';
-  if (i === 0) gota();
-  hablar();
-};
-$('#rb').onclick = () => { i = 0; if ('speechSynthesis' in window) parar(); marcar(); };
+    <!-- Hojas decorativas en las esquinas -->
+    <svg class="fixed top-0 left-0 w-40 sm:w-64 opacity-45 pointer-events-none z-0" viewBox="0 0 200 200">
+        <defs>
+            <linearGradient id="leafPod1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2d6a4f"/>
+                <stop offset="100%" stop-color="#081c15"/>
+            </linearGradient>
+        </defs>
+        <path d="M0,0 C80,10 140,60 160,140 C100,110 40,80 0,0 Z" fill="url(#leafPod1)"/>
+        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#1b4332"/>
+    </svg>
 
-EP.forEach((e, k) => {
-  const b = document.createElement('button');
-  b.className = 'tab'; b.textContent = 'Episodio ' + (k + 1);
-  b.onclick = () => {
-    if ('speechSynthesis' in window) parar();
-    ep = k; i = 0; lineas();
-    document.querySelectorAll('.tab').forEach((x, j) => x.setAttribute('aria-pressed', j === k));
-  };
-  b.setAttribute('aria-pressed', k === 0);
-  $('#tabs').appendChild(b);
-});
-lineas();
-</script>
+    <svg class="fixed top-0 right-0 w-40 sm:w-64 opacity-45 pointer-events-none z-0 transform scale-x-[-1]" viewBox="0 0 200 200">
+        <path d="M0,0 C80,10 140,60 160,140 C100,110 40,80 0,0 Z" fill="url(#leafPod1)"/>
+        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#1b4332"/>
+    </svg>
+
+    <!-- ENCABEZADO SUPERIOR -->
+    <header class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 jungle-panel px-5 py-3 z-10">
+        <div class="flex items-center gap-3">
+            <!-- Miniatura del Guardián -->
+            <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#0f2e3d] to-[#071921] border-2 border-[#00f0ff]/60 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+                <svg viewBox="0 0 100 100" class="w-9 h-9">
+                    <ellipse cx="50" cy="18" rx="26" ry="7" fill="none" stroke="#00f0ff" stroke-width="5"/>
+                    <path d="M25,55 Q25,22 50,22 Q75,22 75,55 L82,80 L18,80 Z" fill="#1b263b"/>
+                    <ellipse cx="50" cy="48" rx="18" ry="14" fill="#050a14"/>
+                    <ellipse cx="42" cy="47" rx="5" ry="3.5" fill="#00f0ff"/>
+                    <ellipse cx="58" cy="47" rx="5" ry="3.5" fill="#00f0ff"/>
+                    <path d="M30,58 Q50,68 70,58 L66,74 Q50,80 34,74 Z" fill="#7f4f24"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-lg sm:text-xl font-bold text-white tracking-wide leading-tight">Historias Sonoras de la Selva</h1>
+                <p class="text-xs text-[#95d5b2] font-semibold">Podcast Infantil • Arquitecturas de la Emancipación</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button id="btn-ambient" onclick="toggleAmbientAudio()" title="Sonido ambiental de selva" class="btn-jungle bg-[#1b4332] hover:bg-[#2d6a4f] text-white text-xs sm:text-sm font-bold px-3.5 py-2 flex items-center gap-1.5 cursor-pointer border border-[#52b788]/40">
+                <span id="ambient-icon">🌿</span> <span class="hidden sm:inline">Ambiente Selva</span>
+            </button>
+            <a href="index.html" class="btn-jungle bg-gradient-to-r from-[#00b4d8] to-[#2d6a4f] text-white font-bold text-xs sm:text-sm px-4 py-2 flex items-center gap-2 border border-[#90e0ef]">
+                <span>🧭</span> <span>Ir al Videojuego</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-5xl w-full mx-auto my-auto py-4 z-10 flex flex-col gap-5">
+
+        <!-- REPRODUCTOR PRINCIPAL TIPO ESTUDIO SELVÁTICO -->
+        <section class="jungle-panel p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -top-24 right-10 w-80 h-80 bg-[#00f0ff]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
+                
+                <!-- Carátula Ilustrada del Episodio Activo -->
+                <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-gradient-to-b from-[#133c2e] to-[#061410] border-2 border-[#00f0ff]/50 shadow-[0_0_35px_rgba(0,240,255,0.25)] flex flex-col items-center justify-center p-4 shrink-0 relative animate-float">
+                    <span id="ep-badge-cover" class="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider bg-[#00f0ff] text-[#05120e] px-2.5 py-0.5 rounded-full">
+                        Episodio 01
+                    </span>
+                    <div id="ep-cover-art" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+                        <!-- SVG dinámico del personaje protagonista del episodio -->
+                    </div>
+                    <!-- Ecualizador visual -->
+                    <div id="equalizer" class="flex items-end justify-center gap-1.5 h-6 mt-1">
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Información, Diálogo en Vivo y Controles -->
+                <div class="flex-1 w-full text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-[#1b4332] text-[#95d5b2] border border-[#52b788]/40 text-xs font-bold px-3.5 py-1 rounded-full mb-2.5">
+                        <span>🎙️</span> <span id="ep-theme">Cuidado del Planeta y Sabiduría Natural</span>
+                    </div>
+
+                    <h2 id="ep-title" class="text-2xl sm:text-3xl font-bold text-white mb-2">
+                        El Secreto de los Árboles que Conversan
+                    </h2>
+
+                    <p id="ep-desc" class="text-xs sm:text-sm text-[#b7e4c7] mb-4 leading-relaxed">
+                        Acompaña al Guardián Luminoso y a Balam el Jaguar mientras descubren cómo las raíces de la selva se ayudan entre sí para construir hogares sostenibles.
+                    </p>
+
+                    <!-- Caja de Cuento Narrado / Subtítulos Interactivos -->
+                    <div class="bg-[#061410]/90 border border-[#00f0ff]/35 rounded-2xl p-4 mb-5 min-h-[116px] flex items-center gap-3.5 shadow-inner">
+                        <div id="active-speaker-avatar" class="w-14 h-14 rounded-2xl bg-[#1b4332] border-2 border-[#52b788]/50 flex items-center justify-center shrink-0 p-1.5 transition-all">
+                            <!-- Retrato dinámico del narrador actual -->
+                        </div>
+                        <div class="flex-1 text-left">
+                            <div class="flex items-center justify-between mb-1">
+                                <span id="speaker-name" class="text-xs font-extrabold uppercase tracking-wider text-[#00f0ff]">
+                                    💠 Listo para escuchar
+                                </span>
+                                <span id="line-counter" class="text-[11px] font-bold text-[#95d5b2]/70">
+                                    Escena 1 / 5
+                                </span>
+                            </div>
+                            <p id="story-subtitle" class="text-sm sm:text-base text-[#f1faee] font-semibold leading-relaxed">
+                                Pulsa el botón "Escuchar Cuento" para iniciar la historia sonora con voces y sonidos mágicos de la selva.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Progreso del Episodio -->
+                    <div class="mb-4">
+                        <div class="w-full h-2.5 bg-[#061410] rounded-full overflow-hidden border border-[#52b788]/30 cursor-pointer" onclick="seekStory(event)">
+                            <div id="story-progress" class="h-full bg-gradient-to-r from-[#00b4d8] via-[#00f0ff] to-[#52b788] transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] font-bold text-[#95d5b2] mt-1">
+                            <span id="time-current">Inicio</span>
+                            <span id="ep-duration">Duración: ~1 min 30 s</span>
+                        </div>
+                    </div>
+
+                    <!-- Botonera de Reproducción -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <button onclick="prevLine()" title="Escena anterior" class="btn-jungle bg-[#1b4332] hover:bg-[#2d6a4f] text-white w-11 h-11 flex items-center justify-center text-base font-bold cursor-pointer border border-[#52b788]/40">
+                            ⏮
+                        </button>
+
+                        <button id="btn-play-pause" onclick="togglePlay()" class="btn-jungle bg-gradient-to-r from-[#00b4d8] via-[#0096c7] to-[#2d6a4f] text-white font-display font-bold text-base sm:text-lg px-7 py-3 flex items-center gap-2.5 cursor-pointer border-2 border-[#90e0ef]">
+                            <span id="play-icon">▶</span>
+                            <span id="play-label">Escuchar Cuento</span>
+                        </button>
+
+                        <button onclick="nextLine()" title="Siguiente escena" class="btn-jungle bg-[#1b4332] hover:bg-[#2d6a4f] text-white w-11 h-11 flex items-center justify-center text-base font-bold cursor-pointer border border-[#52b788]/40">
+                            ⏭
+                        </button>
+
+                        <button onclick="stopStory()" title="Reiniciar episodio" class="btn-jungle bg-[#0b241c] hover:bg-[#1b4332] text-[#95d5b2] px-4 h-11 flex items-center justify-center text-xs font-bold cursor-pointer border border-[#52b788]/30">
+                            ↺ Reiniciar
+                        </button>
+
+                        <button id="btn-speed" onclick="cycleSpeed()" title="Velocidad de narración" class="btn-jungle bg-[#1b4332] hover:bg-[#2d6a4f] text-[#00f0ff] px-3.5 h-11 flex items-center justify-center text-xs font-extrabold cursor-pointer border border-[#00f0ff]/40">
+                            ⚡ 1.0x
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LISTA DE EPISODIOS + PREGUNTA DE CURIOSIDAD PARA EL AULA -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            
+            <!-- Selector de Episodios (2 columnas en escritorio) -->
+            <section class="lg:col-span-2 jungle-panel p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span>🎧</span> <span>Episodios de la Temporada</span>
+                    </h3>
+                    <span class="text-xs font-bold text-[#00f0ff] bg-[#00f0ff]/10 px-3 py-1 rounded-full border border-[#00f0ff]/30">
+                        5 Historias Interactivas
+                    </span>
+                </div>
+
+                <div id="episodes-list" class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+                    <!-- Se renderiza dinámicamente con JS -->
+                </div>
+            </section>
+
+            <!-- Tarjeta de Pregunta Detonadora y Mini-Quiz Sonoro -->
+            <section class="jungle-panel p-5 sm:p-6 flex flex-col justify-between border-[#ffb703]/30">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 bg-[#ffb703]/15 text-[#ffb703] border border-[#ffb703]/40 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                        <span>💡</span> <span>Desafío de Escucha Activa</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">¿Qué descubriste en el cuento?</h3>
+                    <p id="curiosity-question" class="text-xs sm:text-sm text-[#d8f3dc] leading-relaxed bg-[#061410]/85 p-3.5 rounded-2xl border border-[#52b788]/30 mb-3">
+                        Pregunta...
+                    </p>
+                    <div id="quiz-options-box" class="space-y-2 mb-3"></div>
+                    <p id="quiz-feedback" class="hidden text-xs font-bold p-2.5 rounded-xl mb-3"></p>
+                </div>
+
+                <div>
+                    <label for="podcast-idea" class="block text-xs font-bold text-[#00f0ff] mb-1.5">
+                        ✍️ Guarda tu propuesta creativa:
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="text" id="podcast-idea" placeholder="Mi refugio tendría..." class="flex-1 bg-[#071913] rounded-full px-3.5 py-2 text-xs sm:text-sm text-white placeholder-[#74c69d]/50 border border-[#52b788]/40 focus:outline-none focus:border-[#00f0ff]">
+                        <button onclick="savePodcastIdea()" class="btn-jungle bg-[#2d6a4f] hover:bg-[#40916c] text-white font-bold text-xs px-4 py-2 cursor-pointer border border-[#95d5b2]/40">
+                            Guardar
+                        </button>
+                    </div>
+                    <div id="saved-ideas-box" class="mt-2.5 space-y-1.5 max-h-20 overflow-y-auto"></div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="max-w-5xl w-full mx-auto text-center text-xs text-[#95d5b2]/80 pt-3 pb-1 z-10">
+        Formato Transmedia: <strong>Historias Sonoras (Podcasts Infantiles)</strong> • Propuesta de <strong>Darcy Quiza y Nikol Espinosa</strong>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           0. MOTOR DE ANIMACIÓN AMBIENTAL A PANTALLA COMPLETA (SELVA Y ONDAS)
+           ========================================================================== */
+        const bgPodCanvas = document.getElementById('bgPodcastCanvas');
+        const bgPodCtx = bgPodCanvas.getContext('2d');
+        let podAnimTime = 0;
+
+        const podParticles = Array.from({ length: 45 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: 2 + Math.random() * 4,
+            speedY: 0.0004 + Math.random() * 0.0009,
+            sway: Math.random() * Math.PI * 2,
+            isGlow: Math.random() > 0.45
+        }));
+
+        function resizePodCanvas() {
+            bgPodCanvas.width = window.innerWidth;
+            bgPodCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizePodCanvas);
+        resizePodCanvas();
+
+        function animatePodcastBackground(ts) {
+            podAnimTime = ts * 0.002;
+            const w = bgPodCanvas.width;
+            const h = bgPodCanvas.height;
+            bgPodCtx.clearRect(0, 0, w, h);
+
+            // Montañas selváticas en capas con paralaje suave
+            bgPodCtx.fillStyle = 'rgba(6, 22, 17, 0.65)';
+            bgPodCtx.beginPath();
+            bgPodCtx.moveTo(0, h);
+            bgPodCtx.lineTo(0, h * 0.65);
+            bgPodCtx.quadraticCurveTo(w * 0.3, h * 0.42, w * 0.55, h * 0.64);
+            bgPodCtx.quadraticCurveTo(w * 0.8, h * 0.46, w, h * 0.6);
+            bgPodCtx.lineTo(w, h);
+            bgPodCtx.closePath();
+            bgPodCtx.fill();
+
+            // Ondas sonoras circulares cuando el cuento está sonando
+            if (typeof isPlaying !== 'undefined' && isPlaying) {
+                for (let i = 0; i < 3; i++) {
+                    const pulse = ((podAnimTime * 0.6 + i * 0.33) % 1);
+                    bgPodCtx.save();
+                    bgPodCtx.strokeStyle = `rgba(0, 240, 255, ${(1 - pulse) * 0.16})`;
+                    bgPodCtx.lineWidth = 2;
+                    bgPodCtx.beginPath();
+                    bgPodCtx.arc(w * 0.25, h * 0.35, 60 + pulse * 260, 0, Math.PI * 2);
+                    bgPodCtx.stroke();
+                    bgPodCtx.restore();
+                }
+            }
+
+            // Luciérnagas y esporas luminosas flotantes
+            podParticles.forEach(p => {
+                p.y = (p.y - p.speedY + 1) % 1;
+                const px = (p.x + Math.sin(podAnimTime * 0.9 + p.sway) * 0.025) * w;
+                const py = p.y * h;
+                const alpha = 0.25 + 0.65 * Math.abs(Math.sin(podAnimTime * 1.5 + p.sway));
+
+                bgPodCtx.save();
+                if (p.isGlow) {
+                    bgPodCtx.fillStyle = `rgba(0, 240, 255, ${alpha})`;
+                    bgPodCtx.shadowColor = '#00f0ff';
+                    bgPodCtx.shadowBlur = 10;
+                    bgPodCtx.beginPath();
+                    bgPodCtx.arc(px, py, p.r * 0.7, 0, Math.PI * 2);
+                    bgPodCtx.fill();
+                } else {
+                    bgPodCtx.fillStyle = `rgba(82, 183, 136, ${alpha * 0.7})`;
+                    bgPodCtx.translate(px, py);
+                    bgPodCtx.rotate(Math.sin(podAnimTime + p.sway) * 0.7);
+                    bgPodCtx.beginPath();
+                    bgPodCtx.ellipse(0, 0, p.r * 1.8, p.r * 0.8, 0, 0, Math.PI * 2);
+                    bgPodCtx.fill();
+                }
+                bgPodCtx.restore();
+            });
+
+            requestAnimationFrame(animatePodcastBackground);
+        }
+        requestAnimationFrame(animatePodcastBackground);
+
+        /* ==========================================================================
+           1. ILUSTRACIONES VECTORIALES DE LOS PERSONAJES DEL PODCAST
+           ========================================================================== */
+        const CHARACTER_ART = {
+            guardian: `<svg viewBox="0 0 220 220" class="w-full h-full">
+                <defs>
+                    <radialGradient id="podAura" cx="50%" cy="40%" r="50%">
+                        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="110" cy="105" r="92" fill="url(#podAura)"/>
+                <g transform="translate(132, 72) rotate(-18)">
+                    <path d="M0,25 L58,-15 L45,18 L62,15 L36,36 L48,40 L12,48 Z" fill="#778da9" stroke="#0d131a" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+                <path d="M62,102 L34,126 L48,144 L76,125 L82,155 L132,155 L144,132 L182,138 L188,112 L144,102 Z" fill="#1b263b" stroke="#090d14" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M64,95 C60,52 82,36 110,36 C138,36 158,52 154,95 C144,108 74,108 64,95 Z" fill="#1b263b" stroke="#090d14" stroke-width="4"/>
+                <ellipse cx="110" cy="82" rx="32" ry="22" fill="#04080f"/>
+                <ellipse cx="97" cy="81" rx="8.5" ry="6" fill="#00f0ff"/>
+                <ellipse cx="123" cy="81" rx="8.5" ry="6" fill="#00f0ff"/>
+                <path d="M72,96 Q110,114 148,96 L142,122 Q110,136 78,122 Z" fill="#8a5a44" stroke="#2b1708" stroke-width="3.5"/>
+                <ellipse cx="110" cy="24" rx="44" ry="11" transform="rotate(-6 110 24)" fill="none" stroke="#00f0ff" stroke-width="6.5"/>
+            </svg>`,
+            jaguar: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <circle cx="60" cy="60" r="52" fill="#1b4332"/>
+                <path d="M26,38 L22,16 L46,28 Z" fill="#e09f3e"/>
+                <path d="M94,38 L98,16 L74,28 Z" fill="#e09f3e"/>
+                <ellipse cx="60" cy="64" rx="36" ry="31" fill="#f4a261"/>
+                <ellipse cx="47" cy="58" rx="6" ry="4.5" fill="#00f0ff"/>
+                <ellipse cx="73" cy="58" rx="6" ry="4.5" fill="#00f0ff"/>
+                <path d="M52,72 L68,72 L60,79 Z" fill="#582f0e"/>
+                <path d="M45,84 Q60,93 75,84" fill="none" stroke="#582f0e" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>`,
+            frog: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <circle cx="60" cy="60" r="52" fill="#0b3954"/>
+                <circle cx="40" cy="38" r="13" fill="#2ec4b6"/>
+                <circle cx="80" cy="38" r="13" fill="#2ec4b6"/>
+                <circle cx="40" cy="38" r="6.5" fill="#00f0ff"/>
+                <circle cx="80" cy="38" r="6.5" fill="#00f0ff"/>
+                <ellipse cx="60" cy="68" rx="38" ry="26" fill="#2ec4b6"/>
+                <ellipse cx="60" cy="77" rx="26" ry="13" fill="#cbf3f0"/>
+                <path d="M38,65 Q60,78 82,65" fill="none" stroke="#0b3954" stroke-width="4" stroke-linecap="round"/>
+            </svg>`,
+            sloth: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <circle cx="60" cy="60" r="52" fill="#2b2d42"/>
+                <circle cx="60" cy="64" r="34" fill="#a98467"/>
+                <ellipse cx="60" cy="66" rx="26" ry="22" fill="#f0ead2"/>
+                <ellipse cx="47" cy="59" rx="8" ry="6" transform="rotate(-15 47 59)" fill="#6c584c"/>
+                <ellipse cx="73" cy="59" rx="8" ry="6" transform="rotate(15 73 59)" fill="#6c584c"/>
+                <circle cx="47" cy="59" r="3.5" fill="#00f0ff"/>
+                <circle cx="73" cy="59" r="3.5" fill="#00f0ff"/>
+                <path d="M49,77 Q60,86 71,77" fill="none" stroke="#3d2c2e" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>`,
+            axolotl: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <circle cx="60" cy="60" r="52" fill="#10002b"/>
+                <path d="M26,43 L12,34 M24,58 L10,55 M26,72 L14,79" stroke="#ff70a6" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M94,43 L108,34 M96,58 L110,55 M94,72 L106,79" stroke="#ff70a6" stroke-width="4.5" stroke-linecap="round"/>
+                <ellipse cx="60" cy="65" rx="34" ry="26" fill="#ff9ebb"/>
+                <circle cx="46" cy="60" r="5.5" fill="#00f0ff"/>
+                <circle cx="74" cy="60" r="5.5" fill="#00f0ff"/>
+                <path d="M50,74 Q60,81 70,74" fill="none" stroke="#c9184a" stroke-width="3" stroke-linecap="round"/>
+            </svg>`,
+            owl: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <circle cx="60" cy="60" r="52" fill="#240046"/>
+                <path d="M28,26 L45,40 L75,40 L92,26 L90,94 L30,94 Z" fill="#5a189a"/>
+                <circle cx="46" cy="58" r="14" fill="#e0aaff"/>
+                <circle cx="74" cy="58" r="14" fill="#e0aaff"/>
+                <circle cx="46" cy="58" r="7" fill="#00f0ff"/>
+                <circle cx="74" cy="58" r="7" fill="#00f0ff"/>
+                <path d="M55,67 L65,67 L60,78 Z" fill="#ffb703"/>
+            </svg>`
+        };
+
+        /* ==========================================================================
+           2. GUIONES DE LOS 5 EPISODIOS INFANTILES (BASADOS EN LA PROPUESTA EMC)
+           ========================================================================== */
+        const EPISODES = [
+            {
+                id: 1,
+                number: "Episodio 01",
+                title: "El Secreto de los Árboles que Conversan",
+                theme: "Cuidado del Planeta y Cooperación",
+                duration: "1 min 30 s",
+                art: "guardian",
+                description: "El Guardián Luminoso y Balam el Jaguar descubren cómo las raíces de la selva comparten agua y nutrientes para construir comunidades solidarias.",
+                curiosityQuestion: "Según Balam y el Guardián, ¿cómo se ayudan los árboles bajo la tierra?",
+                quizOptions: [
+                    { text: "Comparten agua y nutrientes a través de sus raíces entrelazadas.", correct: true },
+                    { text: "Compiten solos para quitarle toda la sombra a los árboles pequeños.", correct: false }
+                ],
+                script: [
+                    {
+                        speaker: "💠 Guardián Luminoso",
+                        avatar: "guardian",
+                        pitch: 1.15,
+                        rate: 0.96,
+                        text: "¡Hola, exploradores y exploradoras! Soy el Guardián del Dosel. Hoy caminamos bajo los árboles gigantes de la selva bioluminiscente."
+                    },
+                    {
+                        speaker: "🐆 Balam, Guardián del Bosque",
+                        avatar: "jaguar",
+                        pitch: 0.85,
+                        rate: 0.94,
+                        text: "Escuchen con atención el viento entre las hojas. ¿Sabían que debajo de nuestros pies, las raíces de todos los árboles se dan la mano?"
+                    },
+                    {
+                        speaker: "💠 Guardián Luminoso",
+                        avatar: "guardian",
+                        pitch: 1.15,
+                        rate: 0.96,
+                        text: "¡Es verdad! Cuando un árbol pequeño necesita agua o luz, los árboles más grandes comparten sus nutrientes a través de la tierra."
+                    },
+                    {
+                        speaker: "🐆 Balam, Guardián del Bosque",
+                        avatar: "jaguar",
+                        pitch: 0.85,
+                        rate: 0.94,
+                        text: "Así también deberíamos diseñar nuestras escuelas y parques: espacios abiertos donde nadie quede excluido y todos aprendamos en equipo."
+                    },
+                    {
+                        speaker: "✨ Misión Sonora",
+                        avatar: "guardian",
+                        pitch: 1.05,
+                        rate: 0.95,
+                        text: "Ahora te toca a ti imaginar: ¿qué materiales naturales usarías para construir un refugio donde todos tus amigos puedan jugar y crear?"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                number: "Episodio 02",
+                title: "La Canción del Río Cristalino",
+                theme: "Empatía, Agua y Diseño Sensorial",
+                duration: "1 min 25 s",
+                art: "frog",
+                description: "Naiara la Rana de Cristal nos enseña cómo el agua de lluvia viaja por las hojas y cómo podemos diseñar jardines vivos a escala de los niños.",
+                curiosityQuestion: "¿Qué idea biomimética propone Naiara para aprovechar la lluvia en nuestras escuelas?",
+                quizOptions: [
+                    { text: "Diseñar techos con forma de hoja que recolecten agua para huertas a escala infantil.", correct: true },
+                    { text: "Cubrir toda la tierra con cemento para que las plantas no reciban lluvia.", correct: false }
+                ],
+                script: [
+                    {
+                        speaker: "🐸 Naiara, Guardiana del Río",
+                        avatar: "frog",
+                        pitch: 1.32,
+                        rate: 0.98,
+                        text: "¡Croac, croac! Bienvenidos a la orilla del río azul. Escuchen cómo cantan las gotas de lluvia cuando resbalan sobre las hojas anchas."
+                    },
+                    {
+                        speaker: "💠 Guardián Luminoso",
+                        avatar: "guardian",
+                        pitch: 1.12,
+                        rate: 0.96,
+                        text: "¡Qué sonido tan tranquilo, Naiara! Las hojas de la selva tienen canales perfectos para llevar el agua justo hasta las flores que tienen sed."
+                    },
+                    {
+                        speaker: "🐸 Naiara, Guardiana del Río",
+                        avatar: "frog",
+                        pitch: 1.32,
+                        rate: 0.98,
+                        text: "Los Arquitectos del Futuro pueden imitar a la naturaleza. Si diseñamos techos con forma de hoja, ¡podemos guardar agua limpia para nuestras huertas!"
+                    },
+                    {
+                        speaker: "💠 Guardián Luminoso",
+                        avatar: "guardian",
+                        pitch: 1.15,
+                        rate: 0.98,
+                        text: "¡Y poner bancales bajitos a la altura de las manos de los niños, para que puedan sembrar, oler las plantas y observar las mariposas!"
+                    },
+                    {
+                        speaker: "✨ Misión Sonora",
+                        avatar: "frog",
+                        pitch: 1.05,
+                        rate: 0.95,
+                        text: "Cierra los ojos un segundo e imagina el sonido del agua. ¿Qué plantas sembrarías en tu jardín comunitario?"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                number: "Episodio 03",
+                title: "El Círculo de Palabra en las Nubes",
+                theme: "Amistad, Libertad y Participación Infantil",
+                duration: "1 min 35 s",
+                art: "sloth",
+                description: "En lo alto de los puentes colgantes, Pachamama el Perezoso nos cuenta por qué escuchar las ideas de cada niño transforma cualquier lugar.",
+                curiosityQuestion: "Para Pachamama, ¿cuál es la herramienta más importante de un Arquitecto del Futuro?",
+                quizOptions: [
+                    { text: "La palabra compartida en círculo donde cada niña y niño es escuchado.", correct: true },
+                    { text: "Construir muros altos para que nadie opine sobre el parque.", correct: false }
+                ],
+                script: [
+                    {
+                        speaker: "🦥 Pachamama, Guardián de las Copas",
+                        avatar: "sloth",
+                        pitch: 0.9,
+                        rate: 0.88,
+                        text: "Hoooola, pequeños arquitectos... Suban despacio por el puente de madera hasta esta hamaca tejida entre las nubes."
+                    },
+                    {
+                        speaker: "💠 Guardián Luminoso",
+                        avatar: "guardian",
+                        pitch: 1.15,
+                        rate: 0.96,
+                        text: "Desde aquí arriba se ve toda la selva. Pero dime, Pachamama, ¿cuál es la herramienta más importante para construir un mundo mejor?"
+                    },
+                    {
+                        speaker: "🦥 Pachamama, Guardián de las Copas",
+                        avatar: "sloth",
+                        pitch: 0.9,
+                        rate: 0.88,
+                        text: "No es un martillo ni un ladrillo... ¡Es la palabra compartida! Cuando nos sentamos en círculo, cada niña y cada niño tiene una idea valiosa."
+                    },
+                    {
+                        speaker: "🦉 Ixchel, Sabia Nocturna",
+                        avatar: "owl",
+                        pitch: 1.05,
+                        rate: 0.95,
+                        text: "Cuando los adultos y los niños diseñan juntos, los espacios dejan de ser aburridos y se convierten en lugares llenos de imaginación y libertad."
+                    },
+                    {
+                        speaker: "✨ Misión Sonora",
+                        avatar: "sloth",
+                        pitch: 1.05,
+                        rate: 0.95,
+                        text: "¡Excelente! Ahora reflexiona con tu grupo: ¿qué rincón de tu colegio transformarían juntos?"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                number: "Episodio 04",
+                title: "El Eco Mágico de las Grutas de Cristal",
+                theme: "Acústica Natural, Memoria y Respeto",
+                duration: "1 min 28 s",
+                art: "axolotl",
+                description: "Xolotl el Ajolote nos guía por las cavernas subterráneas para descubrir cómo caminar con cuidado y crear música con gotas de agua.",
+                curiosityQuestion: "¿Cómo propone Xolotl recorrer las grutas subterráneas sin dañar su ecosistema?",
+                quizOptions: [
+                    { text: "Usando pasarelas elevadas de madera y escuchando con respeto.", correct: true },
+                    { text: "Metiendo excavadoras pesadas dentro de las cavernas.", correct: false }
+                ],
+                script: [
+                    {
+                        speaker: "🦎 Xolotl, Guardián de las Aguas Ocultas",
+                        avatar: "axolotl",
+                        pitch: 1.25,
+                        rate: 0.96,
+                        text: "¡Bienvenidos a las grutas de cristal! Aquí abajo brillan los minerales y viven criaturas muy delicadas que cuidan el agua subterránea."
+                    },
+                    {
+                        speaker: "💠 Guardián Luminoso",
+                        avatar: "guardian",
+                        pitch: 1.15,
+                        rate: 0.96,
+                        text: "¡Mira cómo el eco repite nuestras voces como si la montaña cantara con nosotros!"
+                    },
+                    {
+                        speaker: "🦎 Xolotl, Guardián de las Aguas Ocultas",
+                        avatar: "axolotl",
+                        pitch: 1.25,
+                        rate: 0.96,
+                        text: "Para explorar sin pisar el suelo húmedo, construimos pasarelas elevadas de madera. Así aprendemos observando con respeto."
+                    },
+                    {
+                        speaker: "✨ Misión Sonora",
+                        avatar: "axolotl",
+                        pitch: 1.05,
+                        rate: 0.95,
+                        text: "Imagina que grabas un cuento con sonidos de agua, viento y pasos sobre madera. ¿De qué trataría tu historia?"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                number: "Episodio 05",
+                title: "La Plaza Viva de la Infancia",
+                theme: "Juego Libre y Creación Colectiva",
+                duration: "1 min 40 s",
+                art: "owl",
+                description: "Todos los guardianes de la selva se reúnen en el Templo Vivo para celebrar el poder de la imaginación infantil.",
+                curiosityQuestion: "¿Qué materiales recomienda Ixchel para el taller de construcción libre?",
+                quizOptions: [
+                    { text: "Madera pulida, cuerdas, telas y arcilla que los niños puedan transformar.", correct: true },
+                    { text: "Objetos rígidos pegados al suelo que nadie pueda mover.", correct: false }
+                ],
+                script: [
+                    {
+                        speaker: "🦉 Ixchel, Sabia Nocturna",
+                        avatar: "owl",
+                        pitch: 1.08,
+                        rate: 0.95,
+                        text: "Hemos llegado al corazón de la selva: la Plaza Viva donde las ideas de todos los exploradores cobran forma."
+                    },
+                    {
+                        speaker: "🐆 Balam, Guardián del Bosque",
+                        avatar: "jaguar",
+                        pitch: 0.85,
+                        rate: 0.94,
+                        text: "Aquí no hay instrucciones rígidas. Con madera pulida, cuerdas, telas de colores y arcilla, cada niño inventa su propio mundo."
+                    },
+                    {
+                        speaker: "💠 Guardián Luminoso",
+                        avatar: "guardian",
+                        pitch: 1.15,
+                        rate: 0.96,
+                        text: "Porque ser un Arquitecto del Futuro significa creer que nuestras manos y nuestra empatía pueden mejorar el lugar donde vivimos."
+                    },
+                    {
+                        speaker: "✨ Misión Final",
+                        avatar: "owl",
+                        pitch: 1.05,
+                        rate: 0.95,
+                        text: "¡Ahora entra al videojuego pulsando 'Ir al Videojuego' y pon a prueba todo lo que has aprendido en los 5 ecosistemas!"
+                    }
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           3. MOTOR DE AUDIO AMBIENTAL (SELVA GENERADA CON WEB AUDIO API)
+           ========================================================================== */
+        let podAudioCtx = null;
+        let ambientActive = false;
+        let ambientInterval = null;
+
+        function initAudioContext() {
+            if (!podAudioCtx) {
+                podAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (podAudioCtx.state === 'suspended') {
+                podAudioCtx.resume();
+            }
+        }
+
+        function playJungleChime(freq = 523.25) {
+            try {
+                initAudioContext();
+                const now = podAudioCtx.currentTime;
+                const osc = podAudioCtx.createOscillator();
+                const gain = podAudioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.25);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.connect(gain);
+                gain.connect(podAudioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            } catch (e) {}
+        }
+
+        function toggleAmbientAudio() {
+            initAudioContext();
+            ambientActive = !ambientActive;
+            const icon = document.getElementById('ambient-icon');
+            const btn = document.getElementById('btn-ambient');
+
+            if (ambientActive) {
+                icon.textContent = '🎶';
+                btn.classList.add('border-[#00f0ff]', 'shadow-[0_0_15px_rgba(0,240,255,0.4)]');
+                playAmbientBirdOrWater();
+                ambientInterval = setInterval(playAmbientBirdOrWater, 3200);
+            } else {
+                icon.textContent = '🌿';
+                btn.classList.remove('border-[#00f0ff]', 'shadow-[0_0_15px_rgba(0,240,255,0.4)]');
+                clearInterval(ambientInterval);
+            }
+        }
+
+        function playAmbientBirdOrWater() {
+            if (!ambientActive) return;
+            try {
+                initAudioContext();
+                const now = podAudioCtx.currentTime;
+                const osc = podAudioCtx.createOscillator();
+                const gain = podAudioCtx.createGain();
+                const baseFreq = 600 + Math.random() * 650;
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(baseFreq, now);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * (Math.random() > 0.5 ? 1.35 : 0.75), now + 0.18);
+                gain.gain.setValueAtTime(0.025, now);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+                osc.connect(gain);
+                gain.connect(podAudioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.22);
+            } catch (e) {}
+        }
+
+        /* ==========================================================================
+           4. REPRODUCTOR NARRADO INTERACTIVO (SÍNTESIS DE VOZ + SUBTÍTULOS + QUIZ)
+           ========================================================================== */
+        let currentEpIdx = 0;
+        let currentLineIdx = 0;
+        let isPlaying = false;
+        let fallbackTimer = null;
+        let savedIdeas = [];
+        const speedOptions = [1.0, 1.18, 0.85];
+        let speedIdx = 0;
+
+        function cycleSpeed() {
+            speedIdx = (speedIdx + 1) % speedOptions.length;
+            const spd = speedOptions[speedIdx];
+            document.getElementById('btn-speed').textContent = `⚡ ${spd.toFixed(2).replace('.00', '.0')}x`;
+            if (isPlaying) {
+                stopSpeechEngine();
+                speakCurrentLine();
+            }
+        }
+
+        function renderEpisodesList() {
+            const list = document.getElementById('episodes-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            EPISODES.forEach((ep, idx) => {
+                const isSelected = idx === currentEpIdx;
+                const card = document.createElement('div');
+                card.onclick = () => selectEpisode(idx, true);
+                card.className = `p-3.5 rounded-2xl border transition cursor-pointer flex items-center justify-between gap-3 ${
+                    isSelected
+                        ? 'bg-[#1b4332] border-[#00f0ff] shadow-[0_0_16px_rgba(0,240,255,0.22)]'
+                        : 'bg-[#0b241c]/85 hover:bg-[#13382c] border-[#52b788]/30'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-[#071913] border border-[#52b788]/40 p-1 shrink-0">
+                            ${CHARACTER_ART[ep.art] || CHARACTER_ART.guardian}
+                        </div>
+                        <div class="truncate">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#00f0ff]">${ep.number}</span>
+                                <span class="text-[11px] text-[#95d5b2]/80">• ${ep.duration}</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white truncate">${ep.title}</h4>
+                        </div>
+                    </div>
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                        isSelected && isPlaying
+                            ? 'bg-[#00f0ff] text-[#05120e]'
+                            : 'bg-[#1b4332] text-[#00f0ff] border border-[#00f0ff]/40'
+                    }">
+                        ${isSelected && isPlaying ? '❚❚' : '▶'}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function selectEpisode(idx, autoPlay = false) {
+            stopSpeechEngine();
+            currentEpIdx = idx;
+            currentLineIdx = 0;
+
+            const ep = EPISODES[idx];
+            document.getElementById('ep-badge-cover').textContent = ep.number;
+            document.getElementById('ep-cover-art').innerHTML = CHARACTER_ART[ep.art] || CHARACTER_ART.guardian;
+            document.getElementById('ep-theme').textContent = ep.theme;
+            document.getElementById('ep-title').textContent = ep.title;
+            document.getElementById('ep-desc').textContent = ep.description;
+            document.getElementById('ep-duration').textContent = `Duración: ~${ep.duration}`;
+            document.getElementById('curiosity-question').textContent = ep.curiosityQuestion;
+
+            // Renderizar Mini-Quiz del episodio
+            const quizBox = document.getElementById('quiz-options-box');
+            const feedbackEl = document.getElementById('quiz-feedback');
+            quizBox.innerHTML = '';
+            feedbackEl.classList.add('hidden');
+
+            ep.quizOptions.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-2.5 rounded-xl bg-[#0b241c] hover:bg-[#1b4332] border border-[#52b788]/40 text-xs font-semibold text-[#f1faee] transition cursor-pointer';
+                btn.textContent = opt.text;
+                btn.onclick = () => {
+                    feedbackEl.classList.remove('hidden');
+                    if (opt.correct) {
+                        playJungleChime(659.25);
+                        feedbackEl.className = 'text-xs font-bold p-2.5 rounded-xl mb-3 bg-[#1b4332] text-[#95d5b2] border border-[#00f0ff]';
+                        feedbackEl.textContent = '✨ ¡Excelente! Has captado el mensaje clave de esta historia.';
+                    } else {
+                        feedbackEl.className = 'text-xs font-bold p-2.5 rounded-xl mb-3 bg-[#3d2c12] text-[#ffe8a3] border border-[#ffb703]';
+                        feedbackEl.textContent = '💡 Vuelve a escuchar el diálogo entre los guardianes e inténtalo de nuevo.';
+                    }
+                };
+                quizBox.appendChild(btn);
+            });
+
+            updateStoryUI();
+            renderEpisodesList();
+
+            if (autoPlay) {
+                startPlayback();
+            }
+        }
+
+        function updateStoryUI() {
+            const ep = EPISODES[currentEpIdx];
+            const totalLines = ep.script.length;
+            const line = ep.script[currentLineIdx] || ep.script[0];
+
+            document.getElementById('speaker-name').textContent = line.speaker;
+            document.getElementById('line-counter').textContent = `Escena ${currentLineIdx + 1} / ${totalLines}`;
+            document.getElementById('story-subtitle').textContent = line.text;
+            document.getElementById('active-speaker-avatar').innerHTML = CHARACTER_ART[line.avatar] || CHARACTER_ART.guardian;
+
+            const pct = ((currentLineIdx + 1) / totalLines) * 100;
+            document.getElementById('story-progress').style.width = `${pct}%`;
+            document.getElementById('time-current').textContent = `Escena ${currentLineIdx + 1} de ${totalLines}`;
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                pausePlayback();
+            } else {
+                startPlayback();
+            }
+        }
+
+        function startPlayback() {
+            initAudioContext();
+            isPlaying = true;
+            document.getElementById('play-icon').textContent = '❚❚';
+            document.getElementById('play-label').textContent = 'Pausar Cuento';
+            document.getElementById('equalizer').classList.add('eq-playing');
+            document.getElementById('active-speaker-avatar').classList.add('speaker-active');
+            renderEpisodesList();
+            speakCurrentLine();
+        }
+
+        function pausePlayback() {
+            isPlaying = false;
+            stopSpeechEngine();
+            document.getElementById('play-icon').textContent = '▶';
+            document.getElementById('play-label').textContent = 'Continuar';
+            document.getElementById('equalizer').classList.remove('eq-playing');
+            document.getElementById('active-speaker-avatar').classList.remove('speaker-active');
+            renderEpisodesList();
+        }
+
+        function stopStory() {
+            isPlaying = false;
+            stopSpeechEngine();
+            currentLineIdx = 0;
+            updateStoryUI();
+            document.getElementById('play-icon').textContent = '▶';
+            document.getElementById('play-label').textContent = 'Escuchar Cuento';
+            document.getElementById('equalizer').classList.remove('eq-playing');
+            document.getElementById('active-speaker-avatar').classList.remove('speaker-active');
+            renderEpisodesList();
+        }
+
+        function stopSpeechEngine() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            if (fallbackTimer) {
+                clearTimeout(fallbackTimer);
+                fallbackTimer = null;
+            }
+        }
+
+        function speakCurrentLine() {
+            const ep = EPISODES[currentEpIdx];
+            if (currentLineIdx >= ep.script.length) {
+                stopStory();
+                playJungleChime(783.99);
+                return;
+            }
+
+            updateStoryUI();
+            const line = ep.script[currentLineIdx];
+            const currentSpeed = speedOptions[speedIdx];
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(line.text);
+                utterance.lang = 'es-ES';
+                utterance.pitch = line.pitch || 1.0;
+                utterance.rate = (line.rate || 0.96) * currentSpeed;
+
+                const voices = window.speechSynthesis.getVoices();
+                const esVoice = voices.find(v => v.lang.startsWith('es'));
+                if (esVoice) utterance.voice = esVoice;
+
+                utterance.onend = () => {
+                    if (isPlaying) {
+                        currentLineIdx++;
+                        speakCurrentLine();
+                    }
+                };
+                utterance.onerror = () => {
+                    scheduleFallbackAdvance(line.text, currentSpeed);
+                };
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                scheduleFallbackAdvance(line.text, currentSpeed);
+            }
+        }
+
+        function scheduleFallbackAdvance(text, speed) {
+            const durationMs = Math.max(2800, (text.length * 62) / speed);
+            fallbackTimer = setTimeout(() => {
+                if (isPlaying) {
+                    currentLineIdx++;
+                    speakCurrentLine();
+                }
+            }, durationMs);
+        }
+
+        function nextLine() {
+            const ep = EPISODES[currentEpIdx];
+            if (currentLineIdx < ep.script.length - 1) {
+                currentLineIdx++;
+                if (isPlaying) {
+                    stopSpeechEngine();
+                    speakCurrentLine();
+                } else {
+                    updateStoryUI();
+                }
+            }
+        }
+
+        function prevLine() {
+            if (currentLineIdx > 0) {
+                currentLineIdx--;
+                if (isPlaying) {
+                    stopSpeechEngine();
+                    speakCurrentLine();
+                } else {
+                    updateStoryUI();
+                }
+            }
+        }
+
+        function seekStory(event) {
+            const bar = event.currentTarget;
+            const rect = bar.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+            const ep = EPISODES[currentEpIdx];
+            currentLineIdx = Math.min(ep.script.length - 1, Math.floor(ratio * ep.script.length));
+            if (isPlaying) {
+                stopSpeechEngine();
+                speakCurrentLine();
+            } else {
+                updateStoryUI();
+            }
+        }
+
+        function savePodcastIdea() {
+            const input = document.getElementById('podcast-idea');
+            const val = input.value.trim();
+            if (!val) return;
+            playJungleChime(587.33);
+            savedIdeas.push({ ep: EPISODES[currentEpIdx].number, text: val });
+            input.value = '';
+            renderSavedIdeas();
+        }
+
+        function renderSavedIdeas() {
+            const box = document.getElementById('saved-ideas-box');
+            box.innerHTML = '';
+            savedIdeas.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'text-[11px] bg-[#0b241c] text-[#d8f3dc] px-3 py-1.5 rounded-xl border border-[#52b788]/30 flex items-center gap-2';
+                div.innerHTML = `<span class="text-[#00f0ff] font-bold">${item.ep}:</span> <span>${item.text}</span>`;
+                box.appendChild(div);
+            });
+        }
+
+        // Inicializar primer episodio al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            selectEpisode(0, false);
+        });
+    </script>
 </body>
 </html>
