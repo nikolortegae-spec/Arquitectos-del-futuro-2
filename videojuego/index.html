@@ -120,7 +120,7 @@
     </svg>
 
     <!-- ENCABEZADO / BARRA SUPERIOR -->
-    <header class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 jungle-panel px-5 py-3 z-10">
+    <header class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 jungle-panel px-5 py-3 z-10">
         <div class="flex items-center gap-3">
             <!-- Miniatura del Guardián Inspirado en tu Referencia -->
             <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#0f2e3d] to-[#071921] border-2 border-[#00f0ff]/60 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)] overflow-hidden">
@@ -154,7 +154,7 @@
     </header>
 
     <!-- CONTENEDOR PRINCIPAL -->
-    <main class="max-w-5xl w-full mx-auto my-auto py-3 z-10">
+    <main class="max-w-7xl w-full mx-auto my-auto py-3 z-10">
 
         <!-- PANTALLA 1: BIENVENIDA CON PERSONAJE ILUSTRADO ESTILO ARTE DIGITAL -->
         <section id="screen-welcome" class="jungle-panel p-6 sm:p-9 text-center animate-pop relative overflow-hidden">
@@ -299,9 +299,9 @@
             </div>
 
             <!-- Contenedor Canvas + Panel de Guía -->
-            <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4">
-                <div id="canvas-wrapper" class="w-full max-w-[580px] aspect-square jungle-panel p-2.5 sm:p-3 flex items-center justify-center relative overflow-hidden">
-                    <canvas id="mazeCanvas"></canvas>
+            <div class="w-full flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-4">
+                <div id="canvas-wrapper" class="w-full max-w-[680px] aspect-square jungle-panel p-2.5 sm:p-3 flex items-center justify-center relative overflow-hidden">
+                    <canvas id="mazeCanvas" class="w-full h-full"></canvas>
                     
                     <!-- Banner cinematográfico de inicio de ecosistema -->
                     <div id="level-banner" class="absolute inset-x-4 top-1/2 -translate-y-1/2 bg-[#061410]/92 backdrop-blur-md border-2 border-[#00f0ff]/50 rounded-3xl p-5 text-center pointer-events-none opacity-0 transition-opacity duration-500 shadow-[0_0_40px_rgba(0,240,255,0.3)]">
@@ -311,7 +311,7 @@
                 </div>
 
                 <!-- Panel Lateral -->
-                <div class="w-full md:w-72 flex flex-col gap-3">
+                <div class="w-full lg:w-80 flex flex-col justify-between gap-3">
                     <!-- Inventario de Llaves Solares y Estado -->
                     <div class="jungle-panel px-4 py-3 flex items-center justify-between border-[#ffb703]/40">
                         <div class="flex items-center gap-2">
@@ -450,7 +450,7 @@
     </div>
 
     <!-- PIE DE PÁGINA -->
-    <footer class="max-w-5xl w-full mx-auto text-center text-xs text-[#95d5b2]/80 pt-2 pb-1 z-10">
+    <footer class="max-w-7xl w-full mx-auto text-center text-xs text-[#95d5b2]/80 pt-2 pb-1 z-10">
         Propuesta Pedagógica y Narrativa Lúdica: <strong>Arquitecturas de la Emancipación Infantil</strong> • Autoras: <strong>Darcy Quiza y Nikol Espinosa</strong>
     </footer>
 
@@ -1318,6 +1318,63 @@
                 el.textContent = keysCollected > 0 ? '🔑 '.repeat(keysCollected).trim() : '0';
             }
         }
+
+        function updateItemsTracker() {
+            const tracker = document.getElementById('items-tracker');
+            if (!tracker) return;
+            const level = LEVELS[currentLevelIdx];
+            tracker.innerHTML = '';
+
+            Object.entries(level.encounters).forEach(([coordKey, enc]) => {
+                const isDone = completedEncounters[`${currentLevelIdx}-${coordKey}`];
+                const badge = document.createElement('div');
+                badge.title = enc.character;
+                badge.className = `w-9 h-9 rounded-full flex items-center justify-center text-base border transition-all ${
+                    isDone
+                        ? 'bg-[#2d6a4f] border-[#00f0ff] shadow-[0_0_10px_rgba(0,240,255,0.45)] scale-105'
+                        : 'bg-[#0b241c] border-[#52b788]/40 opacity-75'
+                }`;
+                badge.textContent = isDone ? '✅' : enc.icon;
+                tracker.appendChild(badge);
+            });
+        }
+
+        function renderWorldSelector() {
+            const container = document.getElementById('world-selector');
+            if (!container) return;
+            container.innerHTML = '';
+
+            LEVELS.forEach((lvl, idx) => {
+                const unlocked = idx <= maxUnlockedLevel;
+                const active = idx === currentLevelIdx;
+                const btn = document.createElement('button');
+                btn.disabled = !unlocked;
+                btn.title = unlocked ? lvl.title : 'Ecosistema bloqueado';
+                btn.className = `w-10 h-10 rounded-full flex items-center justify-center text-base font-bold transition ${
+                    active
+                        ? 'bg-[#00b4d8] text-[#05120e] border-2 border-white scale-110 shadow-[0_0_14px_rgba(0,240,255,0.6)] cursor-pointer'
+                        : unlocked
+                            ? 'bg-[#1b4332] hover:bg-[#2d6a4f] text-white border border-[#52b788]/50 cursor-pointer'
+                            : 'bg-[#071913] text-white/30 border border-white/10 cursor-not-allowed'
+                }`;
+                btn.textContent = unlocked ? lvl.icon : '🔒';
+                if (unlocked) {
+                    btn.onclick = () => loadLevel(idx);
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function resizeCanvas() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            const size = Math.max(280, Math.floor(Math.min(rect.width, rect.height) - 20));
+            canvas.width = size;
+            canvas.height = size;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
         function renderLoop(timestamp) {
             animTime = timestamp * 0.002;
             drawBackgroundScenery();
@@ -1650,37 +1707,60 @@
             ctx.shadowColor = '#00f0ff';
             ctx.shadowBlur = 9;
             ctx.beginPath();
-            ctx.ellipse(-r * 0.22, r * 0.04, r * 0.14, r * 0.1, -0.15, 0, Math.PI * 2);
-            ctx.ellipse(r * 0.22, r * 0.04, r * 0.14, r * 0.1, 0.15, 0, Math.PI * 2);
+            ctx.ellipse(-r * 0.2, r * 0.04, r * 0.15, r * 0.1, -0.15, 0, Math.PI * 2);
+            ctx.ellipse(r * 0.2, r * 0.04, r * 0.15, r * 0.1, 0.15, 0, Math.PI * 2);
             ctx.fill();
-            ctx.shadowBlur = 0;
 
-            // Bufanda
+            // Bufanda artesanal
+            ctx.shadowBlur = 0;
             ctx.fillStyle = '#8a5a44';
             ctx.beginPath();
-            ctx.roundRect(-r * 0.62, r * 0.34, r * 1.24, r * 0.36, 6);
+            ctx.roundRect(-r * 0.62, r * 0.25, r * 1.24, r * 0.32, 6);
             ctx.fill();
 
-            // Halo flotante
+            // Halo luminoso flotante
             ctx.strokeStyle = '#00f0ff';
-            ctx.lineWidth = 2.5;
+            ctx.lineWidth = 2.6;
             ctx.shadowColor = '#00f0ff';
             ctx.shadowBlur = 10;
             ctx.beginPath();
-            ctx.ellipse(0, -r * 0.88, r * 0.68, r * 0.18, -0.08, 0, Math.PI * 2);
+            ctx.ellipse(0, -r * 0.96, r * 0.65, r * 0.18, -0.08, 0, Math.PI * 2);
             ctx.stroke();
+
             ctx.restore();
 
-            // 11. Niebla de Exploración Dinámica alrededor del halo del héroe
+            // 11. Niebla de Exploración Dinámica alrededor del halo del héroe (suave para no ocultar reliquias)
             ctx.save();
-            const fogRad = cellSize * (level.fogRadius || 3.4);
-            const fogGrad = ctx.createRadialGradient(px, py, fogRad * 0.45, px, py, fogRad * 1.45);
+            const fogRad = cellSize * (level.fogRadius || 4.2);
+            const fogGrad = ctx.createRadialGradient(px, py, fogRad * 0.55, px, py, fogRad * 1.65);
             fogGrad.addColorStop(0, 'rgba(4, 14, 10, 0)');
-            fogGrad.addColorStop(0.75, 'rgba(4, 14, 10, 0.42)');
-            fogGrad.addColorStop(1, 'rgba(3, 10, 7, 0.82)');
+            fogGrad.addColorStop(0.75, 'rgba(4, 14, 10, 0.25)');
+            fogGrad.addColorStop(1, 'rgba(3, 10, 7, 0.58)');
             ctx.fillStyle = fogGrad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.restore();
+
+            // 11b. Faros guía sutiles sobre las reliquias y llaves pendientes para que siempre sean localizables
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const cell = grid[r][c];
+                    const key = `${c},${r}`;
+                    const isPendingRelic = cell === 2 && !completedEncounters[`${currentLevelIdx}-${key}`];
+                    const isKey = cell === 5;
+                    if (isPendingRelic || isKey) {
+                        const bx = c * cellSize + cellSize / 2;
+                        const by = r * cellSize + cellSize / 2;
+                        const beacon = 0.7 + 0.3 * Math.sin(animTime * 3.5 + c + r);
+                        ctx.save();
+                        ctx.strokeStyle = isKey ? `rgba(255, 183, 3, ${0.75 * beacon})` : `rgba(0, 240, 255, ${0.85 * beacon})`;
+                        ctx.lineWidth = 2.5;
+                        ctx.beginPath();
+                        ctx.arc(bx, by, cellSize * 0.42 * beacon, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            }
 
             // 12. Rayos de luz solar filtrándose diagonalmente sobre la selva
             ctx.save();
