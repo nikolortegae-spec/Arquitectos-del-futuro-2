@@ -4,39 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Historias sonoras · Arquitectos del Futuro</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
-<link rel="alternate" type="application/rss+xml" title="Historias sonoras" href="feed.xml">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cielo:#cfe6f5;--menta:#d5efe1;--terra:#e8b9a0;--mant:#fbf0b8;--lav:#e1d9f3;--tinta:#33415c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Nunito,"Trebuchet MS",sans-serif;font-size:1.1rem;color:var(--tinta);background:linear-gradient(180deg,#bfe3f7 0%,var(--mant) 55%,var(--menta) 100%)}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;margin:0}
+header{text-align:center;padding:1.5rem 1rem .5rem}
+h1{font-size:clamp(2rem,7vw,3.2rem);text-shadow:3px 3px 0 #fff}
+header p{max-width:55ch;margin:.5rem auto}
+.volver{display:inline-block;margin:0 1rem;font-weight:800;color:var(--tinta)}
+main{max-width:760px;margin:1rem auto 3rem;background:rgba(255,255,255,.92);border-radius:2rem;padding:1.5rem;box-shadow:0 8px 0 var(--lav)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tab,.btn{border:0;border-radius:999px;padding:.6rem 1.2rem;font:inherit;font-weight:800;background:var(--lav);color:var(--tinta);cursor:pointer;box-shadow:0 4px 0 #c3b8e0;transition:transform .15s}
+.tab[aria-pressed=true]{background:var(--terra);box-shadow:0 4px 0 #c98f73}
+.btn{background:var(--cielo);box-shadow:0 4px 0 #9cc4de;font-size:1.15rem}
+.tab:hover,.btn:hover{transform:scale(1.05)}
+.btn:active{transform:translateY(3px)}
+.escena{display:flex;justify-content:space-around;margin:1.2rem 0 .5rem}
+.av{text-align:center;width:130px}
+.av .cara{width:100px;height:100px;margin:0 auto .3rem;border-radius:50%;display:grid;place-items:center;font-size:3.2rem;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.av.L .cara{background:var(--terra)}
+.av.M .cara{background:var(--cielo)}
+.av.hab .cara{animation:late .6s ease-in-out infinite;outline:8px solid rgba(251,240,184,.9)}
+@keyframes late{50%{transform:scale(1.12)}}
+.av b{font-family:"Baloo 2",sans-serif}
+.ondas{display:flex;gap:4px;height:28px;align-items:center;justify-content:center}
+.ondas i{width:5px;height:6px;background:var(--tinta);border-radius:3px}
+.hab .ondas i{animation:onda .5s ease-in-out infinite alternate}
+.ondas i:nth-child(2){animation-delay:.1s}.ondas i:nth-child(3){animation-delay:.2s}.ondas i:nth-child(4){animation-delay:.3s}
+@keyframes onda{to{height:26px}}
+.ctl{text-align:center;margin:.8rem 0}
+.lin{padding:.6rem .9rem;border-radius:1rem;margin:.35rem 0;background:#fff;border-left:8px solid var(--cielo);opacity:.65;cursor:pointer;transition:all .25s}
+.lin.L{border-left-color:var(--terra)}
+.lin.on{opacity:1;background:var(--mant);transform:scale(1.02)}
+#aviso{background:var(--terra);border-radius:1rem;padding:.6rem 1rem;font-weight:800}
+.nota{font-size:.95rem;text-align:center}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<header class="hero"><h1>Historias sonoras</h1><p>Cuentos para escuchar en clase o en casa. Luna y Mateo se hacen preguntas sobre el planeta, la empatía y la amistad.</p></header>
-<a class="back" href="../index.html">Volver al inicio</a>
-<main class="wrap" id="eps"></main>
+<header>
+  <h1>🎧 Historias sonoras</h1>
+  <p>Cuentos para escuchar en clase o en casa. Luna y Mateo se hacen preguntas sobre el planeta, la empatía y la amistad.</p>
+</header>
+<a class="volver" href="../index.html">← Volver al inicio</a>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <h2 id="tit" style="margin-top:1rem"></h2>
+  <div class="escena">
+    <div class="av L" id="aL"><div class="cara">🦊</div><b>Luna</b><div class="ondas"><i></i><i></i><i></i><i></i></div></div>
+    <div class="av M" id="aM"><div class="cara">🐻</div><b>Mateo</b><div class="ondas"><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="ctl">
+    <button class="btn" id="pb">▶️ Escuchar</button>
+    <button class="btn" id="rb">⏮️ Desde el inicio</button>
+  </div>
+  <p id="aviso" hidden>Tu navegador no tiene voces. Prueba con Chrome o Edge.</p>
+  <div id="lin"></div>
+  <p class="nota">Toca cualquier línea para escucharla desde ahí.</p>
+</main>
 <script>
-// Para añadir un episodio: copia el audio en /podcast/audio y agrega un objeto aquí.
-const EPISODIOS = [
-  { t: "Episodio 1 · La plaza que se inundó", a: "audio/ep1.mp3",
-    d: "Luna y Mateo descubren por qué el agua se quedó en la plaza.",
-    tr: ["Luna: Mateo, ¿por qué se inundó la plaza del barrio?", "Mateo: Porque el agua no tenía por dónde entrar a la tierra.", "Luna: Entonces un arquitecto cuida a las personas y al planeta."] },
-  { t: "Episodio 2 · La planta y la luz", a: "audio/ep2.mp3",
-    d: "Una planta pequeña enseña qué necesita para crecer.",
-    tr: ["Mateo: Mi planta se puso amarilla.", "Luna: ¡Quizás le falta luz! Probemos moverla a la ventana."] },
-  { t: "Episodio 3 · Las manos que construyen", a: "audio/ep3.mp3",
-    d: "Luna y Mateo ayudan a Doña Luz a imaginar su refugio con materiales reciclados.",
-    tr: ["Doña Luz: Necesito un techo que me cuide de la lluvia.", "Mateo: Podemos usar bambú y cartón reciclado.", "Luna: ¿Y qué usarías tú?"] }
+const EP = [
+  { t: "Episodio 1 · La plaza que se inundó", l: [
+    ["L","¡Hola, exploradores! Hoy el barrio amaneció raro. La plaza está llena de agua."],
+    ["M","Sí, Luna, la vi. Los niños no pudieron jugar y los vecinos no podían pasar."],
+    ["L","¿Por qué se inundó si solo llovió un ratico?"],
+    ["M","Porque todo el piso es cemento. El agua no tiene por dónde entrar a la tierra."],
+    ["L","¿O sea que el agua también necesita un camino?"],
+    ["M","Exacto. Si en la plaza hubiera jardines y tierra, las plantas se tomarían el agua."],
+    ["L","¿Y quién piensa en todo eso cuando se construye un lugar?"],
+    ["M","Los arquitectos. Un Arquitecto del Futuro piensa en las personas y en el planeta al mismo tiempo."],
+    ["L","Entonces tú y yo podemos serlo. ¿Qué construirías para que la plaza no se inunde?"],
+    ["M","Primero les preguntaría a los vecinos qué necesitan. Y tú, explorador, ¿qué harías? Escucha, juega y cuéntanos."]
+  ]},
+  { t: "Episodio 2 · La planta y la luz", l: [
+    ["L","Mateo, ¿por qué tienes tu maceta escondida debajo de la cama?"],
+    ["M","Para que no se la lleve el viento, Luna."],
+    ["L","Pero ahí no le llega la luz. Mira cómo se puso amarilla."],
+    ["M","¿Las plantas necesitan luz como nosotros necesitamos comer?"],
+    ["L","Casi. Con la luz fabrican su alimento. Eso se llama fotosíntesis."],
+    ["M","Entonces la sacaré a la ventana."],
+    ["L","Pero con cuidado. Si recibe demasiado sol y no tiene agua, también sufre."],
+    ["M","Qué delicado. Un arquitecto también debe pensar por dónde entra la luz."],
+    ["L","Claro. Las casas y las plazas necesitan sol y sombra. Explorador, ¿ya probaste el laboratorio de la luz?"]
+  ]},
+  { t: "Episodio 3 · Las manos que construyen", l: [
+    ["M","Luna, Doña Luz vive en un rancho con goteras."],
+    ["L","¡Qué pena! ¿Y qué necesita?"],
+    ["M","Un techo que no deje pasar la lluvia, pero que tampoco sea una estufa cuando hace calor."],
+    ["L","Y lo más importante es que ella lo quiera y se sienta bien ahí."],
+    ["M","Podemos usar bambú y cartón reciclado."],
+    ["L","¡Así cuidamos el planeta y gastamos poquito!"],
+    ["M","Primero hagamos una maqueta, un modelo pequeño, para probar nuestras ideas."],
+    ["L","Perfecto. Explorador, ahora te toca a ti: construye con tus manos la maqueta de la plaza y cuéntanos cómo te fue."]
+  ]}
 ];
-const cont = document.getElementById('eps');
-EPISODIOS.forEach(e => {
-  const art = document.createElement('article'); art.className = 'ep';
-  const h = document.createElement('h2'); h.textContent = e.t;
-  const p = document.createElement('p'); p.textContent = e.d;
-  const au = document.createElement('audio'); au.controls = true; au.src = e.a; au.preload = 'none';
-  const det = document.createElement('details');
-  const sm = document.createElement('summary'); sm.textContent = 'Leer el episodio';
-  det.appendChild(sm);
-  e.tr.forEach(l => { const q = document.createElement('p'); q.textContent = l; det.appendChild(q); });
-  art.append(h, p, au, det); cont.appendChild(art);
+const $ = s => document.querySelector(s);
+let ep = 0, i = 0, play = false, tk = 0, voz = {};
+
+function cargarVoces() {
+  const v = speechSynthesis.getVoices().filter(x => x.lang.toLowerCase().startsWith('es'));
+  voz.L = v[0]; voz.M = v[1] || v[0];
+}
+if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = cargarVoces; cargarVoces(); }
+
+function gota() {
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    const o = c.createOscillator(), g = c.createGain();
+    o.frequency.setValueAtTime(900, c.currentTime);
+    o.frequency.exponentialRampToValueAtTime(300, c.currentTime + .25);
+    g.gain.setValueAtTime(.2, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .3);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .3);
+  } catch (e) {}
+}
+function hab(q) { $('#aL').classList.toggle('hab', q === 'L'); $('#aM').classList.toggle('hab', q === 'M'); }
+function lineas() {
+  const c = $('#lin'); c.innerHTML = '';
+  EP[ep].l.forEach((x, k) => {
+    const d = document.createElement('div');
+    d.className = 'lin ' + x[0];
+    d.textContent = (x[0] === 'L' ? 'Luna: ' : 'Mateo: ') + x[1];
+    d.onclick = () => { i = k; play = true; $('#pb').textContent = '⏸️ Pausa'; hablar(); };
+    c.appendChild(d);
+  });
+  $('#tit').textContent = EP[ep].t;
+}
+function marcar() {
+  document.querySelectorAll('.lin').forEach((d, k) => d.classList.toggle('on', k === i));
+  const d = document.querySelectorAll('.lin')[i];
+  if (d) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function parar(fin) {
+  play = false; tk++; speechSynthesis.cancel(); hab(null);
+  $('#pb').textContent = fin ? '🔁 Escuchar otra vez' : '▶️ Escuchar';
+  if (fin) i = 0;
+}
+function hablar() {
+  const mi = ++tk; speechSynthesis.cancel();
+  if (i >= EP[ep].l.length) { parar(true); return; }
+  marcar();
+  const [q, t] = EP[ep].l[i];
+  hab(q);
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'es-ES'; u.rate = .95;
+  u.voice = voz[q] || null;
+  u.pitch = q === 'L' ? 1.5 : .7;
+  u.onend = () => { if (mi !== tk) return; i++; setTimeout(() => { if (mi === tk && play) hablar(); }, 350); };
+  setTimeout(() => { if (mi === tk) speechSynthesis.speak(u); }, 60);
+}
+$('#pb').onclick = () => {
+  if (!('speechSynthesis' in window)) { $('#aviso').hidden = false; return; }
+  if (play) { parar(); return; }
+  play = true; $('#pb').textContent = '⏸️ Pausa';
+  if (i === 0) gota();
+  hablar();
+};
+$('#rb').onclick = () => { i = 0; if ('speechSynthesis' in window) parar(); marcar(); };
+
+EP.forEach((e, k) => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.textContent = 'Episodio ' + (k + 1);
+  b.onclick = () => {
+    if ('speechSynthesis' in window) parar();
+    ep = k; i = 0; lineas();
+    document.querySelectorAll('.tab').forEach((x, j) => x.setAttribute('aria-pressed', j === k));
+  };
+  b.setAttribute('aria-pressed', k === 0);
+  $('#tabs').appendChild(b);
 });
+lineas();
 </script>
 </body>
 </html>
