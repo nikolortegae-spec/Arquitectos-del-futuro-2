@@ -98,6 +98,9 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between p-3 sm:p-5 relative">
 
+    <!-- CANVAS DE FONDO ANIMADO A PANTALLA COMPLETA (SELVA PROFUNDA, MARIPOSAS Y HOJAS) -->
+    <canvas id="bgAmbientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+
     <!-- Hojas decorativas de selva en las esquinas superiores (SVG detallado) -->
     <svg class="fixed top-0 left-0 w-40 sm:w-64 opacity-45 pointer-events-none z-0" viewBox="0 0 200 200">
         <defs>
@@ -137,6 +140,9 @@
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
+            <a href="podcast.html" class="btn-jungle bg-[#1b4332] hover:bg-[#2d6a4f] text-[#95d5b2] hover:text-white font-bold text-xs sm:text-sm px-3.5 py-2 flex items-center gap-1.5 border border-[#52b788]/40">
+                <span>🎧</span> <span class="hidden sm:inline">Podcast</span>
+            </a>
             <button id="btn-sound" onclick="toggleSound()" title="Sonidos de la selva" class="w-10 h-10 rounded-full bg-[#1b4332] hover:bg-[#2d6a4f] text-white flex items-center justify-center text-lg transition cursor-pointer border border-[#52b788]/40">
                 🔊
             </button>
@@ -294,7 +300,7 @@
 
             <!-- Contenedor Canvas + Panel de Guía -->
             <div class="w-full flex flex-col md:flex-row items-center justify-center gap-4">
-                <div id="canvas-wrapper" class="w-full max-w-[540px] aspect-square jungle-panel p-2.5 sm:p-3 flex items-center justify-center relative overflow-hidden">
+                <div id="canvas-wrapper" class="w-full max-w-[580px] aspect-square jungle-panel p-2.5 sm:p-3 flex items-center justify-center relative overflow-hidden">
                     <canvas id="mazeCanvas"></canvas>
                     
                     <!-- Banner cinematográfico de inicio de ecosistema -->
@@ -306,6 +312,15 @@
 
                 <!-- Panel Lateral -->
                 <div class="w-full md:w-72 flex flex-col gap-3">
+                    <!-- Inventario de Llaves Solares y Estado -->
+                    <div class="jungle-panel px-4 py-3 flex items-center justify-between border-[#ffb703]/40">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">🔑</span>
+                            <span class="text-xs font-bold text-[#ffe8a3]">Llaves Solares:</span>
+                        </div>
+                        <div id="keys-counter" class="flex items-center gap-1 font-display font-bold text-base text-[#ffb703]">0</div>
+                    </div>
+
                     <!-- Tarjeta del Guía -->
                     <div class="jungle-panel p-4 text-sm border-[#00f0ff]/30">
                         <div class="flex items-center gap-2 font-bold text-[#00f0ff] mb-1.5">
@@ -512,6 +527,30 @@
                         o.start(now + idx * 0.1);
                         o.stop(now + idx * 0.1 + 0.5);
                     });
+                } else if (type === 'key') {
+                    const notes = [587.33, 880, 1174.66];
+                    notes.forEach((freq, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(freq, now + idx * 0.06);
+                        g.gain.setValueAtTime(0.1, now + idx * 0.06);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.3);
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.start(now + idx * 0.06);
+                        o.stop(now + idx * 0.06 + 0.3);
+                    });
+                } else if (type === 'hit') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(55, now + 0.35);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
                 }
             } catch (e) {}
         }
@@ -596,35 +635,46 @@
         };
 
         /* ==========================================================================
-           3. CINCO ECOSISTEMAS SELVÁTICOS CON PALETAS REALISTAS Y RETOS PEDAGÓGICOS
+           3. CINCO ECOSISTEMAS SELVÁTICOS AVANZADOS (LABERINTOS 13x13, LLAVES, BARRERAS Y CENTINELAS)
+           Códigos de celda:
+           0 = Sendero | 1 = Muro de Selva | 2 = Guardián/Reto | 3 = Portal Meta
+           4 = Barrera de Lianas (requiere Llave Solar) | 5 = Llave Solar
            ========================================================================== */
         const LEVELS = [
             {
                 id: 1,
                 title: "Selva Esmeralda de la Madera Viva",
                 icon: "🌴",
-                groundBase: "#2b2118",
-                groundLight: "#3d2f22",
-                foliageDark: "#0b2e1e",
-                foliageMid: "#175237",
+                groundBase: "#241b13",
+                groundLight: "#382a1e",
+                foliageDark: "#082417",
+                foliageMid: "#144d33",
                 foliageLight: "#2d8a5e",
                 glowColor: "#00f0ff",
-                rayColor: "rgba(180, 255, 220, 0.06)",
-                guideIntro: "Explora los senderos de tierra húmeda bajo el dosel de la selva. Acércate a los cristales luminosos para dialogar con los guardianes.",
+                rayColor: "rgba(180, 255, 220, 0.07)",
+                fogRadius: 3.6,
+                guideIntro: "La selva es densa y misteriosa. Encuentra la Llave Solar 🔑 para abrir las lianas encantadas y dialoga con los 3 guardianes.",
                 grid: [
-                    [1,1,1,1,1,1,1,1,1],
-                    [1,0,0,0,1,0,0,2,1],
-                    [1,0,1,0,1,0,1,1,1],
-                    [1,0,1,0,0,0,0,0,1],
-                    [1,2,1,1,1,1,1,0,1],
-                    [1,0,0,0,0,2,1,0,1],
-                    [1,1,1,0,1,1,1,0,1],
-                    [1,0,0,0,0,0,0,3,1],
-                    [1,1,1,1,1,1,1,1,1]
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1],
+                    [1,0,0,0,1,0,0,0,0,0,1,2,1],
+                    [1,0,1,0,1,0,1,1,1,0,1,0,1],
+                    [1,0,1,0,0,0,1,5,1,0,0,0,1],
+                    [1,0,1,1,1,1,1,0,1,1,1,0,1],
+                    [1,0,0,0,0,0,0,0,0,0,1,0,1],
+                    [1,1,1,0,1,1,1,1,1,0,1,4,1],
+                    [1,2,0,0,1,0,0,0,1,0,0,0,1],
+                    [1,0,1,1,1,0,1,0,1,1,1,0,1],
+                    [1,0,0,0,0,0,1,0,0,0,1,0,1],
+                    [1,1,1,1,1,0,1,1,1,0,1,0,1],
+                    [1,2,0,0,0,0,0,0,1,0,0,3,1],
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1]
                 ],
                 start: { x: 1, y: 1 },
+                sentinels: [
+                    { x: 5, y: 5, dx: 1, dy: 0, minX: 2, maxX: 9, minY: 5, maxY: 5, speed: 0.035 }
+                ],
                 encounters: {
-                    "7,1": {
+                    "11,1": {
                         icon: "🪵",
                         portrait: "jaguar",
                         character: "Balam, Guardián del Dosel",
@@ -651,7 +701,7 @@
                             }
                         ]
                     },
-                    "1,4": {
+                    "1,7": {
                         icon: "🧶",
                         portrait: "toucan",
                         character: "Kukul, Arquitecto del Aire",
@@ -672,7 +722,7 @@
                             }
                         ]
                     },
-                    "5,5": {
+                    "1,11": {
                         icon: "✨",
                         portrait: "owl",
                         character: "Ixchel, Sabia Nocturna",
@@ -699,29 +749,37 @@
                 id: 2,
                 title: "Santuario de los Ríos Bioluminiscentes",
                 icon: "🌊",
-                groundBase: "#1c2833",
-                groundLight: "#283747",
-                foliageDark: "#0b3948",
+                groundBase: "#16212b",
+                groundLight: "#22313f",
+                foliageDark: "#09303d",
                 foliageMid: "#145da0",
                 foliageLight: "#2e8bc0",
                 glowColor: "#48cae4",
-                rayColor: "rgba(72, 202, 228, 0.07)",
-                guideIntro: "Has llegado a las cascadas azules. El agua nutre toda la selva; dialoga con sus guardianes para diseñar un parque acuático vivo.",
+                rayColor: "rgba(72, 202, 228, 0.08)",
+                fogRadius: 3.4,
+                guideIntro: "¡Cuidado con los espíritus de niebla que patrullan los puentes! Recolecta las 2 Llaves Solares para abrir las esclusas.",
                 grid: [
-                    [1,1,1,1,1,1,1,1,1,1,1],
-                    [1,0,0,0,1,0,0,0,0,2,1],
-                    [1,0,1,0,1,0,1,1,1,0,1],
-                    [1,0,1,2,0,0,1,0,0,0,1],
-                    [1,0,1,1,1,0,1,0,1,1,1],
-                    [1,0,0,0,0,0,0,0,0,0,1],
-                    [1,1,1,0,1,1,1,1,1,0,1],
-                    [1,2,0,0,1,0,0,0,0,0,1],
-                    [1,0,1,1,1,0,1,1,1,3,1],
-                    [1,1,1,1,1,1,1,1,1,1,1]
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1],
+                    [1,0,0,0,1,5,0,0,1,0,0,2,1],
+                    [1,0,1,0,1,1,1,0,1,0,1,4,1],
+                    [1,0,1,0,0,0,0,0,0,0,1,0,1],
+                    [1,0,1,1,1,0,1,1,1,0,1,0,1],
+                    [1,2,1,0,0,0,1,5,0,0,0,0,1],
+                    [1,1,1,0,1,1,1,1,1,1,1,0,1],
+                    [1,0,0,0,0,0,0,0,0,0,1,0,1],
+                    [1,0,1,1,1,1,1,0,1,0,1,0,1],
+                    [1,0,1,2,0,0,1,0,1,0,0,0,1],
+                    [1,0,1,1,1,0,1,0,1,1,1,4,1],
+                    [1,0,0,0,0,0,0,0,0,0,0,3,1],
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1]
                 ],
                 start: { x: 1, y: 1 },
+                sentinels: [
+                    { x: 3, y: 3, dx: 1, dy: 0, minX: 3, maxX: 9, minY: 3, maxY: 3, speed: 0.045 },
+                    { x: 7, y: 7, dx: -1, dy: 0, minX: 1, maxX: 9, minY: 7, maxY: 7, speed: 0.04 }
+                ],
                 encounters: {
-                    "9,1": {
+                    "11,1": {
                         icon: "💧",
                         portrait: "frog",
                         character: "Naiara, Guardiana del Río",
@@ -742,7 +800,7 @@
                             }
                         ]
                     },
-                    "3,3": {
+                    "1,5": {
                         icon: "🌺",
                         portrait: "macaw",
                         character: "Arara, Sembradora de Colores",
@@ -763,7 +821,7 @@
                             }
                         ]
                     },
-                    "1,7": {
+                    "3,9": {
                         icon: "🌉",
                         portrait: "turtle",
                         character: "Yaku, Ingeniero Ancestral",
@@ -790,28 +848,37 @@
                 id: 3,
                 title: "Dosel Aéreo de los Puentes Colgantes",
                 icon: "🦥",
-                groundBase: "#2e2315",
-                groundLight: "#473620",
-                foliageDark: "#283618",
-                foliageMid: "#606c38",
+                groundBase: "#291f12",
+                groundLight: "#42321d",
+                foliageDark: "#222e14",
+                foliageMid: "#556131",
                 foliageLight: "#dda15e",
                 glowColor: "#ffb703",
-                rayColor: "rgba(255, 214, 102, 0.08)",
-                guideIntro: "¡Subimos a las copas de los árboles milenarios! Aquí los puentes unen nidos de observación y laboratorios de viento y sonido.",
+                rayColor: "rgba(255, 214, 102, 0.09)",
+                fogRadius: 3.3,
+                guideIntro: "¡Laberinto en las alturas! Los puentes colgantes tienen pasajes cerrados y centinelas veloces. ¡Calcula cada paso!",
                 grid: [
-                    [1,1,1,1,1,1,1,1,1,1,1],
-                    [1,0,0,0,0,2,1,0,0,0,1],
-                    [1,0,1,1,1,0,1,0,1,0,1],
-                    [1,0,1,0,0,0,0,0,1,2,1],
-                    [1,0,1,0,1,1,1,1,1,0,1],
-                    [1,2,0,0,1,0,0,0,0,0,1],
-                    [1,1,1,0,1,0,1,1,1,0,1],
-                    [1,0,0,0,0,0,1,3,0,0,1],
-                    [1,1,1,1,1,1,1,1,1,1,1]
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1],
+                    [1,0,0,0,0,0,1,5,0,0,0,2,1],
+                    [1,0,1,1,1,0,1,1,1,1,1,0,1],
+                    [1,0,1,2,1,0,0,0,0,0,1,0,1],
+                    [1,0,1,4,1,1,1,1,1,0,1,0,1],
+                    [1,0,0,0,0,0,0,0,1,0,0,0,1],
+                    [1,1,1,1,1,0,1,0,1,1,1,0,1],
+                    [1,5,0,0,0,0,1,0,0,0,1,0,1],
+                    [1,0,1,1,1,1,1,1,1,0,1,0,1],
+                    [1,0,0,0,0,0,0,0,0,0,1,4,1],
+                    [1,1,1,0,1,1,1,1,1,0,1,0,1],
+                    [1,2,0,0,1,0,0,0,0,0,0,3,1],
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1]
                 ],
                 start: { x: 1, y: 1 },
+                sentinels: [
+                    { x: 5, y: 3, dx: 1, dy: 0, minX: 5, maxX: 9, minY: 3, maxY: 3, speed: 0.05 },
+                    { x: 2, y: 9, dx: 1, dy: 0, minX: 1, maxX: 9, minY: 9, maxY: 9, speed: 0.055 }
+                ],
                 encounters: {
-                    "5,1": {
+                    "11,1": {
                         icon: "🍃",
                         portrait: "sloth",
                         character: "Pachamama, Guardián de las Copas",
@@ -832,7 +899,7 @@
                             }
                         ]
                     },
-                    "9,3": {
+                    "3,3": {
                         icon: "🌬️",
                         portrait: "toucan",
                         character: "Kukul, Arquitecto del Aire",
@@ -853,7 +920,7 @@
                             }
                         ]
                     },
-                    "1,5": {
+                    "1,11": {
                         icon: "🔭",
                         portrait: "owl",
                         character: "Ixchel, Sabia Nocturna",
@@ -880,29 +947,38 @@
                 id: 4,
                 title: "Grutas de Cristal y Raíces Profundas",
                 icon: "💎",
-                groundBase: "#161329",
-                groundLight: "#241e42",
-                foliageDark: "#240046",
+                groundBase: "#120f24",
+                groundLight: "#211b40",
+                foliageDark: "#1d0038",
                 foliageMid: "#3c096c",
                 foliageLight: "#7b2cbf",
                 glowColor: "#00f0ff",
-                rayColor: "rgba(157, 78, 221, 0.08)",
-                guideIntro: "Bajo las raíces gigantes se esconden cavernas con minerales luminosos y aguas subterráneas. ¡Descubre cómo la tierra nos conecta!",
+                rayColor: "rgba(157, 78, 221, 0.09)",
+                fogRadius: 3.0,
+                guideIntro: "La oscuridad subterránea exige concentración. Usa tu halo bioluminiscente para hallar las 3 Llaves de Cuarzo.",
                 grid: [
-                    [1,1,1,1,1,1,1,1,1,1,1],
-                    [1,0,0,0,1,0,0,0,0,2,1],
-                    [1,1,1,0,1,0,1,1,1,0,1],
-                    [1,2,0,0,0,0,1,0,0,0,1],
-                    [1,0,1,1,1,0,1,0,1,1,1],
-                    [1,0,0,0,1,0,0,0,0,0,1],
-                    [1,1,1,0,1,1,1,1,1,0,1],
-                    [1,0,0,0,0,2,0,0,1,0,1],
-                    [1,0,1,1,1,1,1,0,0,3,1],
-                    [1,1,1,1,1,1,1,1,1,1,1]
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1],
+                    [1,0,0,0,1,5,0,0,0,0,1,5,1],
+                    [1,1,1,0,1,1,1,1,1,0,1,0,1],
+                    [1,2,0,0,0,0,0,0,1,0,0,0,1],
+                    [1,4,1,1,1,1,1,0,1,1,1,0,1],
+                    [1,0,0,0,0,0,1,0,0,0,0,0,1],
+                    [1,0,1,1,1,0,1,1,1,1,1,0,1],
+                    [1,0,1,5,1,0,0,0,0,0,1,0,1],
+                    [1,0,1,0,1,1,1,1,1,0,1,4,1],
+                    [1,0,0,0,0,0,0,0,1,0,0,2,1],
+                    [1,1,1,1,1,0,1,0,1,1,1,0,1],
+                    [1,2,0,0,0,0,1,0,0,0,4,3,1],
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1]
                 ],
                 start: { x: 1, y: 1 },
+                sentinels: [
+                    { x: 2, y: 3, dx: 1, dy: 0, minX: 2, maxX: 7, minY: 3, maxY: 3, speed: 0.055 },
+                    { x: 7, y: 5, dx: 1, dy: 0, minX: 7, maxX: 11, minY: 5, maxY: 5, speed: 0.06 },
+                    { x: 2, y: 9, dx: 1, dy: 0, minX: 1, maxX: 7, minY: 9, maxY: 9, speed: 0.05 }
+                ],
                 encounters: {
-                    "9,1": {
+                    "1,3": {
                         icon: "🦎",
                         portrait: "axolotl",
                         character: "Xolotl, Guardián de las Aguas Ocultas",
@@ -923,7 +999,7 @@
                             }
                         ]
                     },
-                    "1,3": {
+                    "11,9": {
                         icon: "🔮",
                         portrait: "frog",
                         character: "Naiara, Guardiana del Río",
@@ -944,7 +1020,7 @@
                             }
                         ]
                     },
-                    "5,7": {
+                    "1,11": {
                         icon: "🌱",
                         portrait: "sloth",
                         character: "Pachamama, Guardián de las Copas",
@@ -971,29 +1047,38 @@
                 id: 5,
                 title: "Templo Vivo de la Creación Colectiva",
                 icon: "🏛️",
-                groundBase: "#23192d",
-                groundLight: "#332442",
-                foliageDark: "#1a2f23",
-                foliageMid: "#2d5a43",
+                groundBase: "#1e1526",
+                groundLight: "#2f213d",
+                foliageDark: "#14261c",
+                foliageMid: "#26523c",
                 foliageLight: "#52b788",
                 glowColor: "#ffd166",
-                rayColor: "rgba(255, 209, 102, 0.09)",
-                guideIntro: "¡Gran Ecosistema Final! En el corazón de la selva uniremos todos los saberes para construir la Plaza Viva de la Infancia.",
+                rayColor: "rgba(255, 209, 102, 0.1)",
+                fogRadius: 3.1,
+                guideIntro: "¡Desafío Maestro Final! Cuatro guardianes ancestrales y tres sellos custodian la Plaza Viva de la Infancia.",
                 grid: [
-                    [1,1,1,1,1,1,1,1,1,1,1],
-                    [1,0,0,0,0,0,1,0,0,2,1],
-                    [1,0,1,1,1,0,1,0,1,1,1],
-                    [1,0,1,2,0,0,0,0,0,0,1],
-                    [1,0,1,1,1,1,1,1,1,0,1],
-                    [1,0,0,0,0,2,0,0,1,0,1],
-                    [1,1,1,0,1,1,1,0,1,0,1],
-                    [1,2,0,0,1,0,0,0,0,0,1],
-                    [1,1,1,0,1,0,1,1,1,3,1],
-                    [1,1,1,1,1,1,1,1,1,1,1]
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1],
+                    [1,0,0,0,1,5,0,0,1,0,0,2,1],
+                    [1,0,1,0,1,1,1,0,1,0,1,4,1],
+                    [1,0,1,2,0,0,0,0,0,0,1,0,1],
+                    [1,0,1,1,1,1,1,0,1,1,1,0,1],
+                    [1,0,0,0,0,0,1,0,0,0,0,0,1],
+                    [1,1,1,1,1,0,1,1,1,0,1,5,1],
+                    [1,5,0,0,0,0,0,0,1,0,1,1,1],
+                    [1,0,1,1,1,1,1,0,1,0,0,2,1],
+                    [1,0,1,2,0,0,1,0,1,1,1,4,1],
+                    [1,0,1,1,1,0,1,0,0,0,0,0,1],
+                    [1,0,0,0,0,0,0,0,1,0,4,3,1],
+                    [1,1,1,1,1,1,1,1,1,1,1,1,1]
                 ],
                 start: { x: 1, y: 1 },
+                sentinels: [
+                    { x: 4, y: 3, dx: 1, dy: 0, minX: 4, maxX: 9, minY: 3, maxY: 3, speed: 0.06 },
+                    { x: 1, y: 5, dx: 1, dy: 0, minX: 1, maxX: 5, minY: 5, maxY: 5, speed: 0.055 },
+                    { x: 3, y: 7, dx: 1, dy: 0, minX: 2, maxX: 7, minY: 7, maxY: 7, speed: 0.065 }
+                ],
                 encounters: {
-                    "9,1": {
+                    "11,1": {
                         icon: "🧱",
                         portrait: "jaguar",
                         character: "Balam, Guardián del Dosel",
@@ -1035,7 +1120,7 @@
                             }
                         ]
                     },
-                    "5,5": {
+                    "11,8": {
                         icon: "🤝",
                         portrait: "owl",
                         character: "Ixchel, Sabia Nocturna",
@@ -1056,7 +1141,7 @@
                             }
                         ]
                     },
-                    "1,7": {
+                    "3,9": {
                         icon: "🌍",
                         portrait: "turtle",
                         character: "Yaku, Ingeniero Ancestral",
@@ -1082,25 +1167,29 @@
         ];
 
         /* ==========================================================================
-           4. ESTADO DEL JUEGO Y MOTOR DE ANIMACIÓN PROFESIONAL
+           4. ESTADO DEL JUEGO, CENTINELAS, NIEBLA Y MOTOR DE ANIMACIÓN PROFESIONAL
            ========================================================================== */
         let currentLevelIdx = 0;
         let maxUnlockedLevel = 0;
         let player = { x: 1, y: 1, visualX: 1, visualY: 1, facing: 1 };
+        let runtimeGrid = [];
+        let activeSentinels = [];
+        let keysCollected = 0;
         let completedEncounters = {};
         let journalEntries = [];
         let activeEncounterKey = null;
         let activeEncounterData = null;
         let isModalOpen = false;
         let animTime = 0;
+        let hitCooldown = 0;
 
         // Sistemas de partículas profesionales (Luciérnagas, Estela del héroe y Ondas)
-        const fireflies = Array.from({ length: 34 }, () => ({
+        const fireflies = Array.from({ length: 42 }, () => ({
             x: Math.random(),
             y: Math.random(),
             r: 1.4 + Math.random() * 2.6,
-            speedX: (Math.random() - 0.5) * 0.0016,
-            speedY: (Math.random() - 0.5) * 0.0016,
+            speedX: (Math.random() - 0.5) * 0.0018,
+            speedY: (Math.random() - 0.5) * 0.0018,
             phase: Math.random() * Math.PI * 2
         }));
 
@@ -1109,6 +1198,59 @@
 
         const canvas = document.getElementById('mazeCanvas');
         const ctx = canvas.getContext('2d');
+
+        // Fondo ambiental animado a pantalla completa
+        const bgCanvas = document.getElementById('bgAmbientCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const bgLeaves = Array.from({ length: 28 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            size: 6 + Math.random() * 10,
+            speedY: 0.0005 + Math.random() * 0.001,
+            sway: Math.random() * Math.PI * 2,
+            color: ['#2d6a4f', '#40916c', '#00f0ff', '#ffb703'][Math.floor(Math.random() * 4)]
+        }));
+
+        function resizeBgCanvas() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBgCanvas);
+        resizeBgCanvas();
+
+        function drawBackgroundScenery() {
+            const w = bgCanvas.width;
+            const h = bgCanvas.height;
+            bgCtx.clearRect(0, 0, w, h);
+
+            // Siluetas de montañas y templos lejanos con neblina
+            bgCtx.fillStyle = 'rgba(7, 25, 19, 0.55)';
+            bgCtx.beginPath();
+            bgCtx.moveTo(0, h);
+            bgCtx.lineTo(0, h * 0.68);
+            bgCtx.quadraticCurveTo(w * 0.25, h * 0.45, w * 0.5, h * 0.66);
+            bgCtx.quadraticCurveTo(w * 0.78, h * 0.42, w, h * 0.62);
+            bgCtx.lineTo(w, h);
+            bgCtx.closePath();
+            bgCtx.fill();
+
+            // Hojas luminosas y esporas flotando por toda la pantalla
+            bgLeaves.forEach(leaf => {
+                leaf.y = (leaf.y + leaf.speedY) % 1;
+                const lx = (leaf.x + Math.sin(animTime * 0.8 + leaf.sway) * 0.03) * w;
+                const ly = leaf.y * h;
+
+                bgCtx.save();
+                bgCtx.translate(lx, ly);
+                bgCtx.rotate(Math.sin(animTime + leaf.sway) * 0.6);
+                bgCtx.fillStyle = leaf.color;
+                bgCtx.globalAlpha = 0.28;
+                bgCtx.beginPath();
+                bgCtx.ellipse(0, 0, leaf.size, leaf.size * 0.45, 0, 0, Math.PI * 2);
+                bgCtx.fill();
+                bgCtx.restore();
+            });
+        }
 
         function startGame() {
             initAudio();
@@ -1132,6 +1274,14 @@
             if (idx > maxUnlockedLevel) maxUnlockedLevel = idx;
 
             const level = LEVELS[idx];
+            // Clonar mapa dinámico para llaves y puertas
+            runtimeGrid = level.grid.map(row => [...row]);
+            keysCollected = 0;
+            updateKeysUI();
+
+            // Clonar centinelas patrullando
+            activeSentinels = (level.sentinels || []).map(s => ({ ...s }));
+
             player = {
                 x: level.start.x,
                 y: level.start.y,
@@ -1162,68 +1312,52 @@
             resizeCanvas();
         }
 
-        function renderWorldSelector() {
-            const container = document.getElementById('world-selector');
-            container.innerHTML = '';
-            LEVELS.forEach((lvl, idx) => {
-                const unlocked = idx <= maxUnlockedLevel;
-                const active = idx === currentLevelIdx;
-                const btn = document.createElement('button');
-                btn.className = `w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition cursor-pointer ${
-                    active
-                        ? 'bg-[#00f0ff] text-[#05120e] scale-110 shadow-[0_0_12px_rgba(0,240,255,0.6)]'
-                        : unlocked
-                            ? 'bg-[#1b4332] text-white border border-[#52b788]/50 hover:bg-[#2d6a4f]'
-                            : 'bg-[#071913] text-white/30 border border-white/10 cursor-not-allowed'
-                }`;
-                btn.textContent = unlocked ? lvl.icon : '🔒';
-                btn.title = unlocked ? lvl.title : 'Ecosistema por descubrir';
-                if (unlocked) {
-                    btn.onclick = () => {
-                        playSoftTone('step');
-                        loadLevel(idx);
-                    };
-                }
-                container.appendChild(btn);
-            });
+        function updateKeysUI() {
+            const el = document.getElementById('keys-counter');
+            if (el) {
+                el.textContent = keysCollected > 0 ? '🔑 '.repeat(keysCollected).trim() : '0';
+            }
         }
-
-        function updateItemsTracker() {
-            const level = LEVELS[currentLevelIdx];
-            const tracker = document.getElementById('items-tracker');
-            tracker.innerHTML = '';
-
-            Object.keys(level.encounters).forEach(coord => {
-                const enc = level.encounters[coord];
-                const isDone = completedEncounters[`${currentLevelIdx}-${coord}`];
-                const span = document.createElement('span');
-                span.className = `w-8 h-8 rounded-full flex items-center justify-center text-base transition-all ${
-                    isDone 
-                    ? 'bg-[#2d6a4f] scale-110 shadow-[0_0_10px_rgba(0,240,255,0.5)] border border-[#00f0ff]' 
-                    : 'bg-[#0b241c] opacity-45 grayscale border border-white/10'
-                }`;
-                span.title = isDone ? `${enc.tag} (Completado)` : 'Por descubrir';
-                span.textContent = enc.icon;
-                tracker.appendChild(span);
-            });
-        }
-
-        function resizeCanvas() {
-            const wrapper = document.getElementById('canvas-wrapper');
-            if (!wrapper || wrapper.offsetParent === null) return;
-            const size = wrapper.clientWidth - 20;
-            canvas.width = size;
-            canvas.height = size;
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-
         function renderLoop(timestamp) {
             animTime = timestamp * 0.002;
+            drawBackgroundScenery();
+
             if (!document.getElementById('screen-game').classList.contains('hidden')) {
                 // Interpolación suave de movimiento del personaje (60fps)
-                player.visualX += (player.x - player.visualX) * 0.24;
-                player.visualY += (player.y - player.visualY) * 0.24;
+                player.visualX += (player.x - player.visualX) * 0.25;
+                player.visualY += (player.y - player.visualY) * 0.25;
+
+                if (hitCooldown > 0) hitCooldown--;
+
+                // Actualizar patrulla de centinelas de niebla
+                if (!isModalOpen) {
+                    activeSentinels.forEach(s => {
+                        s.x += s.dx * s.speed;
+                        s.y += s.dy * s.speed;
+                        if (s.x >= s.maxX) { s.x = s.maxX; s.dx = -Math.abs(s.dx); }
+                        if (s.x <= s.minX) { s.x = s.minX; s.dx = Math.abs(s.dx); }
+                        if (s.y >= s.maxY) { s.y = s.maxY; s.dy = -Math.abs(s.dy); }
+                        if (s.y <= s.minY) { s.y = s.minY; s.dy = Math.abs(s.dy); }
+
+                        // Colisión con el jugador
+                        const dist = Math.hypot(s.x - player.visualX, s.y - player.visualY);
+                        if (dist < 0.55 && hitCooldown === 0) {
+                            hitCooldown = 60;
+                            playSoftTone('hit');
+                            const lvl = LEVELS[currentLevelIdx];
+                            const cellSize = canvas.width / runtimeGrid[0].length;
+                            shockwaves.push({
+                                x: (player.visualX + 0.5) * cellSize,
+                                y: (player.visualY + 0.5) * cellSize,
+                                radius: cellSize * 0.2,
+                                alpha: 1
+                            });
+                            player.x = lvl.start.x;
+                            player.y = lvl.start.y;
+                            document.getElementById('guide-message').textContent = "💨 ¡Un espíritu de niebla dispersó tu luz! Has regresado al punto de partida del ecosistema.";
+                        }
+                    });
+                }
 
                 drawJungleMaze();
             }
@@ -1233,7 +1367,7 @@
 
         function drawJungleMaze() {
             const level = LEVELS[currentLevelIdx];
-            const grid = level.grid;
+            const grid = runtimeGrid;
             const rows = grid.length;
             const cols = grid[0].length;
             const cellSize = canvas.width / cols;
@@ -1250,7 +1384,7 @@
 
             const allEncountersDone = areAllLevelEncountersDone();
 
-            // 2. Renderizar senderos y vegetación en 3D con mecimiento suave
+            // 2. Renderizar senderos, vegetación, llaves y barreras
             for (let r = 0; r < rows; r++) {
                 for (let c = 0; c < cols; c++) {
                     const cell = grid[r][c];
@@ -1268,45 +1402,32 @@
                         ctx.strokeStyle = 'rgba(149, 213, 178, 0.14)';
                         ctx.lineWidth = 1;
                         ctx.stroke();
-
-                        const seed = (r * 17 + c * 31) % 10;
-                        if (seed < 4) {
-                            ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
-                            ctx.beginPath();
-                            ctx.ellipse(x + cellSize * 0.3, y + cellSize * 0.7, cellSize * 0.08, cellSize * 0.05, 0.3, 0, Math.PI * 2);
-                            ctx.fill();
-                        }
                         ctx.restore();
                     }
 
                     if (cell === 1) {
                         const swayX = Math.sin(animTime * 1.4 + r * 0.7 + c * 0.5) * 1.6;
                         ctx.save();
-                        // Sombra proyectada
                         ctx.beginPath();
                         ctx.arc(cx + 3, cy + 5, cellSize * 0.48, 0, Math.PI * 2);
                         ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
                         ctx.fill();
 
-                        // Copa base oscura
                         ctx.beginPath();
                         ctx.arc(cx + swayX * 0.4, cy, cellSize * 0.47, 0, Math.PI * 2);
                         ctx.fillStyle = level.foliageDark;
                         ctx.fill();
 
-                        // Volumen medio
                         ctx.beginPath();
                         ctx.arc(cx - cellSize * 0.05 + swayX * 0.7, cy - cellSize * 0.06, cellSize * 0.38, 0, Math.PI * 2);
                         ctx.fillStyle = level.foliageMid;
                         ctx.fill();
 
-                        // Brillo superior
                         ctx.beginPath();
                         ctx.arc(cx - cellSize * 0.1 + swayX, cy - cellSize * 0.12, cellSize * 0.22, 0, Math.PI * 2);
                         ctx.fillStyle = level.foliageLight;
                         ctx.fill();
 
-                        // Flores / esporas luminosas
                         if ((r + c) % 3 === 0) {
                             ctx.beginPath();
                             ctx.arc(cx + cellSize * 0.15 + swayX, cy + cellSize * 0.12, cellSize * 0.065, 0, Math.PI * 2);
@@ -1316,7 +1437,7 @@
                         ctx.restore();
                     }
 
-                    // 3. Reliquias de Encuentro
+                    // 3. Reliquias de Encuentro (2)
                     if (cell === 2) {
                         const key = `${c},${r}`;
                         const enc = level.encounters[key];
@@ -1355,7 +1476,7 @@
                         ctx.restore();
                     }
 
-                    // 4. Portal Ancestral (Meta)
+                    // 4. Portal Ancestral (3)
                     if (cell === 3) {
                         const pulse = 0.9 + Math.sin(animTime * 3) * 0.12;
                         ctx.save();
@@ -1379,10 +1500,68 @@
                         ctx.fillText(allEncountersDone ? '🏛️' : '🔒', cx, cy);
                         ctx.restore();
                     }
+
+                    // 5. Barrera de Lianas Encantadas (4)
+                    if (cell === 4) {
+                        ctx.save();
+                        ctx.fillStyle = 'rgba(224, 122, 95, 0.25)';
+                        ctx.beginPath();
+                        ctx.roundRect(x + 3, y + 3, cellSize - 6, cellSize - 6, 8);
+                        ctx.fill();
+                        ctx.strokeStyle = '#ffb703';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+
+                        ctx.font = `${cellSize * 0.46}px sans-serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('🌿', cx, cy);
+                        ctx.restore();
+                    }
+
+                    // 6. Llave Solar Flotante (5)
+                    if (cell === 5) {
+                        const bob = Math.sin(animTime * 3 + c) * 2.5;
+                        ctx.save();
+                        const keyGlow = ctx.createRadialGradient(cx, cy, 2, cx, cy, cellSize * 0.45);
+                        keyGlow.addColorStop(0, 'rgba(255, 183, 3, 0.75)');
+                        keyGlow.addColorStop(1, 'rgba(255, 183, 3, 0)');
+                        ctx.fillStyle = keyGlow;
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, cellSize * 0.45, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.font = `${cellSize * 0.44}px sans-serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('🔑', cx, cy + bob);
+                        ctx.restore();
+                    }
                 }
             }
 
-            // 5. Ondas expansivas al descubrir reliquias
+            // 7. Centinelas de Niebla Patrullando
+            activeSentinels.forEach(s => {
+                const sx = s.x * cellSize + cellSize / 2;
+                const sy = s.y * cellSize + cellSize / 2 + Math.sin(animTime * 4) * 2;
+                ctx.save();
+                const sGrad = ctx.createRadialGradient(sx, sy, 2, sx, sy, cellSize * 0.42);
+                sGrad.addColorStop(0, 'rgba(230, 57, 70, 0.85)');
+                sGrad.addColorStop(0.6, 'rgba(157, 78, 221, 0.45)');
+                sGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = sGrad;
+                ctx.beginPath();
+                ctx.arc(sx, sy, cellSize * 0.42, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.font = `${cellSize * 0.44}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('👾', sx, sy);
+                ctx.restore();
+            });
+
+            // 8. Ondas expansivas al descubrir reliquias
             for (let i = shockwaves.length - 1; i >= 0; i--) {
                 const sw = shockwaves[i];
                 sw.radius += cellSize * 0.08;
@@ -1400,7 +1579,7 @@
                 ctx.restore();
             }
 
-            // 6. Estela de partículas mágicas del personaje
+            // 9. Estela de partículas mágicas del personaje
             for (let i = trailParticles.length - 1; i >= 0; i--) {
                 const p = trailParticles[i];
                 p.x += p.vx;
@@ -1419,7 +1598,7 @@
                 ctx.restore();
             }
 
-            // 7. Protagonista animado con interpolación suave y orientación
+            // 10. Protagonista animado con interpolación suave y orientación
             const px = player.visualX * cellSize + cellSize / 2;
             const py = player.visualY * cellSize + cellSize / 2 + Math.sin(animTime * 3.2) * 2.8;
             const r = cellSize * 0.38;
@@ -1492,7 +1671,18 @@
             ctx.stroke();
             ctx.restore();
 
-            // 8. Rayos de luz solar filtrándose diagonalmente sobre la selva
+            // 11. Niebla de Exploración Dinámica alrededor del halo del héroe
+            ctx.save();
+            const fogRad = cellSize * (level.fogRadius || 3.4);
+            const fogGrad = ctx.createRadialGradient(px, py, fogRad * 0.45, px, py, fogRad * 1.45);
+            fogGrad.addColorStop(0, 'rgba(4, 14, 10, 0)');
+            fogGrad.addColorStop(0.75, 'rgba(4, 14, 10, 0.42)');
+            fogGrad.addColorStop(1, 'rgba(3, 10, 7, 0.82)');
+            ctx.fillStyle = fogGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.restore();
+
+            // 12. Rayos de luz solar filtrándose diagonalmente sobre la selva
             ctx.save();
             const rayGrad = ctx.createLinearGradient(0, 0, canvas.width * 0.7, canvas.height * 0.7);
             rayGrad.addColorStop(0, level.rayColor);
@@ -1507,7 +1697,7 @@
             ctx.fill();
             ctx.restore();
 
-            // 9. Luciérnagas bioluminiscentes
+            // 13. Luciérnagas bioluminiscentes
             fireflies.forEach(f => {
                 f.x = (f.x + f.speedX + 1) % 1;
                 f.y = (f.y + f.speedY + 1) % 1;
@@ -1530,23 +1720,38 @@
         }
 
         /* ==========================================================================
-           5. MOVIMIENTO Y EVENTOS DE EXPLORACIÓN
+           5. MOVIMIENTO, LLAVES SOLARES, BARRERAS Y EVENTOS DE EXPLORACIÓN
            ========================================================================== */
         function movePlayer(dx, dy) {
             if (isModalOpen) return;
-            const level = LEVELS[currentLevelIdx];
             const newX = player.x + dx;
             const newY = player.y + dy;
 
             if (dx !== 0) player.facing = dx > 0 ? 1 : -1;
 
             if (
-                newY >= 0 && newY < level.grid.length &&
-                newX >= 0 && newX < level.grid[0].length &&
-                level.grid[newY][newX] !== 1
+                newY >= 0 && newY < runtimeGrid.length &&
+                newX >= 0 && newX < runtimeGrid[0].length
             ) {
-                const cellSize = canvas.width / level.grid[0].length;
-                // Generar partículas de estela al dar un paso
+                const targetCell = runtimeGrid[newY][newX];
+                if (targetCell === 1) return;
+
+                // Verificar si hay barrera de lianas (4)
+                if (targetCell === 4) {
+                    if (keysCollected > 0) {
+                        keysCollected--;
+                        updateKeysUI();
+                        runtimeGrid[newY][newX] = 0;
+                        playSoftTone('discover');
+                        document.getElementById('guide-message').textContent = "✨ ¡Usaste una Llave Solar para abrir el paso entre las lianas!";
+                    } else {
+                        playSoftTone('reflect');
+                        document.getElementById('guide-message').textContent = "🌿 Este sendero está sellado por lianas antiguas. ¡Busca una Llave Solar 🔑 en el laberinto!";
+                        return;
+                    }
+                }
+
+                const cellSize = canvas.width / runtimeGrid[0].length;
                 for (let i = 0; i < 6; i++) {
                     trailParticles.push({
                         x: (player.x + 0.5) * cellSize + (Math.random() - 0.5) * 10,
@@ -1567,10 +1772,25 @@
 
         function checkCellEvent(x, y) {
             const level = LEVELS[currentLevelIdx];
-            const cellType = level.grid[y][x];
+            const cellType = runtimeGrid[y][x];
             const coordKey = `${x},${y}`;
             const globalKey = `${currentLevelIdx}-${coordKey}`;
-            const cellSize = canvas.width / level.grid[0].length;
+            const cellSize = canvas.width / runtimeGrid[0].length;
+
+            // Recoger Llave Solar (5)
+            if (cellType === 5) {
+                runtimeGrid[y][x] = 0;
+                keysCollected++;
+                updateKeysUI();
+                shockwaves.push({
+                    x: (x + 0.5) * cellSize,
+                    y: (y + 0.5) * cellSize,
+                    radius: cellSize * 0.2,
+                    alpha: 0.95
+                });
+                playSoftTone('key');
+                document.getElementById('guide-message').textContent = "🔑 ¡Obtuviste una Llave Solar! Ahora puedes abrir un sendero sellado por lianas.";
+            }
 
             if (cellType === 2 && !completedEncounters[globalKey]) {
                 const enc = level.encounters[coordKey];
