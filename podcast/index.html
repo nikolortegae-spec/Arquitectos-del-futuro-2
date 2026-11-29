@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historias sonoras · Arquitectos del Futuro</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="alternate" type="application/rss+xml" title="Historias sonoras" href="feed.xml">
+</head>
+<body>
+<header class="hero"><h1>Historias sonoras</h1><p>Cuentos para escuchar en clase o en casa. Luna y Mateo se hacen preguntas sobre el planeta, la empatía y la amistad.</p></header>
+<a class="back" href="../index.html">Volver al inicio</a>
+<main class="wrap" id="eps"></main>
+<script>
+// Para añadir un episodio: copia el audio en /podcast/audio y agrega un objeto aquí.
+const EPISODIOS = [
+  { t: "Episodio 1 · La plaza que se inundó", a: "audio/ep1.mp3",
+    d: "Luna y Mateo descubren por qué el agua se quedó en la plaza.",
+    tr: ["Luna: Mateo, ¿por qué se inundó la plaza del barrio?", "Mateo: Porque el agua no tenía por dónde entrar a la tierra.", "Luna: Entonces un arquitecto cuida a las personas y al planeta."] },
+  { t: "Episodio 2 · La planta y la luz", a: "audio/ep2.mp3",
+    d: "Una planta pequeña enseña qué necesita para crecer.",
+    tr: ["Mateo: Mi planta se puso amarilla.", "Luna: ¡Quizás le falta luz! Probemos moverla a la ventana."] },
+  { t: "Episodio 3 · Las manos que construyen", a: "audio/ep3.mp3",
+    d: "Luna y Mateo ayudan a Doña Luz a imaginar su refugio con materiales reciclados.",
+    tr: ["Doña Luz: Necesito un techo que me cuide de la lluvia.", "Mateo: Podemos usar bambú y cartón reciclado.", "Luna: ¿Y qué usarías tú?"] }
+];
+const cont = document.getElementById('eps');
+EPISODIOS.forEach(e => {
+  const art = document.createElement('article'); art.className = 'ep';
+  const h = document.createElement('h2'); h.textContent = e.t;
+  const p = document.createElement('p'); p.textContent = e.d;
+  const au = document.createElement('audio'); au.controls = true; au.src = e.a; au.preload = 'none';
+  const det = document.createElement('details');
+  const sm = document.createElement('summary'); sm.textContent = 'Leer el episodio';
+  det.appendChild(sm);
+  e.tr.forEach(l => { const q = document.createElement('p'); q.textContent = l; det.appendChild(q); });
+  art.append(h, p, au, det); cont.appendChild(art);
+});
+</script>
+</body>
+</html>
