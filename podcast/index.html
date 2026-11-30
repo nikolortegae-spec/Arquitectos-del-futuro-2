@@ -10,12 +10,43 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
-            --jungle-deep: #091c16;
-            --jungle-mid: #12352a;
-            --jungle-emerald: #1b5e43;
-            --cyan-glow: #00f0ff;
+            --jungle-deep: #040d1a;
+            --jungle-mid: #091d36;
+            --jungle-emerald: #0077b6;
+            --cyan-glow: #00f5d4;
             --amber-warm: #ffb703;
-            --mint-soft: #95d5b2;
+            --mint-soft: #90e0ef;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #0d2b4e 0%, #061529 52%, #020812 100%);
+            color: #e0fbfc;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .jungle-panel {
+            background: linear-gradient(145deg, rgba(10, 32, 60, 0.86), rgba(4, 14, 28, 0.94));
+            backdrop-filter: blur(14px);
+            border: 2px solid rgba(0, 245, 212, 0.32);
+            box-shadow: 0 20px 45px rgba(2, 8, 18, 0.72), inset 0 1px 1px rgba(144, 224, 239, 0.22);
+            border-radius: 28px;
+        }
+
+        .btn-jungle {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 rgba(2, 10, 20, 0.85), 0 0 18px rgba(0, 245, 212, 0.28);
+            border-radius: 9999px;
+        }
+
+        .btn-jungle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 rgba(2, 10, 20, 0.85), 0 0 28px rgba(0, 245, 212, 0.52);
         }
 
         body {
@@ -72,7 +103,7 @@
         .eq-bar {
             width: 5px;
             border-radius: 9999px;
-            background: linear-gradient(to top, #0096c7, #00f0ff);
+            background: linear-gradient(to top, #7209b7, #00f5d4);
             height: 22%;
             transition: height 0.2s ease;
         }
@@ -119,51 +150,57 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 relative">
 
-    <!-- CANVAS DE FONDO ANIMADO (SELVA PROFUNDA, LUCIÉRNAGAS Y ONDAS DE SONIDO) -->
-    <canvas id="bgPodcastCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-80"></canvas>
+    <!-- CANVAS DE FONDO ANIMADO (MONTAÑAS FLOTANTES DE PANDORA Y SEMILLAS DE EYWA) -->
+    <canvas id="bgPodcastCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-90"></canvas>
 
-    <!-- Hojas decorativas en las esquinas -->
-    <svg class="fixed top-0 left-0 w-40 sm:w-64 opacity-45 pointer-events-none z-0" viewBox="0 0 200 200">
+    <!-- Hojas bioluminiscentes en las esquinas -->
+    <svg class="fixed top-0 left-0 w-40 sm:w-64 opacity-50 pointer-events-none z-0" viewBox="0 0 200 200">
         <defs>
             <linearGradient id="leafPod1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#2d6a4f"/>
-                <stop offset="100%" stop-color="#081c15"/>
+                <stop offset="0%" stop-color="#00bbf9"/>
+                <stop offset="100%" stop-color="#03045e"/>
             </linearGradient>
         </defs>
         <path d="M0,0 C80,10 140,60 160,140 C100,110 40,80 0,0 Z" fill="url(#leafPod1)"/>
-        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#1b4332"/>
+        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#3a0ca3"/>
     </svg>
 
-    <svg class="fixed top-0 right-0 w-40 sm:w-64 opacity-45 pointer-events-none z-0 transform scale-x-[-1]" viewBox="0 0 200 200">
+    <svg class="fixed top-0 right-0 w-40 sm:w-64 opacity-50 pointer-events-none z-0 transform scale-x-[-1]" viewBox="0 0 200 200">
         <path d="M0,0 C80,10 140,60 160,140 C100,110 40,80 0,0 Z" fill="url(#leafPod1)"/>
-        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#1b4332"/>
+        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#3a0ca3"/>
     </svg>
 
     <!-- ENCABEZADO SUPERIOR -->
     <header class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 jungle-panel px-5 py-3 z-10">
         <div class="flex items-center gap-3">
-            <!-- Miniatura del Guardián -->
-            <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#0f2e3d] to-[#071921] border-2 border-[#00f0ff]/60 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)]">
-                <svg viewBox="0 0 100 100" class="w-9 h-9">
-                    <ellipse cx="50" cy="18" rx="26" ry="7" fill="none" stroke="#00f0ff" stroke-width="5"/>
-                    <path d="M25,55 Q25,22 50,22 Q75,22 75,55 L82,80 L18,80 Z" fill="#1b263b"/>
-                    <ellipse cx="50" cy="48" rx="18" ry="14" fill="#050a14"/>
-                    <ellipse cx="42" cy="47" rx="5" ry="3.5" fill="#00f0ff"/>
-                    <ellipse cx="58" cy="47" rx="5" ry="3.5" fill="#00f0ff"/>
-                    <path d="M30,58 Q50,68 70,58 L66,74 Q50,80 34,74 Z" fill="#7f4f24"/>
+            <!-- Miniatura del Guardián Na'vi de Pandora -->
+            <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#0077b6] to-[#03045e] border-2 border-[#00f5d4]/80 flex items-center justify-center shadow-[0_0_18px_rgba(0,245,212,0.55)] overflow-hidden">
+                <svg viewBox="0 0 100 100" class="w-10 h-10">
+                    <path d="M26,35 Q18,65 22,92 M74,35 Q82,65 78,92" stroke="#0b132b" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M25,44 L10,34 L24,54 Z" fill="#0096c7"/>
+                    <path d="M75,44 L90,34 L76,54 Z" fill="#0096c7"/>
+                    <path d="M28,36 C28,18 72,18 72,36 C72,62 58,76 50,76 C42,76 28,62 28,36 Z" fill="#0096c7"/>
+                    <path d="M32,32 Q42,35 45,32 M68,32 Q58,35 55,32" stroke="#023e8a" stroke-width="2.5" fill="none"/>
+                    <ellipse cx="40" cy="44" rx="5.5" ry="3.8" fill="#ffb703"/>
+                    <ellipse cx="60" cy="44" rx="5.5" ry="3.8" fill="#ffb703"/>
+                    <circle cx="40" cy="44" r="2" fill="#03045e"/>
+                    <circle cx="60" cy="44" r="2" fill="#03045e"/>
+                    <circle cx="46" cy="52" r="1.3" fill="#e0fbfc"/>
+                    <circle cx="54" cy="52" r="1.3" fill="#e0fbfc"/>
+                    <path d="M34,76 Q50,86 66,76 L72,94 L28,94 Z" fill="#6a040f"/>
                 </svg>
             </div>
             <div>
-                <h1 class="text-lg sm:text-xl font-bold text-white tracking-wide leading-tight">Historias Sonoras de la Selva</h1>
-                <p class="text-xs text-[#95d5b2] font-semibold">Podcast Infantil • Arquitecturas de la Emancipación</p>
+                <h1 class="text-lg sm:text-xl font-bold text-white tracking-wide leading-tight">Historias Sonoras de Bogotá</h1>
+                <p class="text-xs text-[#90e0ef] font-semibold">Podcast Infantil • Estilo Pandora • Propuesta EMC</p>
             </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-            <button id="btn-ambient" onclick="toggleAmbientAudio()" title="Sonido ambiental de selva" class="btn-jungle bg-[#1b4332] hover:bg-[#2d6a4f] text-white text-xs sm:text-sm font-bold px-3.5 py-2 flex items-center gap-1.5 cursor-pointer border border-[#52b788]/40">
-                <span id="ambient-icon">🌿</span> <span class="hidden sm:inline">Ambiente Selva</span>
+            <button id="btn-ambient" onclick="toggleAmbientAudio()" title="Sonido ambiental de Pandora" class="btn-jungle bg-[#023e8a] hover:bg-[#0077b6] text-white text-xs sm:text-sm font-bold px-3.5 py-2 flex items-center gap-1.5 cursor-pointer border border-[#00f5d4]/40">
+                <span id="ambient-icon">🌿</span> <span class="hidden sm:inline">Ambiente Pandora</span>
             </button>
-            <a href="index.html" class="btn-jungle bg-gradient-to-r from-[#00b4d8] to-[#2d6a4f] text-white font-bold text-xs sm:text-sm px-4 py-2 flex items-center gap-2 border border-[#90e0ef]">
+            <a href="index.html" class="btn-jungle bg-gradient-to-r from-[#00b4d8] via-[#0077b6] to-[#7209b7] text-white font-bold text-xs sm:text-sm px-4 py-2 flex items-center gap-2 border border-[#00f5d4]">
                 <span>🧭</span> <span>Ir al Videojuego</span>
             </a>
         </div>
@@ -172,15 +209,16 @@
     <!-- CONTENIDO PRINCIPAL -->
     <main class="max-w-5xl w-full mx-auto my-auto py-4 z-10 flex flex-col gap-5">
 
-        <!-- REPRODUCTOR PRINCIPAL TIPO ESTUDIO SELVÁTICO -->
+        <!-- REPRODUCTOR PRINCIPAL TIPO ESTUDIO BIOLUMINISCENTE -->
         <section class="jungle-panel p-6 sm:p-8 relative overflow-hidden">
-            <div class="absolute -top-24 right-10 w-80 h-80 bg-[#00f0ff]/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -top-24 right-10 w-80 h-80 bg-[#00f5d4]/14 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 left-10 w-80 h-80 bg-[#7209b7]/20 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
                 
                 <!-- Carátula Ilustrada del Episodio Activo -->
-                <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-gradient-to-b from-[#133c2e] to-[#061410] border-2 border-[#00f0ff]/50 shadow-[0_0_35px_rgba(0,240,255,0.25)] flex flex-col items-center justify-center p-4 shrink-0 relative animate-float">
-                    <span id="ep-badge-cover" class="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider bg-[#00f0ff] text-[#05120e] px-2.5 py-0.5 rounded-full">
+                <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-gradient-to-b from-[#0a2240] to-[#030c1a] border-2 border-[#00f5d4]/60 shadow-[0_0_35px_rgba(0,245,212,0.3)] flex flex-col items-center justify-center p-4 shrink-0 relative animate-float">
+                    <span id="ep-badge-cover" class="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider bg-[#00f5d4] text-[#03045e] px-2.5 py-0.5 rounded-full">
                         Episodio 01
                     </span>
                     <div id="ep-cover-art" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
@@ -200,44 +238,44 @@
 
                 <!-- Información, Diálogo en Vivo y Controles -->
                 <div class="flex-1 w-full text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 bg-[#1b4332] text-[#95d5b2] border border-[#52b788]/40 text-xs font-bold px-3.5 py-1 rounded-full mb-2.5">
-                        <span>🎙️</span> <span id="ep-theme">Cuidado del Planeta y Sabiduría Natural</span>
+                    <div class="inline-flex items-center gap-2 bg-[#023e8a]/80 text-[#90e0ef] border border-[#00f5d4]/40 text-xs font-bold px-3.5 py-1 rounded-full mb-2.5">
+                        <span>🎙️</span> <span id="ep-theme">Cerros Orientales y Quebrada La Vieja</span>
                     </div>
 
                     <h2 id="ep-title" class="text-2xl sm:text-3xl font-bold text-white mb-2">
-                        El Secreto de los Árboles que Conversan
+                        El Secreto de los Cerros Orientales
                     </h2>
 
-                    <p id="ep-desc" class="text-xs sm:text-sm text-[#b7e4c7] mb-4 leading-relaxed">
-                        Acompaña al Guardián Luminoso y a Balam el Jaguar mientras descubren cómo las raíces de la selva se ayudan entre sí para construir hogares sostenibles.
+                    <p id="ep-desc" class="text-xs sm:text-sm text-[#caf0f8] mb-4 leading-relaxed">
+                        Acompaña a nuestra Guardiana Na'vi de Bogotá y a Balam mientras descubren cómo los bosques altoandinos cuidan el agua de toda la ciudad.
                     </p>
 
                     <!-- Caja de Cuento Narrado / Subtítulos Interactivos -->
-                    <div class="bg-[#061410]/90 border border-[#00f0ff]/35 rounded-2xl p-4 mb-5 min-h-[116px] flex items-center gap-3.5 shadow-inner">
-                        <div id="active-speaker-avatar" class="w-14 h-14 rounded-2xl bg-[#1b4332] border-2 border-[#52b788]/50 flex items-center justify-center shrink-0 p-1.5 transition-all">
+                    <div class="bg-[#030c1a]/90 border border-[#00f5d4]/40 rounded-2xl p-4 mb-5 min-h-[116px] flex items-center gap-3.5 shadow-inner">
+                        <div id="active-speaker-avatar" class="w-14 h-14 rounded-2xl bg-[#091d36] border-2 border-[#00f5d4]/50 flex items-center justify-center shrink-0 p-1.5 transition-all">
                             <!-- Retrato dinámico del narrador actual -->
                         </div>
                         <div class="flex-1 text-left">
                             <div class="flex items-center justify-between mb-1">
-                                <span id="speaker-name" class="text-xs font-extrabold uppercase tracking-wider text-[#00f0ff]">
+                                <span id="speaker-name" class="text-xs font-extrabold uppercase tracking-wider text-[#00f5d4]">
                                     💠 Listo para escuchar
                                 </span>
-                                <span id="line-counter" class="text-[11px] font-bold text-[#95d5b2]/70">
+                                <span id="line-counter" class="text-[11px] font-bold text-[#90e0ef]/80">
                                     Escena 1 / 5
                                 </span>
                             </div>
-                            <p id="story-subtitle" class="text-sm sm:text-base text-[#f1faee] font-semibold leading-relaxed">
-                                Pulsa el botón "Escuchar Cuento" para iniciar la historia sonora con voces y sonidos mágicos de la selva.
+                            <p id="story-subtitle" class="text-sm sm:text-base text-[#e0fbfc] font-semibold leading-relaxed">
+                                Pulsa el botón "Escuchar Cuento" para iniciar la historia sonora por los ecosistemas mágicos de Bogotá.
                             </p>
                         </div>
                     </div>
 
                     <!-- Barra de Progreso del Episodio -->
                     <div class="mb-4">
-                        <div class="w-full h-2.5 bg-[#061410] rounded-full overflow-hidden border border-[#52b788]/30 cursor-pointer" onclick="seekStory(event)">
-                            <div id="story-progress" class="h-full bg-gradient-to-r from-[#00b4d8] via-[#00f0ff] to-[#52b788] transition-all duration-300" style="width: 0%"></div>
+                        <div class="w-full h-2.5 bg-[#030c1a] rounded-full overflow-hidden border border-[#00f5d4]/30 cursor-pointer" onclick="seekStory(event)">
+                            <div id="story-progress" class="h-full bg-gradient-to-r from-[#00bbf9] via-[#00f5d4] to-[#c77dff] transition-all duration-300" style="width: 0%"></div>
                         </div>
-                        <div class="flex justify-between text-[11px] font-bold text-[#95d5b2] mt-1">
+                        <div class="flex justify-between text-[11px] font-bold text-[#90e0ef] mt-1">
                             <span id="time-current">Inicio</span>
                             <span id="ep-duration">Duración: ~1 min 30 s</span>
                         </div>
@@ -245,24 +283,24 @@
 
                     <!-- Botonera de Reproducción -->
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                        <button onclick="prevLine()" title="Escena anterior" class="btn-jungle bg-[#1b4332] hover:bg-[#2d6a4f] text-white w-11 h-11 flex items-center justify-center text-base font-bold cursor-pointer border border-[#52b788]/40">
+                        <button onclick="prevLine()" title="Escena anterior" class="btn-jungle bg-[#023e8a] hover:bg-[#0077b6] text-white w-11 h-11 flex items-center justify-center text-base font-bold cursor-pointer border border-[#00f5d4]/40">
                             ⏮
                         </button>
 
-                        <button id="btn-play-pause" onclick="togglePlay()" class="btn-jungle bg-gradient-to-r from-[#00b4d8] via-[#0096c7] to-[#2d6a4f] text-white font-display font-bold text-base sm:text-lg px-7 py-3 flex items-center gap-2.5 cursor-pointer border-2 border-[#90e0ef]">
+                        <button id="btn-play-pause" onclick="togglePlay()" class="btn-jungle bg-gradient-to-r from-[#00b4d8] via-[#0077b6] to-[#7209b7] text-white font-display font-bold text-base sm:text-lg px-7 py-3 flex items-center gap-2.5 cursor-pointer border-2 border-[#00f5d4]">
                             <span id="play-icon">▶</span>
                             <span id="play-label">Escuchar Cuento</span>
                         </button>
 
-                        <button onclick="nextLine()" title="Siguiente escena" class="btn-jungle bg-[#1b4332] hover:bg-[#2d6a4f] text-white w-11 h-11 flex items-center justify-center text-base font-bold cursor-pointer border border-[#52b788]/40">
+                        <button onclick="nextLine()" title="Siguiente escena" class="btn-jungle bg-[#023e8a] hover:bg-[#0077b6] text-white w-11 h-11 flex items-center justify-center text-base font-bold cursor-pointer border border-[#00f5d4]/40">
                             ⏭
                         </button>
 
-                        <button onclick="stopStory()" title="Reiniciar episodio" class="btn-jungle bg-[#0b241c] hover:bg-[#1b4332] text-[#95d5b2] px-4 h-11 flex items-center justify-center text-xs font-bold cursor-pointer border border-[#52b788]/30">
+                        <button onclick="stopStory()" title="Reiniciar episodio" class="btn-jungle bg-[#091d36] hover:bg-[#023e8a] text-[#90e0ef] px-4 h-11 flex items-center justify-center text-xs font-bold cursor-pointer border border-[#00f5d4]/30">
                             ↺ Reiniciar
                         </button>
 
-                        <button id="btn-speed" onclick="cycleSpeed()" title="Velocidad de narración" class="btn-jungle bg-[#1b4332] hover:bg-[#2d6a4f] text-[#00f0ff] px-3.5 h-11 flex items-center justify-center text-xs font-extrabold cursor-pointer border border-[#00f0ff]/40">
+                        <button id="btn-speed" onclick="cycleSpeed()" title="Velocidad de narración" class="btn-jungle bg-[#023e8a] hover:bg-[#0077b6] text-[#00f5d4] px-3.5 h-11 flex items-center justify-center text-xs font-extrabold cursor-pointer border border-[#00f5d4]/40">
                             ⚡ 1.0x
                         </button>
                     </div>
@@ -273,14 +311,14 @@
         <!-- LISTA DE EPISODIOS + PREGUNTA DE CURIOSIDAD PARA EL AULA -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             
-            <!-- Selector de Episodios (2 columnas en escritorio) -->
+            <!-- Selector de Episodios -->
             <section class="lg:col-span-2 jungle-panel p-5 sm:p-6">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                        <span>🎧</span> <span>Episodios de la Temporada</span>
+                        <span>🎧</span> <span>Episodios de Bogotá Bioluminiscente</span>
                     </h3>
-                    <span class="text-xs font-bold text-[#00f0ff] bg-[#00f0ff]/10 px-3 py-1 rounded-full border border-[#00f0ff]/30">
-                        5 Historias Interactivas
+                    <span class="text-xs font-bold text-[#00f5d4] bg-[#00f5d4]/10 px-3 py-1 rounded-full border border-[#00f5d4]/30">
+                        5 Historias de Bogotá
                     </span>
                 </div>
 
@@ -290,13 +328,13 @@
             </section>
 
             <!-- Tarjeta de Pregunta Detonadora y Mini-Quiz Sonoro -->
-            <section class="jungle-panel p-5 sm:p-6 flex flex-col justify-between border-[#ffb703]/30">
+            <section class="jungle-panel p-5 sm:p-6 flex flex-col justify-between border-[#ffb703]/40">
                 <div>
                     <div class="inline-flex items-center gap-1.5 bg-[#ffb703]/15 text-[#ffb703] border border-[#ffb703]/40 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-                        <span>💡</span> <span>Desafío de Escucha Activa</span>
+                        <span>💡</span> <span>Desafío de Escucha en Bogotá</span>
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">¿Qué descubriste en el cuento?</h3>
-                    <p id="curiosity-question" class="text-xs sm:text-sm text-[#d8f3dc] leading-relaxed bg-[#061410]/85 p-3.5 rounded-2xl border border-[#52b788]/30 mb-3">
+                    <p id="curiosity-question" class="text-xs sm:text-sm text-[#caf0f8] leading-relaxed bg-[#030c1a]/85 p-3.5 rounded-2xl border border-[#00f5d4]/30 mb-3">
                         Pregunta...
                     </p>
                     <div id="quiz-options-box" class="space-y-2 mb-3"></div>
@@ -304,12 +342,12 @@
                 </div>
 
                 <div>
-                    <label for="podcast-idea" class="block text-xs font-bold text-[#00f0ff] mb-1.5">
-                        ✍️ Guarda tu propuesta creativa:
+                    <label for="podcast-idea" class="block text-xs font-bold text-[#00f5d4] mb-1.5">
+                        ✍️ Guarda tu idea para Bogotá:
                     </label>
                     <div class="flex gap-2">
-                        <input type="text" id="podcast-idea" placeholder="Mi refugio tendría..." class="flex-1 bg-[#071913] rounded-full px-3.5 py-2 text-xs sm:text-sm text-white placeholder-[#74c69d]/50 border border-[#52b788]/40 focus:outline-none focus:border-[#00f0ff]">
-                        <button onclick="savePodcastIdea()" class="btn-jungle bg-[#2d6a4f] hover:bg-[#40916c] text-white font-bold text-xs px-4 py-2 cursor-pointer border border-[#95d5b2]/40">
+                        <input type="text" id="podcast-idea" placeholder="En mi barrio diseñaría..." class="flex-1 bg-[#040d1a] rounded-full px-3.5 py-2 text-xs sm:text-sm text-white placeholder-[#90e0ef]/50 border border-[#00f5d4]/40 focus:outline-none focus:border-[#00f5d4]">
+                        <button onclick="savePodcastIdea()" class="btn-jungle bg-gradient-to-r from-[#0077b6] to-[#7209b7] text-white font-bold text-xs px-4 py-2 cursor-pointer border border-[#00f5d4]/50">
                             Guardar
                         </button>
                     </div>
@@ -321,25 +359,25 @@
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer class="max-w-5xl w-full mx-auto text-center text-xs text-[#95d5b2]/80 pt-3 pb-1 z-10">
-        Formato Transmedia: <strong>Historias Sonoras (Podcasts Infantiles)</strong> • Propuesta de <strong>Darcy Quiza y Nikol Espinosa</strong>
+    <footer class="max-w-5xl w-full mx-auto text-center text-xs text-[#90e0ef]/85 pt-3 pb-1 z-10">
+        Formato Transmedia: <strong>Historias Sonoras de Bogotá (Podcasts Infantiles)</strong> • Propuesta de <strong>Darcy Quiza y Nikol Espinosa</strong>
     </footer>
 
     <script>
         /* ==========================================================================
-           0. MOTOR DE ANIMACIÓN AMBIENTAL A PANTALLA COMPLETA (SELVA Y ONDAS)
+           0. MOTOR DE ANIMACIÓN AMBIENTAL ESTILO PANDORA (MONTAÑAS FLOTANTES Y EYWA)
            ========================================================================== */
         const bgPodCanvas = document.getElementById('bgPodcastCanvas');
         const bgPodCtx = bgPodCanvas.getContext('2d');
         let podAnimTime = 0;
 
-        const podParticles = Array.from({ length: 45 }, () => ({
+        const podParticles = Array.from({ length: 48 }, () => ({
             x: Math.random(),
             y: Math.random(),
             r: 2 + Math.random() * 4,
             speedY: 0.0004 + Math.random() * 0.0009,
             sway: Math.random() * Math.PI * 2,
-            isGlow: Math.random() > 0.45
+            color: ['#00f5d4', '#90e0ef', '#e0fbfc', '#c77dff'][Math.floor(Math.random() * 4)]
         }));
 
         function resizePodCanvas() {
@@ -355,12 +393,38 @@
             const h = bgPodCanvas.height;
             bgPodCtx.clearRect(0, 0, w, h);
 
-            // Montañas selváticas en capas con paralaje suave
-            bgPodCtx.fillStyle = 'rgba(6, 22, 17, 0.65)';
+            // Montañas flotantes estilo Pandora en el horizonte
+            [
+                { x: w * 0.14, y: h * 0.28, rx: 65, ry: 85, phase: 0 },
+                { x: w * 0.86, y: h * 0.24, rx: 75, ry: 95, phase: 1.8 }
+            ].forEach(m => {
+                const bobY = m.y + Math.sin(podAnimTime * 0.7 + m.phase) * 10;
+                bgPodCtx.save();
+                bgPodCtx.fillStyle = 'rgba(4, 18, 38, 0.72)';
+                bgPodCtx.beginPath();
+                bgPodCtx.moveTo(m.x - m.rx, bobY);
+                bgPodCtx.quadraticCurveTo(m.x, bobY - m.ry * 0.45, m.x + m.rx, bobY);
+                bgPodCtx.lineTo(m.x + m.rx * 0.35, bobY + m.ry);
+                bgPodCtx.lineTo(m.x, bobY + m.ry * 1.25);
+                bgPodCtx.lineTo(m.x - m.rx * 0.35, bobY + m.ry);
+                bgPodCtx.closePath();
+                bgPodCtx.fill();
+
+                bgPodCtx.strokeStyle = 'rgba(0, 245, 212, 0.18)';
+                bgPodCtx.lineWidth = 2;
+                bgPodCtx.beginPath();
+                bgPodCtx.moveTo(m.x - 10, bobY + m.ry * 0.6);
+                bgPodCtx.lineTo(m.x - 10, bobY + m.ry * 1.8);
+                bgPodCtx.stroke();
+                bgPodCtx.restore();
+            });
+
+            // Siluetas de los Cerros de Bogotá en capas
+            bgPodCtx.fillStyle = 'rgba(2, 10, 24, 0.68)';
             bgPodCtx.beginPath();
             bgPodCtx.moveTo(0, h);
-            bgPodCtx.lineTo(0, h * 0.65);
-            bgPodCtx.quadraticCurveTo(w * 0.3, h * 0.42, w * 0.55, h * 0.64);
+            bgPodCtx.lineTo(0, h * 0.66);
+            bgPodCtx.quadraticCurveTo(w * 0.3, h * 0.44, w * 0.55, h * 0.65);
             bgPodCtx.quadraticCurveTo(w * 0.8, h * 0.46, w, h * 0.6);
             bgPodCtx.lineTo(w, h);
             bgPodCtx.closePath();
@@ -371,8 +435,8 @@
                 for (let i = 0; i < 3; i++) {
                     const pulse = ((podAnimTime * 0.6 + i * 0.33) % 1);
                     bgPodCtx.save();
-                    bgPodCtx.strokeStyle = `rgba(0, 240, 255, ${(1 - pulse) * 0.16})`;
-                    bgPodCtx.lineWidth = 2;
+                    bgPodCtx.strokeStyle = `rgba(0, 245, 212, ${(1 - pulse) * 0.22})`;
+                    bgPodCtx.lineWidth = 2.2;
                     bgPodCtx.beginPath();
                     bgPodCtx.arc(w * 0.25, h * 0.35, 60 + pulse * 260, 0, Math.PI * 2);
                     bgPodCtx.stroke();
@@ -380,29 +444,21 @@
                 }
             }
 
-            // Luciérnagas y esporas luminosas flotantes
+            // Semillas sagradas de Eywa (Atokirina) flotando hacia arriba
             podParticles.forEach(p => {
                 p.y = (p.y - p.speedY + 1) % 1;
                 const px = (p.x + Math.sin(podAnimTime * 0.9 + p.sway) * 0.025) * w;
                 const py = p.y * h;
-                const alpha = 0.25 + 0.65 * Math.abs(Math.sin(podAnimTime * 1.5 + p.sway));
+                const alpha = 0.3 + 0.65 * Math.abs(Math.sin(podAnimTime * 1.5 + p.sway));
 
                 bgPodCtx.save();
-                if (p.isGlow) {
-                    bgPodCtx.fillStyle = `rgba(0, 240, 255, ${alpha})`;
-                    bgPodCtx.shadowColor = '#00f0ff';
-                    bgPodCtx.shadowBlur = 10;
-                    bgPodCtx.beginPath();
-                    bgPodCtx.arc(px, py, p.r * 0.7, 0, Math.PI * 2);
-                    bgPodCtx.fill();
-                } else {
-                    bgPodCtx.fillStyle = `rgba(82, 183, 136, ${alpha * 0.7})`;
-                    bgPodCtx.translate(px, py);
-                    bgPodCtx.rotate(Math.sin(podAnimTime + p.sway) * 0.7);
-                    bgPodCtx.beginPath();
-                    bgPodCtx.ellipse(0, 0, p.r * 1.8, p.r * 0.8, 0, 0, Math.PI * 2);
-                    bgPodCtx.fill();
-                }
+                bgPodCtx.fillStyle = p.color;
+                bgPodCtx.shadowColor = '#00f5d4';
+                bgPodCtx.shadowBlur = 10;
+                bgPodCtx.globalAlpha = alpha;
+                bgPodCtx.beginPath();
+                bgPodCtx.arc(px, py, p.r * 0.55, 0, Math.PI * 2);
+                bgPodCtx.fill();
                 bgPodCtx.restore();
             });
 
@@ -411,56 +467,71 @@
         requestAnimationFrame(animatePodcastBackground);
 
         /* ==========================================================================
-           1. ILUSTRACIONES VECTORIALES DE LOS PERSONAJES DEL PODCAST
+           1. ILUSTRACIONES VECTORIALES DE LOS PERSONAJES DE PANDORA / BOGOTÁ
            ========================================================================== */
         const CHARACTER_ART = {
-            guardian: `<svg viewBox="0 0 220 220" class="w-full h-full">
+            guardian: `<svg viewBox="0 0 240 240" class="w-full h-full">
                 <defs>
-                    <radialGradient id="podAura" cx="50%" cy="40%" r="50%">
-                        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45"/>
-                        <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+                    <radialGradient id="podNaviAura" cx="50%" cy="45%" r="50%">
+                        <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.55"/>
+                        <stop offset="60%" stop-color="#7209b7" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#03045e" stop-opacity="0"/>
                     </radialGradient>
                 </defs>
-                <circle cx="110" cy="105" r="92" fill="url(#podAura)"/>
-                <g transform="translate(132, 72) rotate(-18)">
-                    <path d="M0,25 L58,-15 L45,18 L62,15 L36,36 L48,40 L12,48 Z" fill="#778da9" stroke="#0d131a" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="120" cy="118" r="105" fill="url(#podNaviAura)"/>
+                <g stroke="#060b19" stroke-width="7" stroke-linecap="round" fill="none">
+                    <path d="M74,64 C56,95 52,145 58,205"/>
+                    <path d="M166,64 C184,95 188,145 182,205"/>
                 </g>
-                <path d="M62,102 L34,126 L48,144 L76,125 L82,155 L132,155 L144,132 L182,138 L188,112 L144,102 Z" fill="#1b263b" stroke="#090d14" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M64,95 C60,52 82,36 110,36 C138,36 158,52 154,95 C144,108 74,108 64,95 Z" fill="#1b263b" stroke="#090d14" stroke-width="4"/>
-                <ellipse cx="110" cy="82" rx="32" ry="22" fill="#04080f"/>
-                <ellipse cx="97" cy="81" rx="8.5" ry="6" fill="#00f0ff"/>
-                <ellipse cx="123" cy="81" rx="8.5" ry="6" fill="#00f0ff"/>
-                <path d="M72,96 Q110,114 148,96 L142,122 Q110,136 78,122 Z" fill="#8a5a44" stroke="#2b1708" stroke-width="3.5"/>
-                <ellipse cx="110" cy="24" rx="44" ry="11" transform="rotate(-6 110 24)" fill="none" stroke="#00f0ff" stroke-width="6.5"/>
+                <path d="M84,174 Q120,192 156,174 L168,218 Q120,232 72,218 Z" fill="#590d22"/>
+                <path d="M72,92 L36,72 L68,112 Z" fill="#0096c7"/>
+                <path d="M168,92 L204,72 L172,112 Z" fill="#0096c7"/>
+                <path d="M62,112 Q52,145 56,178 Q64,152 65,114 Z" fill="#e63946"/>
+                <path d="M65,114 Q60,152 66,186 Q72,155 68,114 Z" fill="#ffb703"/>
+                <path d="M70,84 C70,42 170,42 170,84 C170,126 146,162 120,164 C94,162 70,126 70,84 Z" fill="#0096c7" stroke="#023e8a" stroke-width="2.5"/>
+                <path d="M72,72 Q96,48 120,52 Q144,48 168,72 C164,42 142,32 120,32 C98,32 76,42 72,72 Z" fill="#080d1a"/>
+                <ellipse cx="97" cy="96" rx="8.5" ry="6.2" fill="#ffb703"/>
+                <ellipse cx="143" cy="96" rx="8.5" ry="6.2" fill="#ffb703"/>
+                <circle cx="97" cy="96" r="3.4" fill="#03045e"/>
+                <circle cx="143" cy="96" r="3.4" fill="#03045e"/>
+                <circle cx="94.5" cy="94" r="1.8" fill="#ffffff"/>
+                <circle cx="140.5" cy="94" r="1.8" fill="#ffffff"/>
+                <g fill="#e0fbfc">
+                    <circle cx="120" cy="64" r="2"/>
+                    <circle cx="114" cy="72" r="1.6"/>
+                    <circle cx="126" cy="72" r="1.6"/>
+                    <circle cx="92" cy="110" r="1.8"/>
+                    <circle cx="148" cy="110" r="1.8"/>
+                </g>
             </svg>`,
             jaguar: `<svg viewBox="0 0 120 120" class="w-full h-full">
-                <circle cx="60" cy="60" r="52" fill="#1b4332"/>
+                <circle cx="60" cy="60" r="52" fill="#3c096c"/>
                 <path d="M26,38 L22,16 L46,28 Z" fill="#e09f3e"/>
                 <path d="M94,38 L98,16 L74,28 Z" fill="#e09f3e"/>
                 <ellipse cx="60" cy="64" rx="36" ry="31" fill="#f4a261"/>
-                <ellipse cx="47" cy="58" rx="6" ry="4.5" fill="#00f0ff"/>
-                <ellipse cx="73" cy="58" rx="6" ry="4.5" fill="#00f0ff"/>
+                <ellipse cx="47" cy="58" rx="6" ry="4.5" fill="#00f5d4"/>
+                <ellipse cx="73" cy="58" rx="6" ry="4.5" fill="#00f5d4"/>
                 <path d="M52,72 L68,72 L60,79 Z" fill="#582f0e"/>
                 <path d="M45,84 Q60,93 75,84" fill="none" stroke="#582f0e" stroke-width="3.5" stroke-linecap="round"/>
             </svg>`,
             frog: `<svg viewBox="0 0 120 120" class="w-full h-full">
-                <circle cx="60" cy="60" r="52" fill="#0b3954"/>
-                <circle cx="40" cy="38" r="13" fill="#2ec4b6"/>
-                <circle cx="80" cy="38" r="13" fill="#2ec4b6"/>
-                <circle cx="40" cy="38" r="6.5" fill="#00f0ff"/>
-                <circle cx="80" cy="38" r="6.5" fill="#00f0ff"/>
-                <ellipse cx="60" cy="68" rx="38" ry="26" fill="#2ec4b6"/>
-                <ellipse cx="60" cy="77" rx="26" ry="13" fill="#cbf3f0"/>
-                <path d="M38,65 Q60,78 82,65" fill="none" stroke="#0b3954" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="60" cy="60" r="52" fill="#023e8a"/>
+                <circle cx="40" cy="38" r="13" fill="#48cae4"/>
+                <circle cx="80" cy="38" r="13" fill="#48cae4"/>
+                <circle cx="40" cy="38" r="6.5" fill="#ffb703"/>
+                <circle cx="80" cy="38" r="6.5" fill="#ffb703"/>
+                <ellipse cx="60" cy="68" rx="38" ry="26" fill="#48cae4"/>
+                <ellipse cx="60" cy="77" rx="26" ry="13" fill="#caf0f8"/>
+                <path d="M38,65 Q60,78 82,65" fill="none" stroke="#03045e" stroke-width="4" stroke-linecap="round"/>
             </svg>`,
             sloth: `<svg viewBox="0 0 120 120" class="w-full h-full">
-                <circle cx="60" cy="60" r="52" fill="#2b2d42"/>
+                <circle cx="60" cy="60" r="52" fill="#240046"/>
                 <circle cx="60" cy="64" r="34" fill="#a98467"/>
                 <ellipse cx="60" cy="66" rx="26" ry="22" fill="#f0ead2"/>
                 <ellipse cx="47" cy="59" rx="8" ry="6" transform="rotate(-15 47 59)" fill="#6c584c"/>
                 <ellipse cx="73" cy="59" rx="8" ry="6" transform="rotate(15 73 59)" fill="#6c584c"/>
-                <circle cx="47" cy="59" r="3.5" fill="#00f0ff"/>
-                <circle cx="73" cy="59" r="3.5" fill="#00f0ff"/>
+                <circle cx="47" cy="59" r="3.5" fill="#00f5d4"/>
+                <circle cx="73" cy="59" r="3.5" fill="#00f5d4"/>
                 <path d="M49,77 Q60,86 71,77" fill="none" stroke="#3d2c2e" stroke-width="3.5" stroke-linecap="round"/>
             </svg>`,
             axolotl: `<svg viewBox="0 0 120 120" class="w-full h-full">
@@ -468,8 +539,8 @@
                 <path d="M26,43 L12,34 M24,58 L10,55 M26,72 L14,79" stroke="#ff70a6" stroke-width="4.5" stroke-linecap="round"/>
                 <path d="M94,43 L108,34 M96,58 L110,55 M94,72 L106,79" stroke="#ff70a6" stroke-width="4.5" stroke-linecap="round"/>
                 <ellipse cx="60" cy="65" rx="34" ry="26" fill="#ff9ebb"/>
-                <circle cx="46" cy="60" r="5.5" fill="#00f0ff"/>
-                <circle cx="74" cy="60" r="5.5" fill="#00f0ff"/>
+                <circle cx="46" cy="60" r="5.5" fill="#00f5d4"/>
+                <circle cx="74" cy="60" r="5.5" fill="#00f5d4"/>
                 <path d="M50,74 Q60,81 70,74" fill="none" stroke="#c9184a" stroke-width="3" stroke-linecap="round"/>
             </svg>`,
             owl: `<svg viewBox="0 0 120 120" class="w-full h-full">
@@ -477,254 +548,254 @@
                 <path d="M28,26 L45,40 L75,40 L92,26 L90,94 L30,94 Z" fill="#5a189a"/>
                 <circle cx="46" cy="58" r="14" fill="#e0aaff"/>
                 <circle cx="74" cy="58" r="14" fill="#e0aaff"/>
-                <circle cx="46" cy="58" r="7" fill="#00f0ff"/>
-                <circle cx="74" cy="58" r="7" fill="#00f0ff"/>
+                <circle cx="46" cy="58" r="7" fill="#00f5d4"/>
+                <circle cx="74" cy="58" r="7" fill="#00f5d4"/>
                 <path d="M55,67 L65,67 L60,78 Z" fill="#ffb703"/>
             </svg>`
         };
 
         /* ==========================================================================
-           2. GUIONES DE LOS 5 EPISODIOS INFANTILES (BASADOS EN LA PROPUESTA EMC)
+           2. GUIONES DE LOS 5 EPISODIOS SITUADOS EN BOGOTÁ (ESTILO PANDORA)
            ========================================================================== */
         const EPISODES = [
             {
                 id: 1,
                 number: "Episodio 01",
-                title: "El Secreto de los Árboles que Conversan",
-                theme: "Cuidado del Planeta y Cooperación",
+                title: "El Secreto de los Cerros Orientales",
+                theme: "Cerros Orientales & Quebrada La Vieja",
                 duration: "1 min 30 s",
                 art: "guardian",
-                description: "El Guardián Luminoso y Balam el Jaguar descubren cómo las raíces de la selva comparten agua y nutrientes para construir comunidades solidarias.",
-                curiosityQuestion: "Según Balam y el Guardián, ¿cómo se ayudan los árboles bajo la tierra?",
+                description: "Nuestra Guardiana Na'vi y Balam recorren los senderos bioluminiscentes de los Cerros Orientales de Bogotá para descubrir cómo las raíces protegen nuestras quebradas.",
+                curiosityQuestion: "Según Balam y nuestra Guardiana Na'vi, ¿cómo se ayudan los árboles en los Cerros Orientales de Bogotá?",
                 quizOptions: [
-                    { text: "Comparten agua y nutrientes a través de sus raíces entrelazadas.", correct: true },
+                    { text: "Comparten agua y nutrientes a través de sus raíces para cuidar las quebradas de Bogotá.", correct: true },
                     { text: "Compiten solos para quitarle toda la sombra a los árboles pequeños.", correct: false }
                 ],
                 script: [
                     {
-                        speaker: "💠 Guardián Luminoso",
+                        speaker: "💠 Neyra, Guardiana Na'vi de Bogotá",
                         avatar: "guardian",
                         pitch: 1.15,
                         rate: 0.96,
-                        text: "¡Hola, exploradores y exploradoras! Soy el Guardián del Dosel. Hoy caminamos bajo los árboles gigantes de la selva bioluminiscente."
+                        text: "¡Hola, exploradores de Bogotá! Soy Neyra. Hoy caminamos bajo los bosques de niebla bioluminiscentes de los Cerros Orientales."
                     },
                     {
-                        speaker: "🐆 Balam, Guardián del Bosque",
+                        speaker: "🐆 Balam, Guardián de Quebrada La Vieja",
                         avatar: "jaguar",
                         pitch: 0.85,
                         rate: 0.94,
-                        text: "Escuchen con atención el viento entre las hojas. ¿Sabían que debajo de nuestros pies, las raíces de todos los árboles se dan la mano?"
+                        text: "Escuchen el sonido del agua bajando desde Monserrate y Guadalupe. Debajo de nuestros pies, las raíces de los árboles nativos se dan la mano."
                     },
                     {
-                        speaker: "💠 Guardián Luminoso",
+                        speaker: "💠 Neyra, Guardiana Na'vi de Bogotá",
                         avatar: "guardian",
                         pitch: 1.15,
                         rate: 0.96,
-                        text: "¡Es verdad! Cuando un árbol pequeño necesita agua o luz, los árboles más grandes comparten sus nutrientes a través de la tierra."
+                        text: "¡Es verdad! Cuando un árbol joven necesita fuerza, los árboles mayores comparten agua y nutrientes a través de la tierra."
                     },
                     {
-                        speaker: "🐆 Balam, Guardián del Bosque",
+                        speaker: "🐆 Balam, Guardián de Quebrada La Vieja",
                         avatar: "jaguar",
                         pitch: 0.85,
                         rate: 0.94,
-                        text: "Así también deberíamos diseñar nuestras escuelas y parques: espacios abiertos donde nadie quede excluido y todos aprendamos en equipo."
+                        text: "Así también diseñamos las escuelas y parques de Bogotá: senderos elevados y espacios abiertos donde nadie quede excluido."
                     },
                     {
-                        speaker: "✨ Misión Sonora",
+                        speaker: "✨ Misión en Bogotá",
                         avatar: "guardian",
                         pitch: 1.05,
                         rate: 0.95,
-                        text: "Ahora te toca a ti imaginar: ¿qué materiales naturales usarías para construir un refugio donde todos tus amigos puedan jugar y crear?"
+                        text: "Ahora imagina: ¿qué materiales naturales usarías para construir un mirador comunitario en los Cerros Orientales?"
                     }
                 ]
             },
             {
                 id: 2,
                 number: "Episodio 02",
-                title: "La Canción del Río Cristalino",
-                theme: "Empatía, Agua y Diseño Sensorial",
+                title: "La Canción del Humedal Córdoba",
+                theme: "Humedal Córdoba y Juan Amarillo",
                 duration: "1 min 25 s",
                 art: "frog",
-                description: "Naiara la Rana de Cristal nos enseña cómo el agua de lluvia viaja por las hojas y cómo podemos diseñar jardines vivos a escala de los niños.",
-                curiosityQuestion: "¿Qué idea biomimética propone Naiara para aprovechar la lluvia en nuestras escuelas?",
+                description: "Naiara la Rana Sabanera nos enseña cómo los humedales de Bogotá son esponjas mágicas que protegen la ciudad y reciben a las aves migratorias.",
+                curiosityQuestion: "¿Qué idea propone Naiara para ayudar al Humedal Córdoba desde los barrios vecinos de Bogotá?",
                 quizOptions: [
-                    { text: "Diseñar techos con forma de hoja que recolecten agua para huertas a escala infantil.", correct: true },
-                    { text: "Cubrir toda la tierra con cemento para que las plantas no reciban lluvia.", correct: false }
+                    { text: "Diseñar techos verdes y canaletas con forma de hoja que lleven el agua lluvia a jardines filtrantes.", correct: true },
+                    { text: "Pavimentar todo el borde del humedal para hacer parqueaderos.", correct: false }
                 ],
                 script: [
                     {
-                        speaker: "🐸 Naiara, Guardiana del Río",
+                        speaker: "🐸 Naiara, Rana del Humedal Córdoba",
                         avatar: "frog",
                         pitch: 1.32,
                         rate: 0.98,
-                        text: "¡Croac, croac! Bienvenidos a la orilla del río azul. Escuchen cómo cantan las gotas de lluvia cuando resbalan sobre las hojas anchas."
+                        text: "¡Croac, croac! Bienvenidos a los espejos de agua bioluminiscentes del Humedal Córdoba y Juan Amarillo, en el corazón de Bogotá."
                     },
                     {
-                        speaker: "💠 Guardián Luminoso",
+                        speaker: "💠 Neyra, Guardiana Na'vi de Bogotá",
                         avatar: "guardian",
                         pitch: 1.12,
                         rate: 0.96,
-                        text: "¡Qué sonido tan tranquilo, Naiara! Las hojas de la selva tienen canales perfectos para llevar el agua justo hasta las flores que tienen sed."
+                        text: "¡Qué paz se siente aquí, Naiara! Cuando llueve fuerte sobre Bogotá, los humedales absorben el agua como grandes esponjas vivas."
                     },
                     {
-                        speaker: "🐸 Naiara, Guardiana del Río",
+                        speaker: "🐸 Naiara, Rana del Humedal Córdoba",
                         avatar: "frog",
                         pitch: 1.32,
                         rate: 0.98,
-                        text: "Los Arquitectos del Futuro pueden imitar a la naturaleza. Si diseñamos techos con forma de hoja, ¡podemos guardar agua limpia para nuestras huertas!"
+                        text: "Los Arquitectos del Futuro de Bogotá pueden imitar las hojas: ¡crear techos verdes y observatorios de bambú a la altura de los niños!"
                     },
                     {
-                        speaker: "💠 Guardián Luminoso",
+                        speaker: "💠 Neyra, Guardiana Na'vi de Bogotá",
                         avatar: "guardian",
                         pitch: 1.15,
                         rate: 0.98,
-                        text: "¡Y poner bancales bajitos a la altura de las manos de los niños, para que puedan sembrar, oler las plantas y observar las mariposas!"
+                        text: "¡Así podremos observar a las tinguas azules y a las aves viajeras sin asustarlas ni contaminar su hogar!"
                     },
                     {
-                        speaker: "✨ Misión Sonora",
+                        speaker: "✨ Misión en Bogotá",
                         avatar: "frog",
                         pitch: 1.05,
                         rate: 0.95,
-                        text: "Cierra los ojos un segundo e imagina el sonido del agua. ¿Qué plantas sembrarías en tu jardín comunitario?"
+                        text: "Cierra los ojos e imagina el canto de las aves del humedal. ¿Cómo cuidarías el agua en tu barrio?"
                     }
                 ]
             },
             {
                 id: 3,
                 number: "Episodio 03",
-                title: "El Círculo de Palabra en las Nubes",
-                theme: "Amistad, Libertad y Participación Infantil",
+                title: "Los Frailejones de Cristal de Sumapaz",
+                theme: "Páramo de Sumapaz (Localidad 20)",
                 duration: "1 min 35 s",
                 art: "sloth",
-                description: "En lo alto de los puentes colgantes, Pachamama el Perezoso nos cuenta por qué escuchar las ideas de cada niño transforma cualquier lugar.",
-                curiosityQuestion: "Para Pachamama, ¿cuál es la herramienta más importante de un Arquitecto del Futuro?",
+                description: "En la localidad 20 de Bogotá, Pachamama nos muestra el páramo más grande del mundo, donde los frailejones atrapan la neblina para darnos agua pura.",
+                curiosityQuestion: "¿Por qué son tan valiosos los frailejones del Páramo de Sumapaz para Bogotá?",
                 quizOptions: [
-                    { text: "La palabra compartida en círculo donde cada niña y niño es escuchado.", correct: true },
-                    { text: "Construir muros altos para que nadie opine sobre el parque.", correct: false }
+                    { text: "Porque atrapan la neblina gota a gota y fabrican el agua pura que bebemos en Bogotá.", correct: true },
+                    { text: "Porque crecen en un solo día y se pueden arrancar para hacer fogatas.", correct: false }
                 ],
                 script: [
                     {
-                        speaker: "🦥 Pachamama, Guardián de las Copas",
+                        speaker: "🦥 Pachamama, Guardián de Sumapaz",
                         avatar: "sloth",
                         pitch: 0.9,
                         rate: 0.88,
-                        text: "Hoooola, pequeños arquitectos... Suban despacio por el puente de madera hasta esta hamaca tejida entre las nubes."
+                        text: "Hoooola, pequeños exploradores... Suban despacio hasta el Páramo de Sumapaz, en lo más alto de Bogotá."
                     },
                     {
-                        speaker: "💠 Guardián Luminoso",
+                        speaker: "💠 Neyra, Guardiana Na'vi de Bogotá",
                         avatar: "guardian",
                         pitch: 1.15,
                         rate: 0.96,
-                        text: "Desde aquí arriba se ve toda la selva. Pero dime, Pachamama, ¿cuál es la herramienta más importante para construir un mundo mejor?"
+                        text: "¡Mira cómo brillan las gotas de rocío sobre las hojas peludas de los frailejones, parecen estrellas de Pandora!"
                     },
                     {
-                        speaker: "🦥 Pachamama, Guardián de las Copas",
+                        speaker: "🦥 Pachamama, Guardián de Sumapaz",
                         avatar: "sloth",
                         pitch: 0.9,
                         rate: 0.88,
-                        text: "No es un martillo ni un ladrillo... ¡Es la palabra compartida! Cuando nos sentamos en círculo, cada niña y cada niño tiene una idea valiosa."
+                        text: "Cada frailejón crece apenas un centímetro al año y atrapa la neblina para fabricar el agua que llega a todos los hogares de Bogotá."
                     },
                     {
-                        speaker: "🦉 Ixchel, Sabia Nocturna",
+                        speaker: "🦉 Ixchel, Vigía de las Lagunas",
                         avatar: "owl",
                         pitch: 1.05,
                         rate: 0.95,
-                        text: "Cuando los adultos y los niños diseñan juntos, los espacios dejan de ser aburridos y se convierten en lugares llenos de imaginación y libertad."
+                        text: "Por eso construimos pasarelas de madera y atrapanieblas: para aprender del páramo sin pisar su delicado colchón de musgo."
                     },
                     {
-                        speaker: "✨ Misión Sonora",
+                        speaker: "✨ Misión en Bogotá",
                         avatar: "sloth",
                         pitch: 1.05,
                         rate: 0.95,
-                        text: "¡Excelente! Ahora reflexiona con tu grupo: ¿qué rincón de tu colegio transformarían juntos?"
+                        text: "Reflexiona con tus compañeros: ¿cómo podemos ahorrar y honrar el agua que nace en Sumapaz?"
                     }
                 ]
             },
             {
                 id: 4,
                 number: "Episodio 04",
-                title: "El Eco Mágico de las Grutas de Cristal",
-                theme: "Acústica Natural, Memoria y Respeto",
+                title: "El Eco del Salto del Tequendama",
+                theme: "Río Bogotá y Salto del Tequendama",
                 duration: "1 min 28 s",
                 art: "axolotl",
-                description: "Xolotl el Ajolote nos guía por las cavernas subterráneas para descubrir cómo caminar con cuidado y crear música con gotas de agua.",
-                curiosityQuestion: "¿Cómo propone Xolotl recorrer las grutas subterráneas sin dañar su ecosistema?",
+                description: "Xolotl nos guía por las grutas cristalinas del Salto del Tequendama para escuchar la memoria del Río Bogotá y soñar su recuperación.",
+                curiosityQuestion: "¿Cómo podemos ayudar desde nuestros barrios a sanar el Río Bogotá?",
                 quizOptions: [
-                    { text: "Usando pasarelas elevadas de madera y escuchando con respeto.", correct: true },
-                    { text: "Metiendo excavadoras pesadas dentro de las cavernas.", correct: false }
+                    { text: "Separando residuos, creando humedales artificiales y no arrojando plásticos ni aceite.", correct: true },
+                    { text: "Tirando basuras a las alcantarillas creyendo que desaparecen solas.", correct: false }
                 ],
                 script: [
                     {
-                        speaker: "🦎 Xolotl, Guardián de las Aguas Ocultas",
+                        speaker: "🦎 Xolotl, Guardián del Río Bogotá",
                         avatar: "axolotl",
                         pitch: 1.25,
                         rate: 0.96,
-                        text: "¡Bienvenidos a las grutas de cristal! Aquí abajo brillan los minerales y viven criaturas muy delicadas que cuidan el agua subterránea."
+                        text: "¡Bienvenidos a las grutas luminosas del Salto del Tequendama! Aquí el Río Bogotá cae como una cascada gigante llena de historia."
                     },
                     {
-                        speaker: "💠 Guardián Luminoso",
+                        speaker: "💠 Neyra, Guardiana Na'vi de Bogotá",
                         avatar: "guardian",
                         pitch: 1.15,
                         rate: 0.96,
-                        text: "¡Mira cómo el eco repite nuestras voces como si la montaña cantara con nosotros!"
+                        text: "Todo el agua de las quebradas de nuestra ciudad viaja hasta aquí, Xolotl. ¡Si cuidamos nuestros barrios, el río vuelve a brillar!"
                     },
                     {
-                        speaker: "🦎 Xolotl, Guardián de las Aguas Ocultas",
+                        speaker: "🦎 Xolotl, Guardián del Río Bogotá",
                         avatar: "axolotl",
                         pitch: 1.25,
                         rate: 0.96,
-                        text: "Para explorar sin pisar el suelo húmedo, construimos pasarelas elevadas de madera. Así aprendemos observando con respeto."
+                        text: "¡Exacto! Cuando los niños separan residuos y crean jardines de lluvia en sus colegios, el agua llega limpia hasta el Salto."
                     },
                     {
-                        speaker: "✨ Misión Sonora",
+                        speaker: "✨ Misión en Bogotá",
                         avatar: "axolotl",
                         pitch: 1.05,
                         rate: 0.95,
-                        text: "Imagina que grabas un cuento con sonidos de agua, viento y pasos sobre madera. ¿De qué trataría tu historia?"
+                        text: "Imagina grabar un paisaje sonoro junto a la cascada. ¿Qué mensaje le darías al Río Bogotá?"
                     }
                 ]
             },
             {
                 id: 5,
                 number: "Episodio 05",
-                title: "La Plaza Viva de la Infancia",
-                theme: "Juego Libre y Creación Colectiva",
+                title: "La Plaza Viva del Parque Simón Bolívar",
+                theme: "Parque Simón Bolívar & Barrios Vivos",
                 duration: "1 min 40 s",
                 art: "owl",
-                description: "Todos los guardianes de la selva se reúnen en el Templo Vivo para celebrar el poder de la imaginación infantil.",
-                curiosityQuestion: "¿Qué materiales recomienda Ixchel para el taller de construcción libre?",
+                description: "Todos los guardianes de Bogotá se reúnen en el corazón verde de la ciudad para celebrar el juego libre y la arquitectura participativa.",
+                curiosityQuestion: "¿Qué materiales recomienda Ixchel para el taller de construcción libre en el Parque Simón Bolívar?",
                 quizOptions: [
-                    { text: "Madera pulida, cuerdas, telas y arcilla que los niños puedan transformar.", correct: true },
-                    { text: "Objetos rígidos pegados al suelo que nadie pueda mover.", correct: false }
+                    { text: "Bloques de madera pulida, cuerdas, telas de colores y cartón reciclado.", correct: true },
+                    { text: "Juegos metálicos rígidos soldados al piso donde nada se puede transformar.", correct: false }
                 ],
                 script: [
                     {
-                        speaker: "🦉 Ixchel, Sabia Nocturna",
+                        speaker: "🦉 Ixchel, Sabia de la Sabana",
                         avatar: "owl",
                         pitch: 1.08,
                         rate: 0.95,
-                        text: "Hemos llegado al corazón de la selva: la Plaza Viva donde las ideas de todos los exploradores cobran forma."
+                        text: "Hemos llegado al corazón verde de Bogotá: el Parque Simón Bolívar, donde las ideas de las 20 localidades se encuentran."
                     },
                     {
-                        speaker: "🐆 Balam, Guardián del Bosque",
+                        speaker: "🐆 Balam, Guardián de los Cerros",
                         avatar: "jaguar",
                         pitch: 0.85,
                         rate: 0.94,
-                        text: "Aquí no hay instrucciones rígidas. Con madera pulida, cuerdas, telas de colores y arcilla, cada niño inventa su propio mundo."
+                        text: "Aquí no hay instrucciones rígidas. Con madera pulida, cuerdas, telas de colores y cartón reciclado, cada niño inventa su propio refugio."
                     },
                     {
-                        speaker: "💠 Guardián Luminoso",
+                        speaker: "💠 Neyra, Guardiana Na'vi de Bogotá",
                         avatar: "guardian",
                         pitch: 1.15,
                         rate: 0.96,
-                        text: "Porque ser un Arquitecto del Futuro significa creer que nuestras manos y nuestra empatía pueden mejorar el lugar donde vivimos."
+                        text: "Porque ser un Arquitecto del Futuro en Bogotá significa creer que nuestra imaginación y empatía pueden transformar nuestra ciudad."
                     },
                     {
                         speaker: "✨ Misión Final",
                         avatar: "owl",
                         pitch: 1.05,
                         rate: 0.95,
-                        text: "¡Ahora entra al videojuego pulsando 'Ir al Videojuego' y pon a prueba todo lo que has aprendido en los 5 ecosistemas!"
+                        text: "¡Ahora pulsa 'Ir al Videojuego' y recorre los 5 tesoros bioluminiscentes de Bogotá!"
                     }
                 ]
             }
