@@ -10,19 +10,19 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
-            --jungle-deep: #140824;
-            --jungle-mid: #24103d;
-            --jungle-emerald: #5a189a;
-            --cyan-glow: #ff70a6;
-            --amber-warm: #ffd166;
-            --terracotta-warm: #ff4d8d;
-            --mint-soft: #e0aaff;
+            --jungle-deep: #040d1a;
+            --jungle-mid: #091d36;
+            --jungle-emerald: #0077b6;
+            --cyan-glow: #00f5d4;
+            --amber-warm: #ffb703;
+            --terracotta-warm: #9b5de5;
+            --mint-soft: #90e0ef;
         }
 
         body {
             font-family: 'Nunito', sans-serif;
-            background: radial-gradient(circle at 50% 0%, #3c096c 0%, #1d0936 52%, #0c0417 100%);
-            color: #fdf4ff;
+            background: radial-gradient(circle at 50% 0%, #0d2b4e 0%, #061529 52%, #020812 100%);
+            color: #e0fbfc;
             overflow-x: hidden;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -32,64 +32,30 @@
             font-family: 'Fredoka', sans-serif;
         }
 
-        /* Tarjetas con acabado de cristal esmerilado amatista y brillo rosa neón */
+        /* Tarjetas con acabado de cristal bioluminiscente estilo Pandora */
         .jungle-panel {
-            background: linear-gradient(145deg, rgba(45, 16, 78, 0.86), rgba(18, 6, 34, 0.94));
+            background: linear-gradient(145deg, rgba(10, 32, 60, 0.86), rgba(4, 14, 28, 0.94));
             backdrop-filter: blur(14px);
-            border: 2px solid rgba(244, 143, 177, 0.32);
-            box-shadow: 0 20px 45px rgba(8, 2, 18, 0.65), inset 0 1px 1px rgba(255, 182, 217, 0.2);
+            border: 2px solid rgba(0, 245, 212, 0.32);
+            box-shadow: 0 20px 45px rgba(2, 8, 18, 0.72), inset 0 1px 1px rgba(144, 224, 239, 0.22);
             border-radius: 28px;
         }
 
-        /* Botones táctiles 3D con brillo rosa-violeta bioluminiscente */
+        /* Botones táctiles 3D con brillo cian-zafiro bioluminiscente */
         .btn-jungle {
             transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 6px 0 rgba(12, 3, 24, 0.8), 0 0 18px rgba(255, 112, 166, 0.28);
+            box-shadow: 0 6px 0 rgba(2, 10, 20, 0.85), 0 0 18px rgba(0, 245, 212, 0.28);
             border-radius: 9999px;
         }
 
         .btn-jungle:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 0 rgba(12, 3, 24, 0.8), 0 0 28px rgba(255, 112, 166, 0.5);
-        }
-
-        body {
-            font-family: 'Nunito', sans-serif;
-            background: radial-gradient(circle at 50% 0%, #184e3b 0%, #0b241c 55%, #05120e 100%);
-            color: #f1faee;
-            overflow-x: hidden;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        h1, h2, h3, .font-display {
-            font-family: 'Fredoka', sans-serif;
-        }
-
-        /* Tarjetas con acabado de cristal esmerilado selvático y relieve realista */
-        .jungle-panel {
-            background: linear-gradient(145deg, rgba(18, 53, 42, 0.88), rgba(9, 28, 22, 0.94));
-            backdrop-filter: blur(12px);
-            border: 2px solid rgba(149, 213, 178, 0.28);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-            border-radius: 28px;
-        }
-
-        /* Botones táctiles 3D con brillo bioluminiscente */
-        .btn-jungle {
-            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 6px 0 rgba(4, 15, 11, 0.7), 0 0 18px rgba(0, 240, 255, 0.18);
-            border-radius: 9999px;
-        }
-
-        .btn-jungle:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 0 rgba(4, 15, 11, 0.7), 0 0 25px rgba(0, 240, 255, 0.35);
+            box-shadow: 0 8px 0 rgba(2, 10, 20, 0.85), 0 0 28px rgba(0, 245, 212, 0.52);
         }
 
         .btn-jungle:active {
             transform: translateY(4px);
-            box-shadow: 0 2px 0 rgba(4, 15, 11, 0.7);
+            box-shadow: 0 2px 0 rgba(2, 10, 20, 0.85);
         }
 
         @keyframes floatHero {
@@ -99,7 +65,7 @@
 
         .animate-hero {
             animation: floatHero 4s ease-in-out infinite;
-            filter: drop-shadow(0 12px 24px rgba(0, 240, 255, 0.35));
+            filter: drop-shadow(0 12px 26px rgba(0, 245, 212, 0.42));
         }
 
         @keyframes popIn {
@@ -115,7 +81,7 @@
             display: block;
             border-radius: 22px;
             touch-action: none;
-            box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.85), 0 12px 35px rgba(0, 0, 0, 0.65);
+            box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.88), 0 12px 35px rgba(0, 0, 0, 0.7);
         }
 
         /* Animación de transición cinematográfica entre niveles */
@@ -124,7 +90,7 @@
             100% { background-position: -200% 0; }
         }
         .progress-shimmer {
-            background: linear-gradient(90deg, #ff4d8d, #e0aaff, #00f0ff, #ff4d8d);
+            background: linear-gradient(90deg, #00f5d4, #00bbf9, #9b5de5, #00f5d4);
             background-size: 200% 100%;
             animation: shimmerBar 3s linear infinite;
         }
@@ -132,57 +98,71 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between p-3 sm:p-5 relative">
 
-    <!-- CANVAS DE FONDO ANIMADO A PANTALLA COMPLETA (SELVA AMATISTA, PÉTALOS ROSAS Y AURORAS) -->
-    <canvas id="bgAmbientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-85"></canvas>
+    <!-- CANVAS DE FONDO ANIMADO A PANTALLA COMPLETA (MONTAÑAS FLOTANTES DE PANDORA Y SEMILLAS DE EYWA) -->
+    <canvas id="bgAmbientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-90"></canvas>
 
-    <!-- Hojas decorativas de selva mágica rosa/morada en las esquinas superiores -->
+    <!-- Hojas bioluminiscentes de Pandora en las esquinas superiores -->
     <svg class="fixed top-0 left-0 w-40 sm:w-64 opacity-55 pointer-events-none z-0" viewBox="0 0 200 200">
         <defs>
             <linearGradient id="leafGrad1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#9d4edd"/>
-                <stop offset="100%" stop-color="#240046"/>
+                <stop offset="0%" stop-color="#00bbf9"/>
+                <stop offset="100%" stop-color="#03045e"/>
             </linearGradient>
         </defs>
         <path d="M0,0 C80,10 140,60 160,140 C100,110 40,80 0,0 Z" fill="url(#leafGrad1)"/>
-        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#5a189a"/>
-        <path d="M0,0 C40,90 70,150 60,200 C25,140 10,70 0,0 Z" fill="#ff70a6" opacity="0.55"/>
+        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#3a0ca3"/>
+        <path d="M0,0 C40,90 70,150 60,200 C25,140 10,70 0,0 Z" fill="#00f5d4" opacity="0.5"/>
     </svg>
 
     <svg class="fixed top-0 right-0 w-40 sm:w-64 opacity-55 pointer-events-none z-0 transform scale-x-[-1]" viewBox="0 0 200 200">
         <path d="M0,0 C80,10 140,60 160,140 C100,110 40,80 0,0 Z" fill="url(#leafGrad1)"/>
-        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#5a189a"/>
+        <path d="M0,0 C110,0 180,30 200,90 C130,75 60,50 0,0 Z" fill="#3a0ca3"/>
     </svg>
 
     <!-- ENCABEZADO / BARRA SUPERIOR -->
     <header class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 jungle-panel px-5 py-3 z-10">
         <div class="flex items-center gap-3">
-            <!-- Miniatura del Guardián Inspirado en tu Referencia -->
-            <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#3c096c] to-[#140824] border-2 border-[#ff70a6]/80 flex items-center justify-center shadow-[0_0_18px_rgba(255,112,166,0.55)] overflow-hidden">
-                <svg viewBox="0 0 100 100" class="w-9 h-9">
-                    <ellipse cx="50" cy="18" rx="26" ry="7" fill="none" stroke="#ff70a6" stroke-width="5"/>
-                    <path d="M25,55 Q25,22 50,22 Q75,22 75,55 L82,80 L18,80 Z" fill="#240046"/>
-                    <ellipse cx="50" cy="48" rx="18" ry="14" fill="#0c0417"/>
-                    <ellipse cx="42" cy="47" rx="5" ry="3.5" fill="#00f0ff"/>
-                    <ellipse cx="58" cy="47" rx="5" ry="3.5" fill="#00f0ff"/>
-                    <path d="M30,58 Q50,68 70,58 L66,74 Q50,80 34,74 Z" fill="#c77dff"/>
+            <!-- Miniatura del Guardián Na'vi Inspirado en tu Imagen de Avatar -->
+            <div class="w-11 h-11 rounded-full bg-gradient-to-b from-[#0077b6] to-[#03045e] border-2 border-[#00f5d4]/80 flex items-center justify-center shadow-[0_0_18px_rgba(0,245,212,0.55)] overflow-hidden">
+                <svg viewBox="0 0 100 100" class="w-10 h-10">
+                    <!-- Trenzas -->
+                    <path d="M26,35 Q18,65 22,92 M74,35 Q82,65 78,92" stroke="#0b132b" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Orejas Na'vi -->
+                    <path d="M25,44 L10,34 L24,54 Z" fill="#0096c7"/>
+                    <path d="M75,44 L90,34 L76,54 Z" fill="#0096c7"/>
+                    <!-- Rostro azul zafiro -->
+                    <path d="M28,36 C28,18 72,18 72,36 C72,62 58,76 50,76 C42,76 28,62 28,36 Z" fill="#0096c7"/>
+                    <!-- Franjas bioluminiscentes -->
+                    <path d="M32,32 Q42,35 45,32 M68,32 Q58,35 55,32" stroke="#023e8a" stroke-width="2.5" fill="none"/>
+                    <!-- Ojos dorados intensos -->
+                    <ellipse cx="40" cy="44" rx="5.5" ry="3.8" fill="#ffb703"/>
+                    <ellipse cx="60" cy="44" rx="5.5" ry="3.8" fill="#ffb703"/>
+                    <circle cx="40" cy="44" r="2" fill="#03045e"/>
+                    <circle cx="60" cy="44" r="2" fill="#03045e"/>
+                    <!-- Puntos de luz estelar -->
+                    <circle cx="46" cy="52" r="1.3" fill="#e0fbfc"/>
+                    <circle cx="54" cy="52" r="1.3" fill="#e0fbfc"/>
+                    <circle cx="50" cy="48" r="1.3" fill="#e0fbfc"/>
+                    <!-- Collar tribal -->
+                    <path d="M34,76 Q50,86 66,76 L72,94 L28,94 Z" fill="#6a040f"/>
                 </svg>
             </div>
             <div>
                 <h1 class="text-lg sm:text-xl font-bold text-white tracking-wide leading-tight">Arquitectos del Futuro</h1>
-                <p class="text-xs text-[#f48fb1] font-semibold">Selva de Cristal Amatista • Emancipación Infantil</p>
+                <p class="text-xs text-[#90e0ef] font-semibold">Búsqueda del Tesoro en Bogotá • Estilo Pandora</p>
             </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-            <a href="podcast.html" class="btn-jungle bg-[#3c096c] hover:bg-[#5a189a] text-[#f48fb1] hover:text-white font-bold text-xs sm:text-sm px-3.5 py-2 flex items-center gap-1.5 border border-[#ff70a6]/40">
+            <a href="podcast.html" class="btn-jungle bg-[#023e8a] hover:bg-[#0077b6] text-[#90e0ef] hover:text-white font-bold text-xs sm:text-sm px-3.5 py-2 flex items-center gap-1.5 border border-[#00f5d4]/40">
                 <span>🎧</span> <span class="hidden sm:inline">Podcast</span>
             </a>
-            <button id="btn-sound" onclick="toggleSound()" title="Sonidos mágicos" class="w-10 h-10 rounded-full bg-[#3c096c] hover:bg-[#5a189a] text-white flex items-center justify-center text-lg transition cursor-pointer border border-[#ff70a6]/40">
+            <button id="btn-sound" onclick="toggleSound()" title="Sonidos de Pandora" class="w-10 h-10 rounded-full bg-[#023e8a] hover:bg-[#0077b6] text-white flex items-center justify-center text-lg transition cursor-pointer border border-[#00f5d4]/40">
                 🔊
             </button>
-            <button onclick="openJournal()" class="btn-jungle bg-gradient-to-r from-[#7b2cbf] to-[#c9184a] hover:from-[#9d4edd] hover:to-[#ff4d8d] text-white font-bold text-xs sm:text-sm px-4 py-2 flex items-center gap-2 cursor-pointer border border-[#ffb3c6]/60">
+            <button onclick="openJournal()" class="btn-jungle bg-gradient-to-r from-[#0077b6] to-[#7209b7] hover:from-[#0096c7] hover:to-[#9b5de5] text-white font-bold text-xs sm:text-sm px-4 py-2 flex items-center gap-2 cursor-pointer border border-[#00f5d4]/60">
                 <span>📓</span> <span class="hidden sm:inline">Diario de a Bordo</span>
-                <span id="badge-journal" class="bg-[#ffd166] text-[#140824] font-extrabold text-xs rounded-full px-2 py-0.5">0</span>
+                <span id="badge-journal" class="bg-[#ffb703] text-[#03045e] font-extrabold text-xs rounded-full px-2 py-0.5">0</span>
             </button>
         </div>
     </header>
@@ -190,38 +170,40 @@
     <!-- CONTENEDOR PRINCIPAL -->
     <main class="max-w-7xl w-full mx-auto my-auto py-3 z-10">
 
-        <!-- PANTALLA 1: BIENVENIDA CON PERSONAJE ILUSTRADO ESTILO ARTE DIGITAL -->
+        <!-- PANTALLA 1: BIENVENIDA CON PERSONAJE NA'VI / AVATAR REALISTA -->
         <section id="screen-welcome" class="jungle-panel p-6 sm:p-9 text-center animate-pop relative overflow-hidden">
-            <!-- Resplandor ambiental de selva -->
-            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#00f0ff]/10 rounded-full blur-3xl pointer-events-none"></div>
+            <!-- Resplandor bioluminiscente de Pandora -->
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#00f5d4]/15 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="inline-block bg-[#1b4332] text-[#95d5b2] border border-[#52b788]/40 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-4">
-                🌿 Selva Bioluminiscente • Diseño Comunitario • Pedagogía Crítica
+            <div class="inline-block bg-[#023e8a]/80 text-[#90e0ef] border border-[#00f5d4]/40 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-4">
+                🗺️ Búsqueda del Tesoro Gamificada en Bogotá • Cerros, Humedales y Páramos
             </div>
             
-            <!-- Ilustración detallada del Guardián Arquitecto (Inspirado en tu imagen) -->
-            <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-3 animate-hero">
-                <svg viewBox="0 0 220 220" class="w-full h-full">
+            <!-- Ilustración Digital Detallada inspirada en la imagen de Avatar que enviaste -->
+            <div class="w-44 h-44 sm:w-52 sm:h-52 mx-auto mb-3 animate-hero">
+                <svg viewBox="0 0 240 240" class="w-full h-full">
                     <defs>
-                        <radialGradient id="cyanAura" cx="50%" cy="40%" r="50%">
-                            <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45"/>
-                            <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+                        <radialGradient id="pandoraAura" cx="50%" cy="45%" r="50%">
+                            <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.55"/>
+                            <stop offset="55%" stop-color="#7209b7" stop-opacity="0.25"/>
+                            <stop offset="100%" stop-color="#03045e" stop-opacity="0"/>
                         </radialGradient>
-                        <linearGradient id="cloakGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#2b3d54"/>
-                            <stop offset="60%" stop-color="#141e2b"/>
-                            <stop offset="100%" stop-color="#090e14"/>
+                        <linearGradient id="naviSkin" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#48cae4"/>
+                            <stop offset="45%" stop-color="#0096c7"/>
+                            <stop offset="100%" stop-color="#023e8a"/>
                         </linearGradient>
-                        <linearGradient id="scarfGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#9c6644"/>
-                            <stop offset="100%" stop-color="#582f0e"/>
+                        <linearGradient id="naviShadow" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0077b6"/>
+                            <stop offset="100%" stop-color="#03045e"/>
                         </linearGradient>
-                        <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#778da9"/>
-                            <stop offset="100%" stop-color="#1b263b"/>
-                        </linearGradient>
-                        <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
-                            <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <radialGradient id="amberEye" cx="45%" cy="45%" r="50%">
+                            <stop offset="0%" stop-color="#fff3b0"/>
+                            <stop offset="45%" stop-color="#ffb703"/>
+                            <stop offset="100%" stop-color="#e85d04"/>
+                        </radialGradient>
+                        <filter id="starGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="2.5" result="blur"/>
                             <feMerge>
                                 <feMergeNode in="blur"/>
                                 <feMergeNode in="SourceGraphic"/>
@@ -229,81 +211,137 @@
                         </filter>
                     </defs>
 
-                    <!-- Aura de energía -->
-                    <circle cx="110" cy="105" r="95" fill="url(#cyanAura)"/>
+                    <!-- Aura de Pandora -->
+                    <circle cx="120" cy="118" r="108" fill="url(#pandoraAura)"/>
 
-                    <!-- Ala Mecánica/Natural derecha -->
-                    <g transform="translate(132, 72) rotate(-18)">
-                        <path d="M0,25 L58,-15 L45,18 L62,15 L36,36 L48,40 L12,48 Z" fill="url(#wingGrad)" stroke="#0d131a" stroke-width="3" stroke-linejoin="round"/>
-                        <path d="M8,24 L48,-6" stroke="#00f0ff" stroke-width="2.5" opacity="0.8"/>
+                    <!-- Semillas sagradas Atokirina flotando alrededor -->
+                    <g filter="url(#starGlow)" opacity="0.9">
+                        <circle cx="38" cy="54" r="3" fill="#ffffff"/>
+                        <path d="M38,54 Q30,44 26,48 M38,54 Q46,44 50,48 M38,54 Q32,62 28,60" stroke="#90e0ef" stroke-width="1.2" fill="none"/>
+                        <circle cx="202" cy="70" r="2.8" fill="#ffffff"/>
+                        <path d="M202,70 Q194,60 190,64 M202,70 Q210,60 214,64" stroke="#90e0ef" stroke-width="1.2" fill="none"/>
+                        <circle cx="195" cy="165" r="2.5" fill="#00f5d4"/>
                     </g>
 
-                    <!-- Piernas y túnica inferior -->
-                    <path d="M84,142 L76,188 Q82,196 92,190 L102,152 L114,194 Q124,200 132,190 L126,142 Z" fill="url(#cloakGrad)" stroke="#090d14" stroke-width="3.5" stroke-linejoin="round"/>
-                    <path d="M116,156 L122,186" stroke="#00f0ff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    <!-- Cabello trenzado oscuro con brillo azulado -->
+                    <g stroke="#060b19" stroke-width="7" stroke-linecap="round" fill="none">
+                        <path d="M74,64 C56,95 52,145 58,205"/>
+                        <path d="M68,78 C46,112 42,160 46,212"/>
+                        <path d="M166,64 C184,95 188,145 182,205"/>
+                        <path d="M172,78 C194,112 198,160 194,212"/>
+                    </g>
+                    <!-- Cuentas turquesa y coral en las trenzas -->
+                    <rect x="179" y="138" width="7" height="10" rx="2" fill="#ff70a6"/>
+                    <rect x="180" y="152" width="7" height="8" rx="2" fill="#00f5d4"/>
+                    <rect x="52" y="148" width="7" height="9" rx="2" fill="#ffb703"/>
 
-                    <!-- Capa y brazos amplios -->
-                    <path d="M62,102 L34,126 L48,144 L76,125 L82,152 L132,152 L144,132 L182,138 L188,112 L144,102 Z" fill="url(#cloakGrad)" stroke="#090d14" stroke-width="3.5" stroke-linejoin="round"/>
-                    <!-- Bordes claros de la túnica -->
-                    <path d="M36,126 L48,142 L56,134 L45,118 Z" fill="#6c8299"/>
-                    <path d="M174,110 L186,113 L181,136 L168,133 Z" fill="#6c8299"/>
+                    <!-- Cuello estilizado y collar ceremonial tejido -->
+                    <path d="M96,154 L144,154 L152,196 L88,196 Z" fill="url(#naviShadow)"/>
+                    <path d="M84,174 Q120,192 156,174 L168,218 Q120,232 72,218 Z" fill="#590d22" stroke="#2b0918" stroke-width="2.5"/>
+                    <!-- Cuentas del collar -->
+                    <path d="M88,182 Q120,198 152,182" stroke="#90e0ef" stroke-width="3" stroke-dasharray="4 3" fill="none"/>
+                    <path d="M84,192 Q120,208 156,192" stroke="#ffb703" stroke-width="3" stroke-dasharray="4 3" fill="none"/>
+                    <path d="M80,202 Q120,218 160,202" stroke="#ff70a6" stroke-width="3" stroke-dasharray="4 3" fill="none"/>
 
-                    <!-- Capucha principal -->
-                    <path d="M64,95 C60,52 82,36 110,36 C138,36 158,52 154,95 C144,108 74,108 64,95 Z" fill="url(#cloakGrad)" stroke="#090d14" stroke-width="4"/>
-                    <!-- Ribete plateado de la capucha -->
-                    <path d="M72,72 Q92,58 110,68 Q128,58 146,72" fill="none" stroke="#8da9c4" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Orejas puntiagudas Na'vi + Plumas tropicales (como en tu foto) -->
+                    <g>
+                        <!-- Oreja izquierda + arete y plumas -->
+                        <path d="M72,92 L36,72 L68,112 Z" fill="url(#naviSkin)" stroke="#023e8a" stroke-width="2"/>
+                        <path d="M68,94 L46,81 L66,104 Z" fill="#48cae4" opacity="0.6"/>
+                        <!-- Plumas colgantes -->
+                        <path d="M62,112 Q52,145 56,178 Q64,152 65,114 Z" fill="#e63946"/>
+                        <path d="M65,114 Q60,152 66,186 Q72,155 68,114 Z" fill="#ffb703"/>
+                        <path d="M68,113 Q68,144 73,172 Q76,146 70,113 Z" fill="#2ec4b6"/>
+                        <circle cx="66" cy="111" r="5.5" fill="none" stroke="#1b263b" stroke-width="3"/>
 
-                    <!-- Rostro en sombra profunda -->
-                    <ellipse cx="110" cy="82" rx="32" ry="22" fill="#04080f"/>
-
-                    <!-- Ojos bioluminiscentes cian -->
-                    <g filter="url(#neonGlow)">
-                        <ellipse cx="97" cy="81" rx="8.5" ry="6" transform="rotate(-8 97 81)" fill="#00f0ff"/>
-                        <ellipse cx="123" cy="81" rx="8.5" ry="6" transform="rotate(8 123 81)" fill="#00f0ff"/>
+                        <!-- Oreja derecha -->
+                        <path d="M168,92 L204,72 L172,112 Z" fill="url(#naviSkin)" stroke="#023e8a" stroke-width="2"/>
+                        <path d="M172,94 L194,81 L174,104 Z" fill="#48cae4" opacity="0.6"/>
                     </g>
 
-                    <!-- Bufanda artesanal tejida -->
-                    <path d="M72,96 Q110,114 148,96 L142,122 Q110,136 78,122 Z" fill="url(#scarfGrad)" stroke="#2b1708" stroke-width="3.5" stroke-linejoin="round"/>
-                    <path d="M82,107 Q110,120 138,107" fill="none" stroke="#b07d62" stroke-width="2.5"/>
-                    <!-- Cordón trenzado con pluma -->
-                    <path d="M128,116 Q146,124 162,118" fill="none" stroke="#7f4f24" stroke-width="3"/>
-                    <path d="M162,118 L176,112 L172,123 Z" fill="#d4a373"/>
+                    <!-- Rostro esculpido azul zafiro -->
+                    <path d="M70,84 C70,42 170,42 170,84 C170,126 146,162 120,164 C94,162 70,126 70,84 Z" fill="url(#naviSkin)" stroke="#023e8a" stroke-width="2.5"/>
 
-                    <!-- Halo luminoso flotante -->
-                    <g filter="url(#neonGlow)">
-                        <ellipse cx="110" cy="24" rx="44" ry="11" transform="rotate(-6 110 24)" fill="none" stroke="#00f0ff" stroke-width="6.5"/>
-                        <ellipse cx="110" cy="24" rx="44" ry="11" transform="rotate(-6 110 24)" fill="none" stroke="#ffffff" stroke-width="2"/>
+                    <!-- Franjas bioluminiscentes naturales en frente y mejillas -->
+                    <g fill="#023e8a" opacity="0.48">
+                        <path d="M76,72 Q96,78 106,72 Q96,83 76,79 Z"/>
+                        <path d="M164,72 Q144,78 134,72 Q144,83 164,79 Z"/>
+                        <path d="M74,106 Q92,112 100,118 Q88,118 75,113 Z"/>
+                        <path d="M166,106 Q148,112 140,118 Q152,118 165,113 Z"/>
+                        <path d="M113,54 L120,76 L127,54 Z"/>
                     </g>
+
+                    <!-- Puente nasal amplio característico Na'vi -->
+                    <path d="M111,88 L107,118 Q120,124 133,118 L129,88" fill="#48cae4" opacity="0.45"/>
+                    <path d="M110,120 Q120,125 130,120" stroke="#023e8a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+                    <!-- Ojos dorados ámbar expresivos con reflejo de luz -->
+                    <g>
+                        <!-- Ojo izquierdo -->
+                        <path d="M84,96 Q98,86 110,96 Q98,105 84,96 Z" fill="#03045e"/>
+                        <ellipse cx="97" cy="96" rx="8.5" ry="6.2" fill="url(#amberEye)"/>
+                        <circle cx="97" cy="96" r="3.4" fill="#03045e"/>
+                        <circle cx="94.5" cy="94" r="1.8" fill="#ffffff"/>
+                        <!-- Ojo derecho -->
+                        <path d="M130,96 Q142,86 156,96 Q142,105 130,96 Z" fill="#03045e"/>
+                        <ellipse cx="143" cy="96" rx="8.5" ry="6.2" fill="url(#amberEye)"/>
+                        <circle cx="143" cy="96" r="3.4" fill="#03045e"/>
+                        <circle cx="140.5" cy="94" r="1.8" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Labios definidos -->
+                    <path d="M107,138 Q120,135 133,138 Q120,144 107,138 Z" fill="#0077b6"/>
+                    <path d="M106,138 Q120,141 134,138" stroke="#023e8a" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                    <!-- Puntos bioluminiscentes estelares en frente, nariz y mejillas -->
+                    <g filter="url(#starGlow)" fill="#e0fbfc">
+                        <circle cx="120" cy="64" r="1.8"/>
+                        <circle cx="114" cy="72" r="1.5"/>
+                        <circle cx="126" cy="72" r="1.5"/>
+                        <circle cx="120" cy="82" r="1.6"/>
+                        <circle cx="116" cy="98" r="1.4"/>
+                        <circle cx="124" cy="98" r="1.4"/>
+                        <circle cx="118" cy="108" r="1.5"/>
+                        <circle cx="122" cy="112" r="1.3"/>
+                        <circle cx="92" cy="110" r="1.7"/>
+                        <circle cx="86" cy="115" r="1.4"/>
+                        <circle cx="98" cy="116" r="1.3"/>
+                        <circle cx="148" cy="110" r="1.7"/>
+                        <circle cx="154" cy="115" r="1.4"/>
+                        <circle cx="142" cy="116" r="1.3"/>
+                    </g>
+
+                    <!-- Cabello trenzado frontal en la coronilla -->
+                    <path d="M72,72 Q96,48 120,52 Q144,48 168,72 C164,42 142,32 120,32 C98,32 76,42 72,72 Z" fill="#080d1a"/>
                 </svg>
             </div>
             
             <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">
-                ¡Bienvenido a la Selva de los Arquitectos!
+                ¡Búsqueda del Tesoro en Bogotá, Arquitecto del Futuro!
             </h2>
             
-            <p class="text-sm sm:text-base text-[#d8f3dc] max-w-2xl mx-auto mb-6 leading-relaxed">
-                Guiado por la luz de la naturaleza, adéntrate en tres ecosistemas vivos llenos de vegetación, ríos cristalinos y guardianes ancestrales. 
-                <strong>Recolecta materiales sostenibles</strong> y toma decisiones creativas para construir espacios libres en comunidad.
+            <p class="text-sm sm:text-base text-[#caf0f8] max-w-2xl mx-auto mb-6 leading-relaxed">
+                Bogotá guarda 5 tesoros naturales mágicos envueltos en luz bioluminiscente: los <strong>Cerros Orientales</strong>, el <strong>Humedal Córdoba</strong>, el <strong>Páramo de Sumapaz</strong>, el <strong>Salto del Tequendama</strong> y el <strong>Parque Simón Bolívar</strong>. ¡Encuentra las pistas ocultas y diseña nuestra ciudad!
             </p>
 
             <!-- Tarjetas de mecánicas -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-7 text-left">
-                <div class="bg-[#0b241c]/80 p-4 rounded-2xl border border-[#52b788]/30">
-                    <div class="text-xl mb-1 text-[#00f0ff] font-bold">01. Explora la Selva</div>
-                    <p class="text-xs text-[#b7e4c7]">Recorre senderos de tierra y piedra musgosa iluminados por luciérnagas.</p>
+                <div class="bg-[#041224]/85 p-4 rounded-2xl border border-[#00f5d4]/30">
+                    <div class="text-xl mb-1 text-[#00f5d4] font-bold">01. Pistas en Bogotá</div>
+                    <p class="text-xs text-[#90e0ef]">Recorre los laberintos de nuestros cerros, humedales y páramos buscando llaves solares.</p>
                 </div>
-                <div class="bg-[#0b241c]/80 p-4 rounded-2xl border border-[#52b788]/30">
-                    <div class="text-xl mb-1 text-[#ffb703] font-bold">02. Dialoga y Crea</div>
-                    <p class="text-xs text-[#b7e4c7]">Escucha a los guardianes del bosque y resuelve retos de convivencia.</p>
+                <div class="bg-[#041224]/85 p-4 rounded-2xl border border-[#00f5d4]/30">
+                    <div class="text-xl mb-1 text-[#ffb703] font-bold">02. Guardianes Locales</div>
+                    <p class="text-xs text-[#90e0ef]">Resuelve acertijos con los guardianes bogotanos para desbloquear los 5 tesoros.</p>
                 </div>
-                <div class="bg-[#0b241c]/80 p-4 rounded-2xl border border-[#52b788]/30">
-                    <div class="text-xl mb-1 text-[#95d5b2] font-bold">03. Diario de a Bordo</div>
-                    <p class="text-xs text-[#b7e4c7]">Registra tus ideas arquitectónicas para compartirlas con tu grupo.</p>
+                <div class="bg-[#041224]/85 p-4 rounded-2xl border border-[#00f5d4]/30">
+                    <div class="text-xl mb-1 text-[#c77dff] font-bold">03. Diario de Bogotá</div>
+                    <p class="text-xs text-[#90e0ef]">Guarda tus ideas para transformar tu barrio y colegio en espacios libres.</p>
                 </div>
             </div>
 
-            <button onclick="startGame()" class="btn-jungle bg-gradient-to-r from-[#ff4d8d] via-[#9d4edd] to-[#00b4d8] text-white font-display font-bold text-xl px-10 py-4 cursor-pointer border-2 border-[#ffb3c6]">
-                🌸 Adentrarse en la Selva Mágica
+            <button onclick="startGame()" class="btn-jungle bg-gradient-to-r from-[#00b4d8] via-[#0077b6] to-[#7209b7] text-white font-display font-bold text-xl px-10 py-4 cursor-pointer border-2 border-[#00f5d4]">
+                🧭 Iniciar Búsqueda del Tesoro en Bogotá
             </button>
         </section>
 
@@ -389,7 +427,7 @@
 
                     <!-- Selector Rápido de Mundos Desbloqueados -->
                     <div class="jungle-panel p-3.5 flex flex-col items-center">
-                        <span class="text-[11px] font-bold text-[#95d5b2] mb-2">Mapa de Ecosistemas</span>
+                        <span class="text-[11px] font-bold text-[#95d5b2] mb-2">Mapa de Tesoros de Bogotá</span>
                         <div id="world-selector" class="flex items-center justify-center gap-2"></div>
                     </div>
                 </div>
@@ -398,12 +436,12 @@
 
         <!-- PANTALLA 3: VICTORIA Y REFLEXIÓN COMUNITARIA -->
         <section id="screen-victory" class="hidden jungle-panel p-6 sm:p-10 text-center animate-pop">
-            <div class="text-5xl sm:text-6xl mb-3 animate-hero">🌿🏛️✨</div>
+            <div class="text-5xl sm:text-6xl mb-3 animate-hero">🏔️🏆✨</div>
             <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">
-                ¡Santuario Comunitario Construido!
+                ¡Encontraste los 5 Tesoros de Bogotá!
             </h2>
             <p class="text-sm sm:text-base text-[#d8f3dc] max-w-2xl mx-auto mb-6">
-                Has recorrido los cinco ecosistemas selváticos con empatía, respeto por la naturaleza y creatividad. Tus decisiones ahora iluminan el futuro de la comunidad.
+                Has recorrido desde los Cerros Orientales hasta el Páramo de Sumapaz y el Parque Simón Bolívar con empatía y creatividad. ¡Ya eres un Guardián y Arquitecto del Futuro de Bogotá!
             </p>
 
             <div class="bg-[#071913]/90 rounded-3xl p-5 max-w-2xl mx-auto mb-6 text-left border border-[#52b788]/40">
@@ -668,26 +706,26 @@
         };
 
         /* ==========================================================================
-           3. CINCO ECOSISTEMAS SELVÁTICOS AVANZADOS (LABERINTOS 15x15 ALTA DIFICULTAD + PALETA ROSA/MORADO)
+           3. CINCO ECOSISTEMAS DE PANDORA (LABERINTOS 15x15 ALTA DIFICULTAD + ESTÉTICA AVATAR)
            Códigos de celda:
-           0 = Sendero | 1 = Muro de Selva | 2 = Guardián/Reto | 3 = Portal Meta
+           0 = Sendero | 1 = Flora Bioluminiscente | 2 = Guardián/Reto | 3 = Árbol de las Almas (Meta)
            4 = Barrera de Lianas (requiere Llave Solar) | 5 = Llave Solar
-           6 = Orbe de Luz (+1 Vida) | 7 = Portal Teletransporte | 8 = Tótem Interruptor | 9 = Puente Retráctil
+           6 = Semilla de Eywa (+1 Vida) | 7 = Portal Teletransporte | 8 = Tótem Interruptor | 9 = Puente Retráctil
            ========================================================================== */
         const LEVELS = [
             {
                 id: 1,
-                title: "Jardín de los Lotos Bioluminiscentes",
-                icon: "🌸",
-                groundBase: "#190a2e",
-                groundLight: "#2e1452",
-                foliageDark: "#240046",
-                foliageMid: "#6a1b9a",
-                foliageLight: "#ff70a6",
-                glowColor: "#ffb3c6",
-                rayColor: "rgba(255, 112, 166, 0.11)",
+                title: "Estación 1: Cerros Orientales y Quebrada La Vieja",
+                icon: "⛰️",
+                groundBase: "#030c1a",
+                groundLight: "#0a2240",
+                foliageDark: "#03045e",
+                foliageMid: "#0077b6",
+                foliageLight: "#00f5d4",
+                glowColor: "#ffb703",
+                rayColor: "rgba(0, 245, 212, 0.12)",
                 fogRadius: 3.1,
-                guideIntro: "¡Laberinto 15x15! Encuentra las 2 Llaves Solares 🔑, activa el Tótem ⚡ para cruzar el río y usa Pulso de Luz (Espacio).",
+                guideIntro: "¡Tesoro #1 en los Cerros Orientales de Bogotá! Encuentra las 2 Llaves Solares 🔑, activa el Tótem ⚡ y dialoga con los guardianes.",
                 grid: [
                     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
                     [1,0,0,0,1,0,0,0,0,0,1,5,0,2,1],
@@ -716,26 +754,26 @@
                     "13,1": {
                         icon: "🪵",
                         portrait: "jaguar",
-                        character: "Balam, Guardián del Dosel",
-                        tag: "Arquitectura Sostenible",
-                        question: "Queremos construir un refugio de lectura en medio del jardín violeta. ¿Qué materiales honran mejor este ecosistema?",
+                        character: "Balam, Guardián de los Cerros Orientales",
+                        tag: "Pista 1 • Bosque Altoandino",
+                        question: "En los Cerros Orientales de Bogotá queremos construir un mirador comunitario junto a Quebrada La Vieja. ¿Qué materiales cuidan mejor nuestra montaña?",
                         options: [
                             {
-                                text: "Bambú local, madera caída y hojas tejidas que respiran con el clima.",
+                                text: "Madera certificada local, piedra natural y senderos elevados que no talan los árboles nativos.",
                                 ideal: true,
-                                feedback: "¡Sabia decisión! El bambú y las fibras vegetales mantienen fresco el refugio sin dañar los árboles centenarios.",
-                                journalNote: "Elegí bambú y fibras vegetales locales para construir un refugio fresco sin talar árboles."
+                                feedback: "¡Pista resuelta! Los senderos elevados protegen el suelo de los Cerros Orientales y permiten que el agua siga bajando limpia hacia Bogotá.",
+                                journalNote: "En los Cerros Orientales elegí madera y senderos elevados para proteger el bosque altoandino de Bogotá."
                             },
                             {
-                                text: "Talar los árboles gigantes para poner muros gruesos de concreto.",
+                                text: "Talar los bosques de niebla para levantar torres de concreto en la reserva.",
                                 ideal: false,
-                                feedback: "Los árboles gigantes son el hogar de cientos de aves y regulan la lluvia. ¡Busquemos materiales que convivan con la selva!",
+                                feedback: "Los Cerros Orientales son el pulmón verde que abraza a Bogotá. ¡Diseñemos en armonía con la montaña!",
                                 journalNote: ""
                             },
                             {
-                                text: "Láminas metálicas oscuras que absorben mucho calor bajo el sol.",
+                                text: "Cubrir toda la quebrada con láminas metálicas oscuras.",
                                 ideal: false,
-                                feedback: "El metal sin aislamiento volvería el refugio muy caluroso. Las fibras naturales regulan la temperatura.",
+                                feedback: "Las quebradas bogotanas necesitan respirar y recibir luz natural. ¡Probemos otra opción!",
                                 journalNote: ""
                             }
                         ]
@@ -743,20 +781,20 @@
                     "1,7": {
                         icon: "🧶",
                         portrait: "toucan",
-                        character: "Kukul, Arquitecto del Aire",
-                        tag: "Diseño Participativo",
-                        question: "Para que los niños y niñas exploren y creen historias en grupo, ¿cómo organizamos el interior del refugio?",
+                        character: "Kukul, Vigía de Monserrate y Guadalupe",
+                        tag: "Pista 2 • Aula Abierta en Bogotá",
+                        question: "Para que los niños de los colegios de Bogotá aprendan explorando los cerros, ¿cómo diseñamos el aula ambiental?",
                         options: [
                             {
-                                text: "Plataformas de madera a distintos niveles, redes tejidas y un círculo central de diálogo.",
+                                text: "Terrazas de madera a distintos niveles, redes tejidas y un círculo abierto para mirar toda la sabana.",
                                 ideal: true,
-                                feedback: "¡Asombroso! Un espacio multinivel invita a trepar, observar la selva y compartir ideas en igualdad.",
-                                journalNote: "Diseñé plataformas de madera y redes tejidas con un círculo central para dialogar en equipo."
+                                feedback: "¡Asombroso! Un aula abierta conecta a los niños bogotanos con el paisaje de su ciudad y fomenta el diálogo.",
+                                journalNote: "Diseñé un aula abierta en terrazas con vista a la sabana de Bogotá para aprender en libertad."
                             },
                             {
-                                text: "Filas rígidas de escritorios mirando hacia una pared cerrada.",
+                                text: "Un salón cerrado sin ventanas mirando hacia una pared gris.",
                                 ideal: false,
-                                feedback: "En las Arquitecturas de la Emancipación el espacio debe liberar el cuerpo y la curiosidad. ¡Abramos el diseño!",
+                                feedback: "En las Arquitecturas de la Emancipación abrimos los espacios hacia la naturaleza de nuestra ciudad.",
                                 journalNote: ""
                             }
                         ]
@@ -764,20 +802,20 @@
                     "1,13": {
                         icon: "✨",
                         portrait: "owl",
-                        character: "Ixchel, Sabia Nocturna",
-                        tag: "Energía y Luz Natural",
-                        question: "Al caer la tarde en la selva, ¿cómo iluminamos los senderos sin perturbar a los animales nocturnos?",
+                        character: "Ixchel, Lechuza de los Cerros",
+                        tag: "Pista 3 • Fauna Nocturna Bogotana",
+                        question: "Al caer la fría noche bogotana en los cerros, ¿cómo iluminamos los caminos sin asustar a las lechuzas y zarigüeyas?",
                         options: [
                             {
-                                text: "Con tragaluces solares de día y pequeñas luces cálidas dirigidas solo hacia el suelo de noche.",
+                                text: "Con paneles solares de día y pequeñas luces cálidas dirigidas hacia el piso del sendero.",
                                 ideal: true,
-                                feedback: "¡Brillante! Así aprovechamos el sol y respetamos el descanso de las aves, ranas y luciérnagas.",
-                                journalNote: "Propuse tragaluces solares y luces bajas cálidas para proteger la fauna nocturna de la selva."
+                                feedback: "¡Tesoro desbloqueado! Ganaste la Semilla del Frailejón de los Cerros. Ya puedes cruzar el portal.",
+                                journalNote: "Propuse luces solares bajas y cálidas para respetar la fauna nocturna de los Cerros Orientales."
                             },
                             {
-                                text: "Reflectores gigantes apuntando hacia las copas de los árboles toda la noche.",
+                                text: "Reflectores gigantes apuntando hacia los árboles toda la noche.",
                                 ideal: false,
-                                feedback: "Demasiada luz artificial desorienta a las aves y luciérnagas. ¡Cuidemos el equilibrio natural!",
+                                feedback: "Las luces fuertes desorientan a las aves nocturnas de Bogotá. ¡Cuidemos su descanso!",
                                 journalNote: ""
                             }
                         ]
@@ -786,17 +824,17 @@
             },
             {
                 id: 2,
-                title: "Cascadas de Orquídeas y Amatista",
-                icon: "🌺",
-                groundBase: "#1e0929",
-                groundLight: "#36114a",
-                foliageDark: "#310a31",
-                foliageMid: "#880e4f",
-                foliageLight: "#ff85a1",
-                glowColor: "#00f0ff",
-                rayColor: "rgba(255, 133, 161, 0.12)",
+                title: "Estación 2: Humedal Córdoba y Juan Amarillo",
+                icon: "🦆",
+                groundBase: "#02111b",
+                groundLight: "#062c43",
+                foliageDark: "#023e8a",
+                foliageMid: "#0096c7",
+                foliageLight: "#48cae4",
+                glowColor: "#00f5d4",
+                rayColor: "rgba(72, 202, 228, 0.14)",
                 fogRadius: 2.95,
-                guideIntro: "¡Doble circuito de teletransporte 🌀 y 5 centinelas patrullando! Usa el Pulso de Luz para congelarlos al cruzar.",
+                guideIntro: "¡Tesoro #2 en los Humedales de Bogotá! Usa los portales 🌀 y esquiva la niebla para ayudar a las tinguas.",
                 grid: [
                     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
                     [1,0,0,0,1,5,0,0,1,0,0,0,1,2,1],
@@ -826,20 +864,20 @@
                     "13,1": {
                         icon: "💧",
                         portrait: "frog",
-                        character: "Naiara, Guardiana del Río",
-                        tag: "Ciclo del Agua",
-                        question: "La lluvia tropical es abundante. ¿Cómo diseñamos los techos y jardines del centro comunitario?",
+                        character: "Naiara, Rana Sabanera del Humedal Córdoba",
+                        tag: "Pista 1 • Esponjas de Agua de Bogotá",
+                        question: "Cuando llueve fuerte en Bogotá, los humedales absorben el agua y evitan inundaciones. ¿Cómo diseñamos los techos del barrio vecino?",
                         options: [
                             {
-                                text: "Techos en forma de hoja que canalizan el agua lluvia hacia jardines filtrantes y estanques.",
+                                text: "Techos verdes y canaletas en forma de hoja que llevan el agua lluvia hacia jardines filtrantes.",
                                 ideal: true,
-                                feedback: "¡Inspiración biomimética! Imitar la forma de las hojas permite recolectar y purificar el agua de lluvia.",
-                                journalNote: "Diseñé techos con forma de hoja que recolectan agua lluvia para nutrir estanques y huertas."
+                                feedback: "¡Exacto! Así los barrios de Bogotá trabajan en equipo con el Humedal Córdoba para cuidar cada gota.",
+                                journalNote: "Diseñé techos verdes y canaletas filtrantes junto al Humedal Córdoba para evitar inundaciones en Bogotá."
                             },
                             {
-                                text: "Pavimentar toda la orilla del río para que el agua no toque la tierra.",
+                                text: "Pavimentar todo el borde del humedal para hacer parqueaderos.",
                                 ideal: false,
-                                feedback: "La tierra y las raíces filtran el agua naturalmente. ¡Dejemos que la selva respire y absorba la lluvia!",
+                                feedback: "Los humedales son ecosistemas protegidos vitales para las aves y el agua de Bogotá.",
                                 journalNote: ""
                             }
                         ]
@@ -847,20 +885,20 @@
                     "1,5": {
                         icon: "🌺",
                         portrait: "macaw",
-                        character: "Arara, Sembradora de Colores",
-                        tag: "Escala Infantil",
-                        question: "Queremos crear un jardín botánico y medicinal donde los niños aprendan sembrando. ¿Cómo lo construimos?",
+                        character: "Arara, Observadora de Tinguas Azules",
+                        tag: "Pista 2 • Escala Infantil en el Humedal",
+                        question: "Queremos crear un observatorio de aves migratorias en el Humedal Juan Amarillo para los niños. ¿Cómo lo construimos?",
                         options: [
                             {
-                                text: "Senderos sensoriales con bancales elevados a la altura de los niños y carteles ilustrados.",
+                                text: "Con pantallas de bambú tejido, mirillas a la altura de los niños y bancales con plantas nativas.",
                                 ideal: true,
-                                feedback: "¡Maravilloso! Cuando el diseño está pensado a escala de la infancia, todos pueden explorar con autonomía.",
-                                journalNote: "Creé un jardín botánico sensorial con bancales a escala infantil para cultivar con autonomía."
+                                feedback: "¡Maravilloso! Las mirillas a escala infantil permiten observar a las tinguas sin asustarlas.",
+                                journalNote: "Creé un observatorio de aves en bambú con mirillas a escala infantil en el Humedal Juan Amarillo."
                             },
                             {
-                                text: "Jardines cercados con rejas altas donde nadie pueda tocar las plantas.",
+                                text: "Cercas cerradas donde nadie pueda acercarse a conocer el humedal.",
                                 ideal: false,
-                                feedback: "Aprenderemos cuidando y tocando con respeto la tierra. ¡Abramos el jardín a la curiosidad infantil!",
+                                feedback: "Conocer y amar nuestros humedales bogotanos es el primer paso para protegerlos.",
                                 journalNote: ""
                             }
                         ]
@@ -868,20 +906,20 @@
                     "3,9": {
                         icon: "🌉",
                         portrait: "turtle",
-                        character: "Yaku, Ingeniero Ancestral",
-                        tag: "Inclusión y Accesibilidad",
-                        question: "Debemos cruzar un arroyo cristalino para unir dos aldeas. ¿Cómo diseñamos el puente?",
+                        character: "Yaku, Ingeniero de Puentes Vivos",
+                        tag: "Pista 3 • Acceso Inclusivo en Bogotá",
+                        question: "Para conectar los dos sectores del humedal sin pisar los juncos donde anidan las aves, ¿qué puente construimos?",
                         options: [
                             {
-                                text: "Un puente amplio de madera certificada con rampas suaves y barandas a dos alturas.",
+                                text: "Un puente flotante amplio de madera reciclada con rampas suaves y barandas a dos alturas.",
                                 ideal: true,
-                                feedback: "¡Excelente! Las barandas a dos alturas permiten que tanto niños pequeños como adultos y personas en silla de ruedas crucen seguros.",
-                                journalNote: "Proyecté un puente inclusivo con rampas suaves y barandas a dos alturas para todas las edades."
+                                feedback: "¡Tesoro #2 obtenido! Desbloqueaste la Pluma de la Tingua Azul de Bogotá.",
+                                journalNote: "Proyecté un puente flotante inclusivo con barandas a dos alturas para cruzar el humedal sin dañar los juncos."
                             },
                             {
-                                text: "Piedras resbaladizas separadas en medio de la corriente.",
+                                text: "Rellenar el agua con escombros para pasar por encima.",
                                 ideal: false,
-                                feedback: "Un espacio emancipador incluye a todas las personas sin barreras. ¡Construyamos un paso seguro para todos!",
+                                feedback: "¡Nunca! Los escombros destruyen el hogar de las ranas y aves de Bogotá.",
                                 journalNote: ""
                             }
                         ]
@@ -890,17 +928,17 @@
             },
             {
                 id: 3,
-                title: "Dosel Aéreo de Cuarzo Rosa",
-                icon: "🦋",
-                groundBase: "#240b2c",
-                groundLight: "#3d144a",
-                foliageDark: "#2b0938",
-                foliageMid: "#9d4edd",
-                foliageLight: "#ff9ebb",
-                glowColor: "#ffd166",
-                rayColor: "rgba(255, 158, 187, 0.12)",
+                title: "Estación 3: Páramo de Sumapaz (Fábrica de Agua)",
+                icon: "❄️",
+                groundBase: "#0b0926",
+                groundLight: "#1b144a",
+                foliageDark: "#240046",
+                foliageMid: "#5a189a",
+                foliageLight: "#00bbf9",
+                glowColor: "#ffb703",
+                rayColor: "rgba(0, 187, 249, 0.13)",
                 fogRadius: 2.8,
-                guideIntro: "¡Laberinto en las nubes! Necesitarás 3 Llaves Solares 🔑 y activar el puente eléctrico ⚡ para llegar al santuario.",
+                guideIntro: "¡Tesoro #3 en el Páramo de Sumapaz de Bogotá! Consigue las 3 Llaves Solares 🔑 entre los frailejones luminosos.",
                 grid: [
                     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
                     [1,0,0,0,0,0,1,5,0,0,0,0,1,2,1],
@@ -930,20 +968,20 @@
                     "13,1": {
                         icon: "🍃",
                         portrait: "sloth",
-                        character: "Pachamama, Guardián de las Copas",
-                        tag: "Observación y Calma",
-                        question: "En lo alto de los árboles el viento canta entre las hojas. ¿Qué rincón creamos para escuchar y sentir la selva?",
+                        character: "Pachamama, Guardián del Páramo de Sumapaz",
+                        tag: "Pista 1 • Localidad 20 de Bogotá",
+                        question: "El Páramo de Sumapaz está en Bogotá y fabrica el agua que bebemos. ¿Qué rincón creamos en el refugio escolar para honrar la neblina?",
                         options: [
                             {
-                                text: "Nidos tejidos con cuerdas naturales y hamacas suspendidas para escuchar las aves y escribir.",
+                                text: "Un domo geodésico de madera y tela térmica donde los niños escuchan el viento y cuidan plántulas de frailejón.",
                                 ideal: true,
-                                feedback: "¡Qué paz! Tener espacios de calma y contemplación es tan importante como los espacios de juego activo.",
-                                journalNote: "Creé nidos de cuerdas y hamacas en las copas de los árboles para la lectura y contemplación."
+                                feedback: "¡Qué belleza! Los frailejones crecen apenas un centímetro al año; cuidarlos enseña paciencia y amor por Bogotá.",
+                                journalNote: "Diseñé un domo térmico en Sumapaz para cuidar plántulas de frailejón y escuchar la neblina."
                             },
                             {
-                                text: "Parlantes con música electrónica a todo volumen en medio de los nidos de aves.",
+                                text: "Arrancar los frailejones para hacer fogatas.",
                                 ideal: false,
-                                feedback: "El ruido fuerte asusta a los animales del dosel. ¡Escuchemos la sinfonía natural del bosque!",
+                                feedback: "¡Los frailejones son sagrados! Sin ellos Bogotá se quedaría sin agua pura.",
                                 journalNote: ""
                             }
                         ]
@@ -951,20 +989,20 @@
                     "3,3": {
                         icon: "🌬️",
                         portrait: "toucan",
-                        character: "Kukul, Arquitecto del Aire",
-                        tag: "Energía Eólica y Juego",
-                        question: "¿Cómo aprovechamos la brisa que corre entre las copas de los árboles para el taller de ciencias?",
+                        character: "Kukul, Mensajero de los Vientos Andinos",
+                        tag: "Pista 2 • Energía Limpia en Sumapaz",
+                        question: "En lo alto de Sumapaz sopla un viento frío constante. ¿Cómo generamos energía limpia para la estación científica infantil?",
                         options: [
                             {
-                                text: "Con molinos de viento artesanales e instrumentos musicales eólicos hechos con cañas de bambú.",
+                                text: "Con turbinas eólicas silenciosas y recolectores de neblina que convierten las nubes en agua potable.",
                                 ideal: true,
-                                feedback: "¡Genial! Los niños pueden experimentar cómo el viento produce energía limpia y melodías naturales.",
-                                journalNote: "Instalé molinos de viento e instrumentos eólicos de bambú para experimentar con el aire."
+                                feedback: "¡Genial! Los atrapanieblas son una tecnología real y sostenible ideal para los páramos bogotanos.",
+                                journalNote: "Instalé atrapanieblas y energía eólica limpia en la estación científica del Páramo de Sumapaz."
                             },
                             {
-                                text: "Generadores que funcionan quemando combustible y soltando humo.",
+                                text: "Motores de gasolina que sueltan humo sobre las lagunas glaciares.",
                                 ideal: false,
-                                feedback: "El humo contamina el aire puro de la selva. ¡Usemos la energía limpia del viento y el sol!",
+                                feedback: "Las lagunas de Sumapaz deben mantenerse cristalinas y libres de humo.",
                                 journalNote: ""
                             }
                         ]
@@ -972,20 +1010,20 @@
                     "1,11": {
                         icon: "🔭",
                         portrait: "owl",
-                        character: "Ixchel, Sabia Nocturna",
-                        tag: "Curiosidad Científica",
-                        question: "Los exploradores quieren estudiar los insectos y plantas sin dañarlos. ¿Qué herramienta diseñamos en el mirador?",
+                        character: "Ixchel, Vigía de las Lagunas de Chisacá",
+                        tag: "Pista 3 • Curiosidad Científica",
+                        question: "Los exploradores bogotanos quieren estudiar los musgos y el agua del páramo sin pisar el colchón húmedo. ¿Qué diseñamos?",
                         options: [
                             {
-                                text: "Mesas de observación con lupas gigantes y cuadernos de dibujo para registrar lo que ven en libertad.",
+                                text: "Estaciones de observación con lupas y bitácoras ilustradas conectadas por pasarelas de madera.",
                                 ideal: true,
-                                feedback: "¡Excelente! Observar la vida en libertad fomenta el respeto profundo por cada ser vivo.",
-                                journalNote: "Diseñé mesas con lupas y bitácoras de dibujo para estudiar insectos y plantas sin capturarlos."
+                                feedback: "¡Tesoro #3 logrado! Ganaste la Gota Sagrada de Sumapaz. ¡Continúa la búsqueda!",
+                                journalNote: "Creé estaciones con lupas y bitácoras sobre pasarelas para estudiar el páramo sin pisar los musgos."
                             },
                             {
-                                text: "Frascos cerrados para encerrar mariposas y ranas lejos de su hábitat.",
+                                text: "Carreras de motos todoterreno sobre el suelo del páramo.",
                                 ideal: false,
-                                feedback: "La pedagogía crítica y ecológica respeta la libertad de todos los seres vivos.",
+                                feedback: "El suelo del páramo es una esponja delicada que tarda décadas en recuperarse.",
                                 journalNote: ""
                             }
                         ]
@@ -994,17 +1032,17 @@
             },
             {
                 id: 4,
-                title: "Grutas de Cristal Magenta y Raíces",
-                icon: "🔮",
-                groundBase: "#140726",
-                groundLight: "#280f4a",
-                foliageDark: "#1d0038",
-                foliageMid: "#7209b7",
-                foliageLight: "#f72585",
-                glowColor: "#00f0ff",
-                rayColor: "rgba(247, 37, 133, 0.12)",
+                title: "Estación 4: Grutas del Salto del Tequendama",
+                icon: "💎",
+                groundBase: "#05081c",
+                groundLight: "#0d1742",
+                foliageDark: "#10002b",
+                foliageMid: "#3a0ca3",
+                foliageLight: "#4cc9f0",
+                glowColor: "#f72585",
+                rayColor: "rgba(76, 201, 240, 0.13)",
                 fogRadius: 2.7,
-                guideIntro: "¡Grutas laberínticas de alta complejidad! Vigila tanto los pasillos horizontales como los verticales.",
+                guideIntro: "¡Tesoro #4 en las Grutas del Río Bogotá y el Salto del Tequendama! Vigila los pasillos verticales.",
                 grid: [
                     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
                     [1,0,0,0,1,5,0,0,0,0,1,5,0,0,1],
@@ -1034,20 +1072,20 @@
                     "1,3": {
                         icon: "🦎",
                         portrait: "axolotl",
-                        character: "Xolotl, Guardián de las Aguas Ocultas",
-                        tag: "Memoria Ecológica",
-                        question: "En estas grutas viven especies únicas y muy sensibles. ¿Cómo diseñamos el recorrido subterráneo?",
+                        character: "Xolotl, Guardián de la Memoria del Río Bogotá",
+                        tag: "Pista 1 • Recuperación del Río",
+                        question: "El Río Bogotá atraviesa toda nuestra ciudad desde Villapinzón hasta el Salto del Tequendama. ¿Cómo ayudamos desde nuestros barrios a sanarlo?",
                         options: [
                             {
-                                text: "Pasarelas elevadas de madera que no pisan el suelo húmedo y grupos pequeños en silencio atento.",
+                                text: "Separando residuos en la fuente, creando humedales artificiales en los parques y no arrojando aceite ni plásticos.",
                                 ideal: true,
-                                feedback: "¡Respeto ejemplar! Las pasarelas protegen el ecosistema del suelo y nos enseñan a caminar con cuidado.",
-                                journalNote: "Proyecté pasarelas elevadas para explorar las grutas sin alterar el suelo ni sus habitantes."
+                                feedback: "¡Sabiduría pura! Cuando cada barrio de Bogotá cuida sus quebradas, el Río Bogotá vuelve a llenarse de vida.",
+                                journalNote: "Propuse humedales artificiales en los barrios de Bogotá para limpiar el agua que llega al Río Bogotá."
                             },
                             {
-                                text: "Excavar túneles gigantes con maquinaria pesada para hacer autopistas.",
+                                text: "Tirar basuras a las alcantarillas creyendo que desaparecen solas.",
                                 ideal: false,
-                                feedback: "La maquinaria destruiría las raíces de los árboles gigantes que sostienen toda la selva.",
+                                feedback: "Todo lo que cae a las alcantarillas de Bogotá termina en nuestros humedales y ríos.",
                                 journalNote: ""
                             }
                         ]
@@ -1055,20 +1093,20 @@
                     "13,9": {
                         icon: "🔮",
                         portrait: "frog",
-                        character: "Naiara, Guardiana del Río",
-                        tag: "Acústica y Sentidos",
-                        question: "El eco dentro de la caverna suena como un tambor natural. ¿Qué actividad lúdica propones aquí?",
+                        character: "Naiara, Cronista de la Neblina del Salto",
+                        tag: "Pista 2 • Laboratorio Sonoro",
+                        question: "El rugido de la cascada del Tequendama crea una música natural increíble. ¿Qué actividad creativa propones en la Casa Museo?",
                         options: [
                             {
-                                text: "Un laboratorio sonoro donde los niños creen cuentos con gotas de agua, piedras y su propia voz.",
+                                text: "Un estudio sonoro donde los niños graben podcasts y paisajes acústicos sobre la historia del agua en Bogotá.",
                                 ideal: true,
-                                feedback: "¡Qué idea tan mágica! El sonido y la narración oral conectan nuestras emociones con el espacio.",
-                                journalNote: "Creé un laboratorio sonoro natural para grabar cuentos infantiles con ecos de agua y piedra."
+                                feedback: "¡Qué gran idea! Así conectamos la ciencia, el arte y la memoria de nuestra ciudad.",
+                                journalNote: "Creé un estudio sonoro en el Salto del Tequendama para que los niños graben historias sobre el agua."
                             },
                             {
-                                text: "Prohibir cualquier expresión creativa y pasar rápido sin mirar nada.",
+                                text: "Dejar el espacio abandonado sin actividades educativas.",
                                 ideal: false,
-                                feedback: "El arte y la exploración sensorial son el corazón del aprendizaje significativo.",
+                                feedback: "Los espacios culturales deben estar vivos y abiertos a la voz de la infancia.",
                                 journalNote: ""
                             }
                         ]
@@ -1076,20 +1114,20 @@
                     "1,11": {
                         icon: "🌱",
                         portrait: "sloth",
-                        character: "Pachamama, Guardián de las Copas",
-                        tag: "Redes de Cooperación",
-                        question: "Bajo tierra, las raíces de los árboles se entrelazan para compartir nutrientes. ¿Qué nos enseña esto para nuestra escuela?",
+                        character: "Pachamama, Tejedor de Raíces Andinas",
+                        tag: "Pista 3 • Red Ecológica de Bogotá",
+                        question: "Los cerros, quebradas, humedales y parques de Bogotá forman una sola red conectada. ¿Qué nos enseña esto?",
                         options: [
                             {
-                                text: "Que cuando cooperamos y compartimos saberes como las raíces, toda la comunidad crece más fuerte.",
+                                text: "Que nuestra ciudad es un organismo vivo donde barrios y ecosistemas se cuidan mutuamente.",
                                 ideal: true,
-                                feedback: "¡Profunda reflexión! La arquitectura emancipadora fomenta el apoyo mutuo en lugar de la competencia individual.",
-                                journalNote: "Inspirado en las raíces entrelazadas, diseñé espacios de apoyo mutuo y aprendizaje cooperativo."
+                                feedback: "¡Tesoro #4 desbloqueado! Ganaste el Cristal de la Cascada del Tequendama.",
+                                journalNote: "Comprendí que los cerros, humedales y barrios de Bogotá son una red viva que debemos cuidar en comunidad."
                             },
                             {
-                                text: "Que cada árbol debe competir solo y quitarle el agua a los demás.",
+                                text: "Que la ciudad y la naturaleza no tienen nada que ver entre sí.",
                                 ideal: false,
-                                feedback: "La ciencia ha demostrado que los bosques sobreviven gracias a la cooperación entre sus raíces.",
+                                feedback: "Bogotá respira gracias a sus páramos, cerros y humedales.",
                                 journalNote: ""
                             }
                         ]
@@ -1098,17 +1136,17 @@
             },
             {
                 id: 5,
-                title: "Templo Supremo de las Auroras Rosas",
-                icon: "👑",
-                groundBase: "#1c0726",
-                groundLight: "#330e45",
+                title: "Estación 5: Parque Simón Bolívar y Plaza Viva",
+                icon: "🌳",
+                groundBase: "#09061f",
+                groundLight: "#1c1147",
                 foliageDark: "#240046",
-                foliageMid: "#b5179e",
-                foliageLight: "#ff8fab",
-                glowColor: "#ffd166",
-                rayColor: "rgba(255, 143, 171, 0.14)",
+                foliageMid: "#7209b7",
+                foliageLight: "#ff70a6",
+                glowColor: "#00f5d4",
+                rayColor: "rgba(255, 112, 166, 0.15)",
                 fogRadius: 2.6,
-                guideIntro: "¡Desafío Maestro 15x15! 4 guardianes, 3 Llaves Solares 🔑, teletransporte 🌀, puente ⚡ y 6 centinelas.",
+                guideIntro: "¡Tesoro Final en el Corazón Verde de Bogotá! 4 guardianes, 3 Llaves Solares 🔑 y 6 centinelas.",
                 grid: [
                     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
                     [1,0,0,0,1,5,0,0,1,0,0,0,1,2,1],
@@ -1139,20 +1177,20 @@
                     "13,1": {
                         icon: "🧱",
                         portrait: "jaguar",
-                        character: "Balam, Guardián del Dosel",
-                        tag: "Juego Libre y Materiales",
-                        question: "Para el taller de construcción infantil, ¿qué materiales ofrecemos para que inventen sus propias estructuras?",
+                        character: "Balam, Guardián del Parque Simón Bolívar",
+                        tag: "Pista 1 • Juego Libre en Bogotá",
+                        question: "En el corazón del Parque Simón Bolívar queremos armar un taller de construcción libre para los niños de las 20 localidades de Bogotá. ¿Qué materiales llevamos?",
                         options: [
                             {
-                                text: "Piezas modulares de madera pulida, cuerdas, telas naturales y arcilla moldeable.",
+                                text: "Bloques modulares de madera pulida, cuerdas, telas de colores, fieltro y cartón reciclado.",
                                 ideal: true,
-                                feedback: "¡Exacto! Los materiales nobles y abiertos despiertan la imaginación sin imponer una única forma de jugar.",
-                                journalNote: "Seleccioné madera modular, cuerdas y arcilla para fomentar la creación libre de estructuras."
+                                feedback: "¡Exacto! Con materiales táctiles y transformables, cada niño de Bogotá puede inventar su propia arquitectura.",
+                                journalNote: "Diseñé un taller de construcción libre en el Parque Simón Bolívar con madera, cuerdas, fieltro y cartón reciclado."
                             },
                             {
-                                text: "Estructuras de plástico rígido que no se pueden mover ni transformar.",
+                                text: "Juegos metálicos rígidos soldados al piso donde nada se puede cambiar.",
                                 ideal: false,
-                                feedback: "Los niños son arquitectos activos de su entorno. ¡Démosles piezas que puedan transformar cada día!",
+                                feedback: "Los niños son creadores activos de su entorno urbano. ¡Démosles materiales libres!",
                                 journalNote: ""
                             }
                         ]
@@ -1160,20 +1198,20 @@
                     "3,3": {
                         icon: "🎭",
                         portrait: "macaw",
-                        character: "Arara, Sembradora de Colores",
-                        tag: "Expresión Artística",
-                        question: "¿Cómo integramos el arte y las historias de los niños en la arquitectura de la plaza?",
+                        character: "Arara, Muralista de Barrios Vivos",
+                        tag: "Pista 2 • Arte y Memoria Barrial",
+                        question: "¿Cómo transformamos los muros grises de nuestro barrio en Bogotá en espacios llenos de identidad infantil?",
                         options: [
                             {
-                                text: "Con muros de barro vivo para murales colectivos y un anfiteatro natural rodeado de árboles.",
+                                text: "Con murales colectivos pintados por los niños sobre los animales de nuestros cerros y humedales.",
                                 ideal: true,
-                                feedback: "¡Qué belleza! El arte comunitario convierte cada rincón en memoria viva y orgullo compartido.",
-                                journalNote: "Integré muros para murales colectivos y un anfiteatro verde para compartir nuestras historias."
+                                feedback: "¡Qué belleza! El arte comunitario llena de orgullo y color cada rincón de Bogotá.",
+                                journalNote: "Propuse murales colectivos infantiles sobre la fauna de nuestros cerros y humedales bogotanos."
                             },
                             {
-                                text: "Paredes grises vacías donde esté prohibido dibujar o expresarse.",
+                                text: "Dejar los muros grises y prohibir cualquier expresión artística.",
                                 ideal: false,
-                                feedback: "La selva está llena de color y vida; nuestra arquitectura también debe celebrar la expresión infantil.",
+                                feedback: "Bogotá es una ciudad llena de color y cultura; la voz y el arte de los niños deben brillar.",
                                 journalNote: ""
                             }
                         ]
@@ -1181,20 +1219,20 @@
                     "13,8": {
                         icon: "🤝",
                         portrait: "owl",
-                        character: "Ixchel, Sabia Nocturna",
-                        tag: "Convivencia y Diálogo",
-                        question: "Cuando surgen diferencias sobre cómo usar la plaza, ¿cuál es la mejor herramienta arquitectónica y social?",
+                        character: "Ixchel, Sabia de la Participación Infantil",
+                        tag: "Pista 3 • Ciudadanía Activa",
+                        question: "Cuando los niños y niñas de Bogotá quieren proponer mejoras para su parque o colegio, ¿cuál es el mejor espacio?",
                         options: [
                             {
-                                text: "Una ágora o círculo de palabra bajo un gran árbol donde todos dialogan y deciden juntos.",
+                                text: "Un círculo de palabra abierto bajo los árboles donde todas las voces se escuchan y deciden en equipo.",
                                 ideal: true,
-                                feedback: "¡Sabiduría pura! La democracia empieza cuando diseñamos lugares donde cada voz es escuchada con respeto.",
-                                journalNote: "Diseñé un círculo de palabra bajo un árbol sagrado para resolver conflictos mediante el diálogo."
+                                feedback: "¡Sabiduría pura! La democracia empieza cuando los niños participan activamente en el diseño de su ciudad.",
+                                journalNote: "Creé círculos de palabra abiertos en los parques de Bogotá para decidir proyectos en equipo."
                             },
                             {
-                                text: "Dividir la plaza con muros altos para que nadie hable con los demás.",
+                                text: "No preguntarles nunca qué necesitan para jugar y aprender.",
                                 ideal: false,
-                                feedback: "Los muros separan, mientras que los círculos de encuentro unen. ¡Construyamos puentes de diálogo!",
+                                feedback: "Las Arquitecturas de la Emancipación ponen la voz de la infancia en el centro.",
                                 journalNote: ""
                             }
                         ]
@@ -1202,20 +1240,20 @@
                     "3,9": {
                         icon: "🌍",
                         portrait: "turtle",
-                        character: "Yaku, Ingeniero Ancestral",
-                        tag: "Compromiso Comunitario",
-                        question: "Has completado el diseño de los cinco ecosistemas. ¿Qué te llevas de esta aventura como Arquitecto del Futuro?",
+                        character: "Yaku, Gran Guardián de la Sabana de Bogotá",
+                        tag: "Pista Final • Tesoro Supremo de Bogotá",
+                        question: "¡Has recorrido toda Bogotá desde los Cerros hasta Sumapaz! ¿Cuál es el mayor tesoro de un Arquitecto del Futuro?",
                         options: [
                             {
-                                text: "Que diseñar con empatía, creatividad y respeto por la naturaleza transforma nuestro mundo.",
+                                text: "Construir comunidades solidarias donde la infancia y la naturaleza de Bogotá florezcan juntas.",
                                 ideal: true,
-                                feedback: "¡Felicitaciones, Arquitecto del Futuro! Has alcanzado el portal final del santuario.",
-                                journalNote: "Aprendí que la arquitectura emancipadora nace de la empatía, el juego libre y el amor por la naturaleza."
+                                feedback: "¡Búsqueda del Tesoro Completada! Obtuviste la Llave Maestra de Bogotá. ¡Ve al Templo Final!",
+                                journalNote: "Descubrí que el mayor tesoro de Bogotá es diseñar espacios solidarios donde infancia y naturaleza florezcan juntas."
                             },
                             {
-                                text: "Que construir solo sirve para llenar el bosque de cemento.",
+                                text: "Llenar todos los parques y humedales de cemento.",
                                 ideal: false,
-                                feedback: "¡Todo lo contrario! Hemos demostrado que es posible habitar y crear en armonía con la selva.",
+                                feedback: "¡Todo lo contrario! Hemos demostrado que Bogotá florece cuando cuidamos su naturaleza.",
                                 journalNote: ""
                             }
                         ]
@@ -1227,55 +1265,53 @@
         /* ==========================================================================
            4. ESTADO DEL JUEGO, CENTINELAS, NIEBLA Y MOTOR DE ANIMACIÓN PROFESIONAL
            ========================================================================== */
-        let currentLevelIdx = 0;
-        let maxUnlockedLevel = 0;
-        let player = { x: 1, y: 1, visualX: 1, visualY: 1, facing: 1 };
-        let runtimeGrid = [];
-        let activeSentinels = [];
-        let keysCollected = 0;
-        let playerHealth = 3;
-        let wisdomScore = 0;
-        let pulseCooldown = 0;
-        let pulseActiveTimer = 0;
-        let bridgeExtended = false;
-        let teleportCooldown = 0;
-        let completedEncounters = {};
-        let journalEntries = [];
-        let activeEncounterKey = null;
-        let activeEncounterData = null;
-        let isModalOpen = false;
-        let animTime = 0;
-        let hitCooldown = 0;
-        let screenShake = 0;
-        let floatingTexts = [];
-        let visitedCells = new Set();
-
-        // Sistemas de partículas profesionales (Luciérnagas, Estela del héroe y Ondas)
-        const fireflies = Array.from({ length: 42 }, () => ({
-            x: Math.random(),
-            y: Math.random(),
-            r: 1.4 + Math.random() * 2.6,
-            speedX: (Math.random() - 0.5) * 0.0018,
-            speedY: (Math.random() - 0.5) * 0.0018,
-            phase: Math.random() * Math.PI * 2
-        }));
-
-        let trailParticles = [];
-        let shockwaves = [];
-
         const canvas = document.getElementById('mazeCanvas');
         const ctx = canvas.getContext('2d');
 
-        // Fondo ambiental animado a pantalla completa
-        const bgCanvas = document.getElementById('bgAmbientCanvas');
-        const bgCtx = bgCanvas.getContext('2d');
-        const bgLeaves = Array.from({ length: 34 }, () => ({
+        let currentLevelIdx = 0;
+        let maxUnlockedLevel = 0;
+        let runtimeGrid = [];
+        let keysCollected = 0;
+        let playerHealth = 3;
+        let hitCooldown = 0;
+        let pulseCooldown = 0;
+        let pulseActiveTimer = 0;
+        let wisdomScore = 0;
+        let screenShake = 0;
+        let bridgeExtended = false;
+        let teleportCooldown = 0;
+        let activeSentinels = [];
+        let player = { x: 1, y: 1, visualX: 1, visualY: 1, facing: 1 };
+        let visitedCells = new Set();
+        let completedEncounters = {};
+        let journalEntries = [];
+        let isModalOpen = false;
+        let activeEncounterKey = null;
+        let activeEncounterData = null;
+
+        let animTime = 0;
+        let trailParticles = [];
+        let shockwaves = [];
+        let floatingTexts = [];
+        const fireflies = Array.from({ length: 34 }, () => ({
             x: Math.random(),
             y: Math.random(),
-            size: 6 + Math.random() * 10,
-            speedY: 0.0005 + Math.random() * 0.001,
+            r: 1.5 + Math.random() * 2.5,
+            speedX: (Math.random() - 0.5) * 0.0018,
+            speedY: -0.0006 - Math.random() * 0.0014,
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        // Fondo ambiental animado a pantalla completa (Montañas Flotantes de Pandora y Semillas Atokirina)
+        const bgCanvas = document.getElementById('bgAmbientCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const bgLeaves = Array.from({ length: 38 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            size: 5 + Math.random() * 8,
+            speedY: -0.0003 - Math.random() * 0.0007,
             sway: Math.random() * Math.PI * 2,
-            color: ['#ff70a6', '#e0aaff', '#ff4d8d', '#9d4edd'][Math.floor(Math.random() * 4)]
+            color: ['#00f5d4', '#90e0ef', '#e0fbfc', '#c77dff'][Math.floor(Math.random() * 4)]
         }));
 
         function resizeBgCanvas() {
@@ -1290,31 +1326,71 @@
             const h = bgCanvas.height;
             bgCtx.clearRect(0, 0, w, h);
 
-            // Siluetas de montañas amatista y templos lejanos con neblina violeta
-            bgCtx.fillStyle = 'rgba(20, 6, 38, 0.62)';
+            // Montañas flotantes de Pandora (Aleluya) en el horizonte
+            const floatingMountains = [
+                { x: w * 0.14, y: h * 0.28, rx: 65, ry: 85, phase: 0 },
+                { x: w * 0.86, y: h * 0.24, rx: 75, ry: 95, phase: 1.8 },
+                { x: w * 0.78, y: h * 0.56, rx: 45, ry: 58, phase: 3.1 }
+            ];
+
+            floatingMountains.forEach(m => {
+                const bobY = m.y + Math.sin(animTime * 0.7 + m.phase) * 10;
+                bgCtx.save();
+                bgCtx.fillStyle = 'rgba(4, 18, 38, 0.72)';
+                bgCtx.beginPath();
+                bgCtx.moveTo(m.x - m.rx, bobY);
+                bgCtx.quadraticCurveTo(m.x, bobY - m.ry * 0.45, m.x + m.rx, bobY);
+                bgCtx.lineTo(m.x + m.rx * 0.35, bobY + m.ry);
+                bgCtx.lineTo(m.x, bobY + m.ry * 1.25);
+                bgCtx.lineTo(m.x - m.rx * 0.35, bobY + m.ry);
+                bgCtx.closePath();
+                bgCtx.fill();
+
+                // Cascadas bioluminiscentes cayendo de las montañas flotantes
+                bgCtx.strokeStyle = 'rgba(0, 245, 212, 0.18)';
+                bgCtx.lineWidth = 2;
+                bgCtx.beginPath();
+                bgCtx.moveTo(m.x - 10, bobY + m.ry * 0.6);
+                bgCtx.lineTo(m.x - 10, bobY + m.ry * 1.8);
+                bgCtx.stroke();
+                bgCtx.restore();
+            });
+
+            // Siluetas de selva profunda en el fondo
+            bgCtx.fillStyle = 'rgba(2, 10, 24, 0.68)';
             bgCtx.beginPath();
             bgCtx.moveTo(0, h);
-            bgCtx.lineTo(0, h * 0.68);
-            bgCtx.quadraticCurveTo(w * 0.25, h * 0.45, w * 0.5, h * 0.66);
-            bgCtx.quadraticCurveTo(w * 0.78, h * 0.42, w, h * 0.62);
+            bgCtx.lineTo(0, h * 0.7);
+            bgCtx.quadraticCurveTo(w * 0.28, h * 0.48, w * 0.55, h * 0.68);
+            bgCtx.quadraticCurveTo(w * 0.82, h * 0.46, w, h * 0.64);
             bgCtx.lineTo(w, h);
             bgCtx.closePath();
             bgCtx.fill();
 
-            // Pétalos rosas y esporas lavanda flotando por toda la pantalla
+            // Semillas sagradas de Eywa (Atokirina) flotando suavemente hacia arriba
             bgLeaves.forEach(leaf => {
-                leaf.y = (leaf.y + leaf.speedY) % 1;
-                const lx = (leaf.x + Math.sin(animTime * 0.8 + leaf.sway) * 0.03) * w;
+                leaf.y = (leaf.y + leaf.speedY + 1) % 1;
+                const lx = (leaf.x + Math.sin(animTime * 0.9 + leaf.sway) * 0.03) * w;
                 const ly = leaf.y * h;
 
                 bgCtx.save();
                 bgCtx.translate(lx, ly);
-                bgCtx.rotate(Math.sin(animTime + leaf.sway) * 0.6);
                 bgCtx.fillStyle = leaf.color;
-                bgCtx.globalAlpha = 0.34;
+                bgCtx.shadowColor = '#00f5d4';
+                bgCtx.shadowBlur = 10;
+                bgCtx.globalAlpha = 0.55;
                 bgCtx.beginPath();
-                bgCtx.ellipse(0, 0, leaf.size, leaf.size * 0.45, 0, 0, Math.PI * 2);
+                bgCtx.arc(0, 0, leaf.size * 0.35, 0, Math.PI * 2);
                 bgCtx.fill();
+
+                bgCtx.strokeStyle = leaf.color;
+                bgCtx.lineWidth = 1;
+                bgCtx.beginPath();
+                bgCtx.moveTo(0, 0);
+                bgCtx.quadraticCurveTo(-leaf.size, -leaf.size * 0.8, -leaf.size * 1.3, -leaf.size * 0.3);
+                bgCtx.moveTo(0, 0);
+                bgCtx.quadraticCurveTo(leaf.size, -leaf.size * 0.8, leaf.size * 1.3, -leaf.size * 0.3);
+                bgCtx.stroke();
                 bgCtx.restore();
             });
         }
@@ -1867,43 +1943,17 @@
                 }
             }
 
-            // 7. Centinelas de Niebla Patrullando
-            activeSentinels.forEach(s => {
-                const sx = s.x * cellSize + cellSize / 2;
-                const sy = s.y * cellSize + cellSize / 2 + Math.sin(animTime * 4) * 2;
-                ctx.save();
-                const sGrad = ctx.createRadialGradient(sx, sy, 2, sx, sy, cellSize * 0.42);
-                if (s.stunned > 0) {
-                    sGrad.addColorStop(0, 'rgba(0, 240, 255, 0.85)');
-                    sGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                } else {
-                    sGrad.addColorStop(0, 'rgba(230, 57, 70, 0.85)');
-                    sGrad.addColorStop(0.6, 'rgba(157, 78, 221, 0.45)');
-                    sGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                }
-                ctx.fillStyle = sGrad;
-                ctx.beginPath();
-                ctx.arc(sx, sy, cellSize * 0.42, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.font = `${cellSize * 0.44}px sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(s.stunned > 0 ? '💫' : '👾', sx, sy);
-                ctx.restore();
-            });
-
-            // 8. Ondas expansivas al descubrir reliquias
+            // 8. Ondas expansivas bioluminiscentes
             for (let i = shockwaves.length - 1; i >= 0; i--) {
                 const sw = shockwaves[i];
-                sw.radius += cellSize * 0.08;
+                sw.radius += 3.5;
                 sw.alpha -= 0.025;
                 if (sw.alpha <= 0) {
                     shockwaves.splice(i, 1);
                     continue;
                 }
                 ctx.save();
-                ctx.strokeStyle = `rgba(0, 240, 255, ${sw.alpha})`;
+                ctx.strokeStyle = `rgba(0, 245, 212, ${sw.alpha})`;
                 ctx.lineWidth = 3;
                 ctx.beginPath();
                 ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
@@ -1911,26 +1961,137 @@
                 ctx.restore();
             }
 
-            // 9. Estela de partículas mágicas del personaje
+            // 9. Estela de partículas luminosas al caminar
             for (let i = trailParticles.length - 1; i >= 0; i--) {
-                const p = trailParticles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.alpha -= 0.03;
-                p.r *= 0.96;
-                if (p.alpha <= 0) {
+                const tp = trailParticles[i];
+                tp.x += tp.vx;
+                tp.y += tp.vy;
+                tp.alpha -= 0.03;
+                if (tp.alpha <= 0) {
                     trailParticles.splice(i, 1);
                     continue;
                 }
                 ctx.save();
-                ctx.fillStyle = `rgba(0, 240, 255, ${p.alpha})`;
+                ctx.fillStyle = `rgba(0, 245, 212, ${tp.alpha})`;
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.arc(tp.x, tp.y, tp.r, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
             }
 
-            // 10. Protagonista animado con interpolación suave, orientación y escudo de invulnerabilidad
+            // 9b. Centinelas de Niebla / Depredadores de Sombra estilo Pandora (100% VISIBLES Y ANIMADOS)
+            activeSentinels.forEach((s, idx) => {
+                const sx = s.x * cellSize + cellSize / 2;
+                const sy = s.y * cellSize + cellSize / 2 + Math.sin(animTime * 4 + idx) * 2.2;
+                const sr = cellSize * 0.36;
+                const isStunned = s.stunned > 0;
+
+                ctx.save();
+                ctx.translate(sx, sy);
+
+                // Aura amenazante púrpura/fucsia neón (o cian congelado si está aturdido)
+                const auraGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, sr * 1.75);
+                if (isStunned) {
+                    auraGrad.addColorStop(0, 'rgba(0, 245, 212, 0.75)');
+                    auraGrad.addColorStop(1, 'rgba(0, 245, 212, 0)');
+                } else {
+                    auraGrad.addColorStop(0, 'rgba(247, 37, 133, 0.85)');
+                    auraGrad.addColorStop(0.55, 'rgba(114, 9, 183, 0.45)');
+                    auraGrad.addColorStop(1, 'rgba(114, 9, 183, 0)');
+                }
+                ctx.fillStyle = auraGrad;
+                ctx.beginPath();
+                ctx.arc(0, 0, sr * 1.75, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Tentáculos / púas sombrías giratorias estilo criatura de Pandora
+                const numSpikes = 6;
+                for (let k = 0; k < numSpikes; k++) {
+                    const angle = animTime * (isStunned ? 0.5 : 2.6) + (k * Math.PI * 2) / numSpikes;
+                    const wave = Math.sin(animTime * 5 + k) * 3;
+                    ctx.save();
+                    ctx.rotate(angle);
+                    ctx.fillStyle = isStunned ? '#48cae4' : '#3a0ca3';
+                    ctx.beginPath();
+                    ctx.moveTo(sr * 0.45, -3);
+                    ctx.quadraticCurveTo(sr * 0.9, wave, sr * 1.18, 0);
+                    ctx.quadraticCurveTo(sr * 0.9, -wave, sr * 0.45, 3);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Cuerpo quitinoso oscuro con borde neón
+                ctx.fillStyle = isStunned ? '#023e8a' : '#10002b';
+                ctx.strokeStyle = isStunned ? '#00f5d4' : '#f72585';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.arc(0, 0, sr * 0.72, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Cuernos / orejas depredadoras superiores
+                ctx.fillStyle = isStunned ? '#00b4d8' : '#7209b7';
+                ctx.beginPath();
+                ctx.moveTo(-sr * 0.48, -sr * 0.35);
+                ctx.lineTo(-sr * 0.75, -sr * 0.92);
+                ctx.lineTo(-sr * 0.15, -sr * 0.58);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(sr * 0.48, -sr * 0.35);
+                ctx.lineTo(sr * 0.75, -sr * 0.92);
+                ctx.lineTo(sr * 0.15, -sr * 0.58);
+                ctx.closePath();
+                ctx.fill();
+
+                // Ojos depredadores bioluminiscentes (o espirales si está aturdido)
+                if (isStunned) {
+                    ctx.strokeStyle = '#00f5d4';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(-sr * 0.25, -sr * 0.05, sr * 0.14, 0, Math.PI * 1.7);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(sr * 0.25, -sr * 0.05, sr * 0.14, 0, Math.PI * 1.7);
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = '#ff006e';
+                    ctx.shadowColor = '#ff006e';
+                    ctx.shadowBlur = 8;
+                    // Ojo izquierdo rasgado
+                    ctx.beginPath();
+                    ctx.moveTo(-sr * 0.44, -sr * 0.16);
+                    ctx.lineTo(-sr * 0.12, -sr * 0.04);
+                    ctx.lineTo(-sr * 0.38, sr * 0.08);
+                    ctx.closePath();
+                    ctx.fill();
+                    // Ojo derecho rasgado
+                    ctx.beginPath();
+                    ctx.moveTo(sr * 0.44, -sr * 0.16);
+                    ctx.lineTo(sr * 0.12, -sr * 0.04);
+                    ctx.lineTo(sr * 0.38, sr * 0.08);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Colmillos luminosos
+                    ctx.fillStyle = '#ffccd5';
+                    ctx.shadowBlur = 0;
+                    ctx.beginPath();
+                    ctx.moveTo(-sr * 0.22, sr * 0.22);
+                    ctx.lineTo(-sr * 0.14, sr * 0.42);
+                    ctx.lineTo(-sr * 0.06, sr * 0.22);
+                    ctx.moveTo(sr * 0.06, sr * 0.22);
+                    ctx.lineTo(sr * 0.14, sr * 0.42);
+                    ctx.lineTo(sr * 0.22, sr * 0.22);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            });
+
+            // 10. Protagonista Na'vi animado con trenzas, orejas puntiagudas y ojos ámbar
             const px = player.visualX * cellSize + cellSize / 2;
             const py = player.visualY * cellSize + cellSize / 2 + Math.sin(animTime * 3.2) * 2.8;
             const r = cellSize * 0.38;
@@ -1942,69 +2103,81 @@
             ctx.translate(px, py);
             ctx.scale(player.facing, 1);
 
-            const heroGlow = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 1.55);
-            heroGlow.addColorStop(0, 'rgba(0, 240, 255, 0.6)');
-            heroGlow.addColorStop(1, 'rgba(0, 240, 255, 0)');
+            const heroGlow = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 1.6);
+            heroGlow.addColorStop(0, 'rgba(0, 245, 212, 0.65)');
+            heroGlow.addColorStop(1, 'rgba(0, 245, 212, 0)');
             ctx.fillStyle = heroGlow;
             ctx.beginPath();
-            ctx.arc(0, 0, r * 1.55, 0, Math.PI * 2);
+            ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
             ctx.fill();
 
-            // Ala animada
-            const wingFlap = Math.sin(animTime * 4) * 0.15;
-            ctx.save();
-            ctx.rotate(wingFlap);
-            ctx.fillStyle = '#778da9';
+            // Trenzas oscuras ondeando al caminar
+            const braidSway = Math.sin(animTime * 4.5) * 2.2;
+            ctx.strokeStyle = '#060b19';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.moveTo(r * 0.3, 0);
-            ctx.lineTo(r * 1.18, -r * 0.58);
-            ctx.lineTo(r * 0.88, r * 0.16);
+            ctx.moveTo(-r * 0.55, -r * 0.2);
+            ctx.quadraticCurveTo(-r * 0.85, r * 0.3, -r * 0.72 + braidSway, r * 0.85);
+            ctx.moveTo(r * 0.55, -r * 0.2);
+            ctx.quadraticCurveTo(r * 0.85, r * 0.3, r * 0.72 + braidSway, r * 0.85);
+            ctx.stroke();
+
+            // Orejas puntiagudas Na'vi + pluma colgante
+            ctx.fillStyle = '#0096c7';
+            ctx.beginPath();
+            ctx.moveTo(-r * 0.62, -r * 0.15);
+            ctx.lineTo(-r * 1.15, -r * 0.42);
+            ctx.lineTo(-r * 0.68, r * 0.1);
             ctx.closePath();
             ctx.fill();
-            ctx.restore();
 
-            // Capucha
-            ctx.fillStyle = '#1b263b';
-            ctx.strokeStyle = '#090e14';
-            ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.arc(0, r * 0.05, r * 0.78, Math.PI, 0);
-            ctx.lineTo(r * 0.85, r * 0.75);
-            ctx.lineTo(-r * 0.85, r * 0.75);
+            ctx.moveTo(r * 0.62, -r * 0.15);
+            ctx.lineTo(r * 1.15, -r * 0.42);
+            ctx.lineTo(r * 0.68, r * 0.1);
             ctx.closePath();
+            ctx.fill();
+
+            // Pluma roja/dorada en la oreja izquierda
+            ctx.fillStyle = '#ffb703';
+            ctx.beginPath();
+            ctx.ellipse(-r * 0.82, r * 0.32, r * 0.1, r * 0.32, 0.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Rostro azul zafiro Na'vi
+            ctx.fillStyle = '#0096c7';
+            ctx.strokeStyle = '#023e8a';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.arc(0, -r * 0.05, r * 0.72, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
-            // Rostro y ojos cian
-            ctx.fillStyle = '#04080f';
+            // Cabello oscuro en la frente
+            ctx.fillStyle = '#080d1a';
             ctx.beginPath();
-            ctx.ellipse(0, r * 0.05, r * 0.52, r * 0.36, 0, 0, Math.PI * 2);
+            ctx.arc(0, -r * 0.12, r * 0.73, Math.PI * 1.05, Math.PI * 1.95);
             ctx.fill();
 
-            ctx.fillStyle = '#00f0ff';
-            ctx.shadowColor = '#00f0ff';
-            ctx.shadowBlur = 9;
+            // Ojos dorados ámbar luminosos
+            ctx.fillStyle = '#ffb703';
+            ctx.shadowColor = '#ffb703';
+            ctx.shadowBlur = 8;
             ctx.beginPath();
-            ctx.ellipse(-r * 0.2, r * 0.04, r * 0.15, r * 0.1, -0.15, 0, Math.PI * 2);
-            ctx.ellipse(r * 0.2, r * 0.04, r * 0.15, r * 0.1, 0.15, 0, Math.PI * 2);
+            ctx.ellipse(-r * 0.24, -r * 0.02, r * 0.17, r * 0.11, -0.12, 0, Math.PI * 2);
+            ctx.ellipse(r * 0.24, -r * 0.02, r * 0.17, r * 0.11, 0.12, 0, Math.PI * 2);
             ctx.fill();
 
-            // Bufanda artesanal
-            ctx.shadowBlur = 0;
-            ctx.fillStyle = '#8a5a44';
+            // Puntos bioluminiscentes estelares en el rostro
+            ctx.shadowBlur = 4;
+            ctx.shadowColor = '#e0fbfc';
+            ctx.fillStyle = '#e0fbfc';
             ctx.beginPath();
-            ctx.roundRect(-r * 0.62, r * 0.25, r * 1.24, r * 0.32, 6);
+            ctx.arc(0, -r * 0.26, 1.3, 0, Math.PI * 2);
+            ctx.arc(-r * 0.32, r * 0.2, 1.2, 0, Math.PI * 2);
+            ctx.arc(r * 0.32, r * 0.2, 1.2, 0, Math.PI * 2);
             ctx.fill();
-
-            // Halo luminoso flotante
-            ctx.strokeStyle = '#00f0ff';
-            ctx.lineWidth = 2.6;
-            ctx.shadowColor = '#00f0ff';
-            ctx.shadowBlur = 10;
-            ctx.beginPath();
-            ctx.ellipse(0, -r * 0.96, r * 0.65, r * 0.18, -0.08, 0, Math.PI * 2);
-            ctx.stroke();
-
             ctx.restore();
 
             // 11. Niebla de Exploración Dinámica alrededor del halo del héroe (suave para no ocultar reliquias)
@@ -2119,9 +2292,13 @@
                     ctx.fillRect(mmX + c * mmScale, mmY + r * mmScale, mmScale - 0.5, mmScale - 0.5);
                 }
             }
-            // Punto del jugador en el minimapa
+            // Punto del jugador y villanos en el minimapa
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(mmX + player.x * mmScale, mmY + player.y * mmScale, mmScale, mmScale);
+            activeSentinels.forEach(s => {
+                ctx.fillStyle = s.stunned > 0 ? '#00f5d4' : '#ff006e';
+                ctx.fillRect(mmX + Math.round(s.x) * mmScale, mmY + Math.round(s.y) * mmScale, mmScale, mmScale);
+            });
             ctx.restore();
 
             ctx.restore();
